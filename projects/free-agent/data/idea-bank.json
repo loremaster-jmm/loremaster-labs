@@ -381,6 +381,582 @@
         "sat": ["17:00", "22:00"]
       },
       "hoursVerified": false
+    },
+    {
+      "id": "goelet-beuf-senior-center",
+      "title": "Goelet A.C. Beuf Senior Center",
+      "blurb": "The closest city senior center: classes, games and lunch with regulars. Ask what's on the weekly calendar.",
+      "category": "cards",
+      "social": "group",
+      "setting": "indoor",
+      "bestTimes": ["morning", "midday"],
+      "cost": "free",
+      "costNote": "Free to join; some classes cost a little",
+      "place": {
+        "name": "Goelet A.C. Beuf Senior Center",
+        "address": "3435 W Pinnacle Peak Rd, Phoenix, AZ 85027",
+        "lat": 33.697068,
+        "lng": -112.131691,
+        "website": "https://www.phoenix.gov/administration/departments/humanservices/service-locations.html"
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "helen-drake-senior-center",
+      "title": "Helen Drake Senior Center",
+      "blurb": "A busy city senior center with a full weekly calendar. A good place to find a regular table.",
+      "category": "cards",
+      "social": "group",
+      "setting": "indoor",
+      "bestTimes": ["morning", "midday"],
+      "cost": "free",
+      "place": {
+        "name": "Helen Drake Senior Center",
+        "address": "7600 N 27th Ave, Phoenix, AZ 85051",
+        "lat": 33.548355,
+        "lng": -112.117685,
+        "website": "https://www.phoenix.gov/administration/departments/humanservices/service-locations.html"
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "sunnyslope-senior-center",
+      "title": "Sunnyslope Senior Center",
+      "blurb": "Neighborhood senior center with games, classes and a lunch crowd.",
+      "category": "cards",
+      "social": "group",
+      "setting": "indoor",
+      "bestTimes": ["morning", "midday"],
+      "cost": "free",
+      "place": {
+        "name": "Sunnyslope Senior Center",
+        "address": "802 E Vogel Ave, Phoenix, AZ 85020",
+        "lat": 33.573646,
+        "lng": -112.062005,
+        "website": "https://www.phoenix.gov/administration/departments/humanservices/service-locations.html"
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "paradise-valley-senior-center",
+      "title": "Paradise Valley Senior Center",
+      "blurb": "Another city senior center to try if the closer ones don't click. Same idea, different crowd.",
+      "category": "cards",
+      "social": "group",
+      "setting": "indoor",
+      "bestTimes": ["morning", "midday"],
+      "cost": "free",
+      "place": {
+        "name": "Paradise Valley Senior Center",
+        "address": "17402 N 40th St, Phoenix, AZ 85032",
+        "lat": 33.645405,
+        "lng": -111.99716,
+        "website": "https://www.phoenix.gov/administration/departments/humanservices/service-locations.html"
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "cholla-library",
+      "title": "Cholla Library",
+      "blurb": "A big, bright branch library: large-print shelves, audiobooks to borrow, and free talks.",
+      "category": "reading",
+      "social": "solo-ok",
+      "setting": "indoor",
+      "bestTimes": ["morning", "midday", "afternoon"],
+      "cost": "free",
+      "place": {
+        "name": "Cholla Library",
+        "address": "10050 N Metro Pkwy E, Phoenix, AZ 85051",
+        "lat": 33.578133,
+        "lng": -112.119806,
+        "website": "https://www.phoenixpubliclibrary.org"
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "glendale-foothills-library",
+      "title": "Glendale Foothills Library",
+      "blurb": "Glendale's north-side library. Newspapers, large print and a calm place to read.",
+      "category": "reading",
+      "social": "solo-ok",
+      "setting": "indoor",
+      "bestTimes": ["morning", "midday", "afternoon"],
+      "cost": "free",
+      "place": {
+        "name": "Foothills Branch Library",
+        "address": "19055 N 57th Ave, Glendale, AZ 85308",
+        "lat": 33.6594,
+        "lng": -112.17976
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "deer-valley-rock-art-center",
+      "title": "Deer Valley Petroglyph Preserve",
+      "blurb": "Hundreds of ancient rock carvings, a short flat path and a small museum, just up the road.",
+      "category": "culture",
+      "social": "solo-ok",
+      "setting": "outdoor",
+      "bestTimes": ["morning"],
+      "cost": "$",
+      "seasonMonths": [10, 11, 12, 1, 2, 3, 4],
+      "place": {
+        "name": "Deer Valley Petroglyph Preserve",
+        "address": "3711 W Deer Valley Rd, Glendale, AZ 85308",
+        "lat": 33.683779,
+        "lng": -112.140027
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "phoenix-art-museum",
+      "title": "Phoenix Art Museum",
+      "blurb": "The Southwest's biggest art museum. Easy to spend a cool afternoon here.",
+      "category": "culture",
+      "social": "solo-ok",
+      "setting": "indoor",
+      "bestTimes": ["midday", "afternoon"],
+      "cost": "$$",
+      "place": {
+        "name": "Phoenix Art Museum",
+        "address": "1625 N Central Ave, Phoenix, AZ 85004",
+        "lat": 33.466656,
+        "lng": -112.072731,
+        "website": "https://phoenixart.org"
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "arizona-science-center",
+      "title": "Arizona Science Center",
+      "blurb": "Hands-on exhibits and a planetarium. More fun for grown-ups than it sounds.",
+      "category": "learning",
+      "social": "solo-ok",
+      "setting": "indoor",
+      "bestTimes": ["midday", "afternoon"],
+      "cost": "$$",
+      "place": {
+        "name": "Arizona Science Center",
+        "address": "600 E Washington St, Phoenix, AZ 85004",
+        "lat": 33.448845,
+        "lng": -112.066101,
+        "website": "https://www.azscience.org"
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "desert-botanical-garden",
+      "title": "Desert Botanical Garden",
+      "blurb": "Paved, easy paths through desert plants from around the world. Best on a cool morning.",
+      "category": "outdoors",
+      "social": "solo-ok",
+      "setting": "outdoor",
+      "bestTimes": ["morning"],
+      "cost": "$$",
+      "seasonMonths": [10, 11, 12, 1, 2, 3, 4],
+      "place": {
+        "name": "Desert Botanical Garden",
+        "address": "1201 N Galvin Pkwy, Phoenix, AZ 85008",
+        "lat": 33.461758,
+        "lng": -111.944793,
+        "website": "https://dbg.org"
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "luminarias-desert-botanical-garden",
+      "title": "Las Noches de las Luminarias",
+      "blurb": "Thousands of glowing paper lanterns and live music along the garden paths. A December tradition.",
+      "category": "events",
+      "social": "solo-ok",
+      "setting": "outdoor",
+      "bestTimes": ["evening"],
+      "cost": "$$",
+      "costNote": "Tickets sell out; book ahead",
+      "seasonMonths": [12],
+      "place": {
+        "name": "Desert Botanical Garden",
+        "address": "1201 N Galvin Pkwy, Phoenix, AZ 85008",
+        "lat": 33.461758,
+        "lng": -111.944793,
+        "website": "https://dbg.org"
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "pioneer-living-history-museum",
+      "title": "Pioneer Arizona Living History Museum",
+      "blurb": "An 1800s Arizona town with original buildings and costumed guides who love to chat.",
+      "category": "culture",
+      "social": "solo-ok",
+      "setting": "outdoor",
+      "bestTimes": ["morning"],
+      "cost": "$",
+      "seasonMonths": [10, 11, 12, 1, 2, 3, 4],
+      "place": {
+        "name": "Pioneer Arizona Living History Museum",
+        "address": "3901 W Pioneer Rd, Phoenix, AZ 85086",
+        "lat": 33.81914,
+        "lng": -112.14955,
+        "website": "https://pioneeraz.org"
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "sahuaro-ranch-park",
+      "title": "Sahuaro Ranch Park Historic Area",
+      "blurb": "A restored 1890s ranch with a rose garden and free-roaming peacocks. Free and peaceful.",
+      "category": "outdoors",
+      "social": "solo-ok",
+      "setting": "outdoor",
+      "bestTimes": ["morning"],
+      "cost": "free",
+      "seasonMonths": [10, 11, 12, 1, 2, 3, 4],
+      "place": {
+        "name": "Sahuaro Ranch Park",
+        "address": "9802 N 59th Ave, Glendale, AZ 85302",
+        "lat": 33.576586,
+        "lng": -112.190633
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "hall-of-flame-museum",
+      "title": "Hall of Flame Fire Museum",
+      "blurb": "The world's largest firefighting museum: antique engines and great stories from volunteer guides.",
+      "category": "culture",
+      "social": "solo-ok",
+      "setting": "indoor",
+      "bestTimes": ["morning", "midday"],
+      "cost": "$",
+      "place": {
+        "name": "Hall of Flame Fire Museum",
+        "address": "6101 E Van Buren St, Phoenix, AZ 85008",
+        "lat": 33.447542,
+        "lng": -111.953179,
+        "website": "https://www.hallofflame.org"
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "arizona-broadway-theatre",
+      "title": "Arizona Broadway Theatre",
+      "blurb": "Dinner and a Broadway-style show in Peoria. A treat for a special night out.",
+      "category": "culture",
+      "social": "solo-ok",
+      "setting": "indoor",
+      "bestTimes": ["afternoon", "evening"],
+      "cost": "$$",
+      "costNote": "Matinees cost less",
+      "place": {
+        "name": "Arizona Broadway Theatre",
+        "address": "7701 W Paradise Ln, Peoria, AZ 85382",
+        "lat": 33.634399,
+        "lng": -112.225021,
+        "website": "https://azbroadway.org"
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "harkins-arrowhead-matinee",
+      "title": "Matinee at Harkins Arrowhead",
+      "blurb": "A cool, quiet afternoon movie. Weekday matinees and senior tickets keep it cheap.",
+      "category": "events",
+      "social": "solo-ok",
+      "setting": "indoor",
+      "bestTimes": ["midday", "afternoon"],
+      "cost": "$",
+      "place": {
+        "name": "Harkins Theatres Arrowhead",
+        "address": "16046 N Arrowhead Fountains Center Dr, Peoria, AZ 85382",
+        "lat": 33.630559,
+        "lng": -112.238747,
+        "website": "https://www.harkins.com"
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "mccormick-stillman-railroad-park",
+      "title": "McCormick-Stillman Railroad Park",
+      "blurb": "Ride a small train, see the model railroads and the historic rail cars. Cheap and cheerful.",
+      "category": "outdoors",
+      "social": "solo-ok",
+      "setting": "outdoor",
+      "bestTimes": ["morning"],
+      "cost": "$",
+      "seasonMonths": [10, 11, 12, 1, 2, 3, 4],
+      "place": {
+        "name": "McCormick-Stillman Railroad Park",
+        "address": "7301 E Indian Bend Rd, Scottsdale, AZ 85250",
+        "lat": 33.537057,
+        "lng": -111.923301
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "odysea-aquarium",
+      "title": "OdySea Aquarium",
+      "blurb": "A big, cool aquarium with sea lions and sharks. A perfect summer afternoon.",
+      "category": "culture",
+      "social": "solo-ok",
+      "setting": "indoor",
+      "bestTimes": ["midday", "afternoon"],
+      "cost": "$$",
+      "place": {
+        "name": "OdySea Aquarium",
+        "address": "9500 E Via de Ventura, Scottsdale, AZ 85256",
+        "lat": 33.554748,
+        "lng": -111.877679,
+        "website": "https://www.odyseaaquarium.com"
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "butterfly-wonderland",
+      "title": "Butterfly Wonderland",
+      "blurb": "Walk through a warm rainforest room full of butterflies. Right next to the aquarium.",
+      "category": "culture",
+      "social": "solo-ok",
+      "setting": "indoor",
+      "bestTimes": ["morning", "midday"],
+      "cost": "$$",
+      "place": {
+        "name": "Butterfly Wonderland",
+        "address": "9500 E Via de Ventura, Scottsdale, AZ 85256",
+        "lat": 33.554512,
+        "lng": -111.87619,
+        "website": "https://www.butterflywonderland.com"
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "wildlife-world-zoo",
+      "title": "Wildlife World Zoo and Aquarium",
+      "blurb": "A big West Valley zoo with an aquarium and a safari ride. Go early on a cool day.",
+      "category": "outdoors",
+      "social": "solo-ok",
+      "setting": "outdoor",
+      "bestTimes": ["morning"],
+      "cost": "$$",
+      "seasonMonths": [10, 11, 12, 1, 2, 3, 4],
+      "place": {
+        "name": "Wildlife World Zoo",
+        "address": "16501 W Northern Ave, Litchfield Park, AZ 85340",
+        "lat": 33.550442,
+        "lng": -112.411326,
+        "website": "https://www.wildlifeworld.com"
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "taliesin-west-tour",
+      "title": "Taliesin West tour",
+      "blurb": "Frank Lloyd Wright's desert home and studio, with a guided tour full of stories.",
+      "category": "culture",
+      "social": "group",
+      "setting": "outdoor",
+      "bestTimes": ["morning"],
+      "cost": "$$",
+      "costNote": "Book a tour time ahead",
+      "seasonMonths": [10, 11, 12, 1, 2, 3, 4],
+      "place": {
+        "name": "Taliesin West",
+        "address": "12621 N Frank Lloyd Wright Blvd, Scottsdale, AZ 85259",
+        "lat": 33.606386,
+        "lng": -111.845186,
+        "website": "https://franklloydwright.org/taliesin-west/"
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "volunteer-banner-thunderbird",
+      "title": "Volunteer at Banner Thunderbird",
+      "blurb": "Greet visitors and help families find their way at the nearby hospital. A regular shift with a regular crew.",
+      "category": "volunteer",
+      "social": "group",
+      "setting": "indoor",
+      "bestTimes": ["morning"],
+      "cost": "free",
+      "costNote": "Application and short training first",
+      "place": {
+        "name": "Banner Thunderbird Medical Center",
+        "address": "5555 W Thunderbird Rd, Glendale, AZ 85306",
+        "lat": 33.609436,
+        "lng": -112.1799
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "volunteer-aarp-tax-aide",
+      "title": "Volunteer with AARP Tax-Aide",
+      "blurb": "Put your office years to work: help neighbors with free tax returns. Training is provided; tax season only.",
+      "category": "volunteer",
+      "social": "group",
+      "setting": "indoor",
+      "bestTimes": ["morning", "midday"],
+      "cost": "free",
+      "costNote": "Sites all over the Valley, January to April",
+      "seasonMonths": [1, 2, 3, 4],
+      "place": null,
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "uptown-farmers-market",
+      "title": "Uptown Farmers Market",
+      "blurb": "Saturday-morning market with local food, coffee and people-watching.",
+      "category": "food",
+      "social": "solo-ok",
+      "setting": "outdoor",
+      "bestTimes": ["morning"],
+      "cost": "free",
+      "costNote": "Free to walk; bring a little cash",
+      "seasonMonths": [10, 11, 12, 1, 2, 3, 4, 5],
+      "place": {
+        "name": "Uptown Farmers Market",
+        "address": "5757 N Central Ave, Phoenix, AZ 85012",
+        "lat": 33.523181,
+        "lng": -112.070579,
+        "website": "https://uptownmarketaz.com"
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "arizona-state-fair",
+      "title": "Arizona State Fair",
+      "blurb": "Fair food, exhibits and concerts each fall. Weekday mornings are calmest.",
+      "category": "events",
+      "social": "solo-ok",
+      "setting": "outdoor",
+      "bestTimes": ["midday", "afternoon"],
+      "cost": "$",
+      "seasonMonths": [10, 11],
+      "place": {
+        "name": "Arizona State Fairgrounds",
+        "address": "1826 W McDowell Rd, Phoenix, AZ 85007",
+        "lat": 33.468131,
+        "lng": -112.097564,
+        "website": "https://azstatefair.com"
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "lake-pleasant",
+      "title": "Lake Pleasant",
+      "blurb": "A big blue lake in the desert. Drive up, sit by the water, maybe watch the boats.",
+      "category": "outdoors",
+      "social": "solo-ok",
+      "setting": "outdoor",
+      "bestTimes": ["morning", "midday"],
+      "cost": "$",
+      "costNote": "Per-car park entry fee",
+      "seasonMonths": [11, 12, 1, 2, 3, 4],
+      "place": {
+        "name": "Lake Pleasant Regional Park",
+        "address": "41835 N Castle Hot Springs Rd, Peoria, AZ 85383",
+        "lat": 33.864499,
+        "lng": -112.317296
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "breakfast-original-breakfast-house",
+      "title": "Breakfast at the Original Breakfast House",
+      "blurb": "A friendly breakfast spot. Pick a regular morning and get to know the staff.",
+      "category": "food",
+      "social": "solo-ok",
+      "setting": "indoor",
+      "bestTimes": ["morning"],
+      "cost": "$",
+      "place": {
+        "name": "Original Breakfast House",
+        "address": "13623 N 32nd St, Phoenix, AZ 85032",
+        "lat": 33.610733,
+        "lng": -112.012848
+      },
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "trip-tucson",
+      "title": "Day trip or overnight to Tucson",
+      "blurb": "Missions, the Desert Museum and great Mexican food, under two hours away.",
+      "category": "trips",
+      "social": "solo-ok",
+      "setting": "outdoor",
+      "bestTimes": ["morning"],
+      "cost": "$$",
+      "seasonMonths": [10, 11, 12, 1, 2, 3, 4],
+      "place": null,
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "trip-prescott-jerome",
+      "title": "Prescott and Jerome",
+      "blurb": "Cooler air, a classic courthouse square and a hillside ghost town. Good for summer.",
+      "category": "trips",
+      "social": "solo-ok",
+      "setting": "outdoor",
+      "bestTimes": ["morning"],
+      "cost": "$$",
+      "seasonMonths": [4, 5, 6, 7, 8, 9, 10],
+      "place": null,
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "trip-grand-canyon",
+      "title": "Grand Canyon South Rim",
+      "blurb": "See it from the paved rim walk and the shuttle buses. An overnight makes it easy.",
+      "category": "trips",
+      "social": "solo-ok",
+      "setting": "outdoor",
+      "bestTimes": ["morning"],
+      "cost": "$$",
+      "costNote": "A senior park pass covers entry for life",
+      "seasonMonths": [4, 5, 9, 10],
+      "place": null,
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "trip-san-diego",
+      "title": "Back to a favorite city: San Diego",
+      "blurb": "Ocean air and a short flight or a long drive. Revisit old favorites or find new ones.",
+      "category": "trips",
+      "social": "solo-ok",
+      "setting": "outdoor",
+      "bestTimes": ["morning"],
+      "cost": "$$",
+      "place": null,
+      "hours": null,
+      "hoursVerified": false
     }
   ]
 }
