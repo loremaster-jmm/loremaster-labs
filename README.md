@@ -15,14 +15,18 @@ reuse code from `shared/`.
 
 ## Projects
 
-| Project                            | What it is                                                                | Status               |
-| ---------------------------------- | ------------------------------------------------------------------------- | -------------------- |
-| [free-agent](projects/free-agent/) | Large-print phone web app that helps Cliff plan a fun, social retirement. | In design, v0.1 next |
+| Project                            | What it is                                                                | Status         |
+| ---------------------------------- | ------------------------------------------------------------------------- | -------------- |
+| [free-agent](projects/free-agent/) | Large-print phone web app that helps Cliff plan a fun, social retirement. | v0.1 in review |
 
 ## Repo layout
 
 ```text
 loremaster-labs/
+  index.html            launcher: front page of the hosted site
+  404.html              page for addresses that don't exist
+  scripts/              repo tools (build-site.js gathers web files for hosting)
+  wrangler.jsonc        hosting settings
   README.md             you are here (technical overview)
   TLDR.md               plain-English one-pager with a diagram
   CONVENTIONS.md        naming rules, comment style, glossary of terms
@@ -66,10 +70,16 @@ The full workflow is in [docs/02-workflow.md](docs/02-workflow.md).
 
 ## Hosting
 
-Apps are hosted on Cloudflare's free tier (static hosting, serverless functions
-and a small database). Product names and how they map to our descriptive names
-are listed once, in [CONVENTIONS.md](CONVENTIONS.md#glossary). Nothing is
-deployed yet; deployment settings arrive with each project's first release.
+Hosting is connected to this repo. Every push to `main` deploys the live
+site, and every pull request gets its own preview link in a comment.
+
+- `wrangler.jsonc` holds the hosting settings.
+- `scripts/build-site.js` copies only the web files (launcher, `shared/styles/`,
+  each project's `apps/` and `data/`) into `dist/`, which is what goes online.
+- `index.html` at the root is the launcher: the site's front page.
+
+Product names and how they map to our descriptive names are listed once, in
+[CONVENTIONS.md](CONVENTIONS.md#glossary).
 
 ## Where to look next
 

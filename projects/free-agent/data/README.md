@@ -1,0 +1,43 @@
+<!--
+  data/README.md
+  What this file is: guide to Free Agent's hand-edited data files.
+  Why a separate folder: data changes often and code rarely; editing these
+  files never risks breaking the app.
+-->
+
+# Data
+
+| File                          | What it holds                                        | Who edits it  |
+| ----------------------------- | ---------------------------------------------------- | ------------- |
+| `idea-bank.json`              | Local ideas the app can suggest                      | John + Claude |
+| `cliff-starting-profile.json` | Home area, radius, Cliff's real activities and plans | John + Claude |
+| `whats-new.json`              | Update notes, newest first                           | John + Claude |
+| `demo-scenarios.json`         | FAKE stories for the demo panel only                 | Claude        |
+
+## Idea fields
+
+| Field           | Meaning                                                                                             | Example                                         |
+| --------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `id`            | Unique kebab-case name; never reuse or change once published                                        | `"juniper-library"`                             |
+| `title`         | What Cliff reads, large print                                                                       | `"Juniper Library: large print and audiobooks"` |
+| `blurb`         | One friendly sentence                                                                               |                                                 |
+| `category`      | cards, sports, learning, food, games, volunteer, culture, outdoors, events, reading, trips, fitness |                                                 |
+| `social`        | `"group"` (meets people) or `"solo-ok"`                                                             |                                                 |
+| `setting`       | `"indoor"` or `"outdoor"` (outdoor is hidden in summer heat)                                        |                                                 |
+| `bestTimes`     | Any of `morning`, `midday`, `afternoon`, `evening`; empty = never "now"                             | `["morning"]`                                   |
+| `cost`          | `"free"`, `"$"` (under $15), `"$$"` (more)                                                          |                                                 |
+| `costNote`      | Optional detail                                                                                     | `"Membership per term"`                         |
+| `seasonMonths`  | Optional; only suggested in these months (1 = January)                                              | `[11, 12, 1]`                                   |
+| `fromDraftDay`  | Optional; Cliff picked it in the Draft Day quiz                                                     | `true`                                          |
+| `place`         | `name`, `address`, `lat`, `lng`, optional `phone`, `website`; `null` for trips                      |                                                 |
+| `hours`         | Per day `["HH:MM", "HH:MM"]` with keys `sun` to `sat`; missing day = closed; `null` = any time      |                                                 |
+| `hoursVerified` | `false` shows "Call ahead to check hours"                                                           |                                                 |
+
+Places were located with the map service on 2026-12-07. Hours marked
+`hoursVerified: true` came from the same lookup; the rest are typical hours to
+confirm before Cliff relies on them.
+
+## Plans (in the starting profile)
+
+- `myWeek`: fixed plans: `{ "day": "wed", "activityId": "...", "time": "09:30" }`
+- `loose`: easy plans: `{ "day": "any", "block": "morning", "activityId": "...", "note": "..." }`

@@ -1,0 +1,157 @@
+/*
+  demo-panel.css
+  What this file is: layout for John's Demo panel.
+  What it does: controls on the left, a phone-shaped preview on the right
+  (stacked on small screens). Colors come from the shared brand tokens.
+*/
+
+/* ---------- Base ---------- */
+body {
+  margin: 0;
+  padding: var(--space-lg);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.panel-header h1 {
+  font-family: var(--font-display);
+  margin: 0;
+}
+
+.panel-header p,
+.hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Layout ---------- */
+.panel-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xl);
+  align-items: flex-start;
+}
+
+/* ---------- Controls ---------- */
+.controls {
+  flex: 1 1 18rem;
+  max-width: 24rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  font-weight: 700;
+}
+
+.controls fieldset label {
+  flex-direction: row;
+  align-items: center;
+  font-weight: 400;
+}
+
+.controls fieldset {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.controls legend {
+  font-weight: 700;
+}
+
+select,
+input[type="datetime-local"] {
+  font: inherit;
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.trigger-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.trigger-buttons button,
+.reset-button {
+  font: inherit;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 999px;
+  border: 1px solid var(--color-primary);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.trigger-buttons button[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.reset-button {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 700;
+}
+
+/* ---------- Phone frame ---------- */
+.phone {
+  padding: 14px;
+  border-radius: 48px;
+  background: #1f2a2c;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 25%);
+}
+
+.phone iframe {
+  display: block;
+  border: 0;
+  border-radius: 34px;
+  background: var(--color-bg);
+}
+
+/* ---------- Small screens (John on his phone) ---------- */
+/* Why: the 390px phone frame plus its bezel is wider than a real phone, so on
+   small screens the bezel goes away, the preview fills the width and comes first. */
+@media (max-width: 600px) {
+  body {
+    padding: var(--space-md);
+  }
+
+  .phone {
+    order: -1;
+    width: 100%;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .phone iframe {
+    width: 100%;
+    height: 78vh;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .controls {
+    max-width: none;
+  }
+}

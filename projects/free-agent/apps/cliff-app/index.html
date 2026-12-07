@@ -1,0 +1,44 @@
+<!--
+  index.html
+  What this file is: the single page that holds Cliff's whole app.
+  What it does: loads the shared brand colors, the app's styles and its
+  scripts. Screens are drawn into <main id="screen"> by scripts/main.js,
+  based on the address (#home, #my-week, #loose, #now ...).
+  Why one page: it loads once and every tap after that feels instant.
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Free Agent</title>
+    <meta name="description" content="Good things to do, close to home." />
+
+    <!-- Home-screen app setup: icon, name and colors when saved to the phone -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="images/app-icon.png" />
+    <link rel="apple-touch-icon" href="images/app-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Free Agent" />
+    <meta name="theme-color" content="#fbf4e6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14201f" media="(prefers-color-scheme: dark)" />
+
+    <!-- Styles: shared brand tokens first, then this app's layout -->
+    <link rel="stylesheet" href="../../../../shared/styles/brand-tokens.css" />
+    <link rel="stylesheet" href="styles/app.css" />
+
+    <!-- Why type="module": lets scripts import each other with no build step -->
+    <script type="module" src="scripts/main.js"></script>
+  </head>
+  <body>
+    <!-- Demo banner: only shown in demo mode, so fake data is never mistaken for real -->
+    <div id="demo-banner" class="demo-banner" role="status" hidden></div>
+
+    <!-- The current screen is drawn here -->
+    <main id="screen" class="screen" tabindex="-1">
+      <p class="loading">Loading…</p>
+    </main>
+
+    <!-- Short confirmation messages ("Have fun!") appear here -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+/*
+  wrangler.jsonc
+  What this file is: hosting settings, read by the hosting tool on every deploy.
+  What it does: runs scripts/build-site.js to gather the web files into
+  dist/, then publishes dist/ as a static site. No server code yet; that
+  arrives with the responses database. Product names behind "hosting" are
+  in CONVENTIONS.md.
+*/
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  // Must match the project name in the hosting dashboard
+  "name": "loremaster-labs",
+
+  // Locks in hosting behaviour as of this date, so later platform changes can't surprise us
+  "compatibility_date": "2026-12-01",
+
+  // Gather the web files before every deploy and preview
+  "build": {
+    "command": "npm run build:site",
+  },
+
+  // Static files only
+  "assets": {
+    "directory": "./dist",
+    // Why: a wrong address shows a plain 404 page instead of silently loading the launcher
+    "not_found_handling": "404-page",
+  },
+}
