@@ -17,3 +17,7 @@
 | 7   | 2026-12-07 | Summer heat rule: June to September, 10 AM to 7 PM, no outdoor picks     | Phoenix summers; matches the brief's heat-aware suggestions.                                    |
 | 8   | 2026-12-07 | Unverified hours show "Call ahead to check hours"                        | Honest until each place's hours are confirmed.                                                  |
 | 9   | 2026-12-07 | Not-yet-built screens show "Coming soon" instead of hiding their buttons | Cliff learns the Home layout once; nothing moves later.                                         |
+| 10  | 2026-12-07 | Ideas order: Draft Day picks first, then nearest; trips last             | Starts with what Cliff already said he liked.                                                   |
+| 11  | 2026-12-07 | "Try it" means "I'm going" and logs an outing                            | Feeds the existing check-in, so trying something new gets a thumbs-up or down.                  |
+| 12  | 2026-12-07 | Choosing "Keep it" on the remove prompt resets that idea's skip count    | It can come around again; he is asked again only after three more skips.                        |
+| 13  | 2026-12-07 | Removed ideas are kept as a retired list, never deleted                  | John can restore them from the admin panel.                                                     |

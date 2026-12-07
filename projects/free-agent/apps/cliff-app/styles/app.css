@@ -74,6 +74,12 @@ ol {
   outline-offset: 3px;
 }
 
+/* Why: the screen itself takes focus after each change (for screen readers);
+   it should not draw a ring around the whole page. */
+.screen:focus-visible {
+  outline: none;
+}
+
 .loading {
   text-align: center;
   margin-top: var(--space-xl);
@@ -424,6 +430,7 @@ ol {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: var(--space-sm);
   min-height: var(--tap-min);
   border-radius: var(--radius-md);
   border: 0;
@@ -447,6 +454,75 @@ ol {
 .action-secondary {
   background: var(--color-primary);
   color: var(--color-on-primary);
+}
+
+/* ---------- Ideas ---------- */
+.idea-card {
+  /* Why a gold frame: the featured idea is the "trading card" of the screen */
+  border: 3px solid var(--color-highlight);
+}
+
+.idea-title {
+  font-size: var(--text-xl);
+}
+
+.idea-blurb {
+  margin: 0 0 var(--space-md);
+}
+
+.idea-facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0 0 var(--space-md);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* Try fills the first row; Save and Skip share the second */
+.idea-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.idea-actions .idea-try {
+  grid-column: 1 / -1;
+  min-height: calc(var(--tap-min) * 1.25);
+  font-size: var(--text-lg);
+}
+
+.action-quiet {
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 2px solid var(--color-border);
+}
+
+.action-secondary:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.idea-count {
+  text-align: center;
+  margin-top: var(--space-md);
+}
+
+.saved-title {
+  font-size: var(--text-lg);
+}
+
+.saved-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.saved-name {
+  font-weight: 700;
 }
 
 /* ---------- Options ---------- */

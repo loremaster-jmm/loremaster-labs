@@ -10,6 +10,18 @@
 
 ### Added
 
+- Ideas screen: one featured idea at a time with Try it / Save / Skip,
+  rotating through the whole idea bank (Draft Day picks first, then nearest).
+  "Try it" logs an outing so Home asks the check-in later. Saved ideas list.
+- On an idea's 3rd skip the app asks "Stop showing this one?". Removed ideas
+  are kept in a retired list (for the admin panel) and never suggested again,
+  including in Things to Do Now and the Loose tab.
+- Demo panel: jump to Ideas, and force the remove-idea prompt.
+
+## [0.1.0] - 2026-12-07
+
+### Added
+
 - v0.1 of Cliff's app: Home (check-in, What's new card, Today split Morning /
   Afternoon, 2 x 3 button grid), My Week, Loose tab, Things to Do Now pinned on
   every schedule screen, Options (light / dark / match phone, text size, map
@@ -20,7 +32,6 @@
 
 ## Roadmap
 
-- Ideas screen (Try / Save / Skip, retire after 3rd skip)
 - Map screen (radar around home)
 - Feedback screen (quick-tap chips + voice)
 - Stats screen (monthly scorecard, badges)

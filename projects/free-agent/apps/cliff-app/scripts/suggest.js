@@ -80,7 +80,11 @@ export function pickThingsToDo({ activities, ideas, profile, state, date }) {
   const sortNear = byDistance(profile.home);
 
   const fitActivities = activities.filter((item) => fitsRightNow(item, date, context));
-  const fitIdeas = ideas.filter((item) => fitsRightNow(item, date, context));
+  // Why skip retired ideas: Cliff asked not to see them again.
+  const retired = (state.retiredIdeas ?? []).map((entry) => entry.id);
+  const fitIdeas = ideas.filter(
+    (item) => !retired.includes(item.id) && fitsRightNow(item, date, context),
+  );
   const everything = [...fitActivities, ...fitIdeas];
 
   const picks = [];

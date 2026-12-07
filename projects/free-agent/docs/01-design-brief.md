@@ -41,7 +41,7 @@ Claude → small update with a What's new note.
 | Loose            | Roomy 2 to 3 hour blocks; open blocks offer an idea; nothing is a commitment           | v0.1   |
 | Things to Do Now | Exactly three picks: favorite, liked, new; open now, time of day, distance, heat       | v0.1   |
 | Activities       | His regulars                                                                           | Later  |
-| Ideas            | Featured card, Try / Save / Skip; ask to remove after 3rd skip                         | Later  |
+| Ideas            | Featured card, Try / Save / Skip; ask to remove after 3rd skip                         | v0.2   |
 | Map              | Radar around home, 25 mi, filters                                                      | Later  |
 | Feedback         | Quick-tap chips + speech to text                                                       | Later  |
 | Stats            | Headline number, monthly scorecard, badges                                             | Later  |
