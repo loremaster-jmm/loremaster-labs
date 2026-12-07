@@ -26,6 +26,7 @@ loremaster-labs/
   index.html            launcher: front page of the hosted site
   404.html              page for addresses that don't exist
   scripts/              repo tools (build-site.js gathers web files for hosting)
+  worker/               small server program: routes /api/<project>/ calls, checks sign-in
   wrangler.jsonc        hosting settings
   README.md             you are here (technical overview)
   TLDR.md               plain-English one-pager with a diagram
@@ -77,6 +78,14 @@ site, and every pull request gets its own preview link in a comment.
 - `scripts/build-site.js` copies only the web files (launcher, `shared/styles/`,
   each project's `apps/` and `data/`) into `dist/`, which is what goes online.
 - `index.html` at the root is the launcher: the site's front page.
+- `worker/index.js` runs only for `/api/` addresses and hands each call to
+  that project's `projects/<name>/worker/` code. `worker/access.js` checks
+  the login service's signed pass on every call.
+- Databases are listed in `wrangler.jsonc`; pull request previews get their
+  own preview database so tests never touch real data.
+- Settings that hold emails or login details (`ACCESS_TEAM_DOMAIN`,
+  `ACCESS_AUD`, `CLIFF_EMAILS`, `ADMIN_EMAILS`) live in the hosting
+  dashboard, never in the repo. `keep_vars` stops deploys from wiping them.
 - Keys are never committed. The map key is a hosting build variable,
   `MAPBOX_TOKEN`, that `build-site.js` writes into the site copy. Without it
   the map screen shows its place list only.

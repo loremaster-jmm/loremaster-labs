@@ -4,6 +4,7 @@
   What it does, top to bottom:
     1. One check-in question about his last outing (when one is waiting).
     2. A What's new card after an update (dismissible).
+    2b. A "Picked for you" card when John has nudged an idea.
     3. Today, in large print, split Morning / Afternoon.
     4. Six big buttons in a 2 x 3 grid.
     5. Small What's new and Options links.
@@ -13,6 +14,7 @@
 import { now, greeting, friendlyTime, localStamp, DAY_NAMES } from "../clock.js";
 import { planFor } from "../schedule.js";
 import { escapeHtml, thingsToDoNowBar, findItem, showToast } from "../ui.js";
+import { directionsUrl } from "../places.js";
 
 const ONE_HOUR_MS = 60 * 60 * 1000;
 
@@ -69,6 +71,37 @@ function whatsNewCard(note) {
       <h2 id="whats-new-title">🎉 ${escapeHtml(note.title)}</h2>
       <ul class="bullets">${note.body.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>
       <button class="text-button" data-dismiss-note="${escapeHtml(note.id)}" type="button">Got it</button>
+    </section>`;
+}
+
+// ---------- Picked for you (nudges from the admin panel) ----------
+// Why no name on it: the card is about the idea, not who suggested it.
+
+function pendingNudge(ctx) {
+  return (
+    (ctx.data.nudges ?? []).find(
+      (nudge) => !ctx.state.dismissedNudges.includes(nudge.id) && findItem(ctx, nudge.ideaId),
+    ) ?? null
+  );
+}
+
+function nudgeCard(ctx, nudge) {
+  const item = findItem(ctx, nudge.ideaId);
+  return `
+    <section class="card nudge-card" aria-labelledby="nudge-title">
+      <p class="reason-label">📌 Picked for you</p>
+      <h2 id="nudge-title" class="pick-title">${escapeHtml(item.title)}</h2>
+      <p class="pick-blurb">${escapeHtml(nudge.note || item.blurb)}</p>
+      <div class="idea-actions">
+        <button class="action-button action-primary" type="button" data-nudge="try">👋 I'll try it</button>
+        ${
+          item.place
+            ? `<a class="action-button action-secondary" target="_blank" rel="noopener"
+                  href="${directionsUrl(item.place, ctx.state.settings.mapApp)}">Directions</a>`
+            : ""
+        }
+        <button class="action-button action-quiet" type="button" data-nudge="later">Not now</button>
+      </div>
     </section>`;
 }
 
@@ -141,6 +174,7 @@ function buttonGrid() {
 export function render(ctx) {
   const outing = pendingCheckIn(ctx);
   const note = unseenNote(ctx);
+  const nudge = pendingNudge(ctx);
   const date = now();
   return `
     <header class="home-header">
@@ -152,6 +186,7 @@ export function render(ctx) {
     </header>
     ${outing ? checkInCard(ctx, outing) : ""}
     ${note ? whatsNewCard(note) : ""}
+    ${nudge ? nudgeCard(ctx, nudge) : ""}
     ${todayCard(ctx)}
     ${buttonGrid()}
     <p class="small-links">
@@ -185,6 +220,25 @@ export function bind(ctx, root) {
           answer === "yes" ? "Great! We'll suggest it again." : "Got it. Thanks for telling us.",
         );
       }
+      ctx.rerender();
+    });
+  });
+
+  // Picked for you: "I'll try it" logs an outing (check-in asks later)
+  root.querySelectorAll("[data-nudge]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const nudge = pendingNudge(ctx);
+      if (!nudge) return;
+      if (button.dataset.nudge === "try") {
+        ctx.state.outings.push({
+          activityId: nudge.ideaId,
+          at: localStamp(now()),
+          checkedIn: false,
+        });
+        showToast("Have fun! We'll ask how it went.");
+      }
+      ctx.state.dismissedNudges.push(nudge.id);
+      ctx.saveState();
       ctx.rerender();
     });
   });

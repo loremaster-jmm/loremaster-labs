@@ -15,10 +15,13 @@ now. John gets a private demo panel today, and an admin panel later.
 
 ## Tools in this project
 
-| Folder             | What it is                                                                            |
-| ------------------ | ------------------------------------------------------------------------------------- |
-| `apps/cliff-app/`  | Cliff's app: Home, My Week, Loose, Things to Do Now, Ideas, Map, Options, What's new. |
-| `apps/demo-panel/` | John's sandbox: the real app in a phone frame, on fake data, with controls.           |
+| Folder              | What it is                                                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `apps/cliff-app/`   | Cliff's app: Home, My Week, Loose, Things to Do Now, Ideas, Map, Activities, Feedback, Stats, Options, What's new. |
+| `apps/demo-panel/`  | John's sandbox: the real app in a phone frame, on fake data, with controls.                                        |
+| `apps/admin-panel/` | John's admin panel: Overview, Feedback, Ideas (edit, add, restore, nudge), Updates, Tools.                         |
+| `worker/api.js`     | The API that saves Cliff's taps to the responses database.                                                         |
+| `database/`         | Database layout (numbered migrations) and how to change it.                                                        |
 
 ## Run it locally
 
@@ -50,6 +53,9 @@ apps/cliff-app/
     main.js                  start-up, demo mode, screen switching (#home, #now ...)
     clock.js                 the current time (frozen in demo mode), day blocks
     store.js                 saves taps on the phone, in separate "cliff" and "demo" shelves
+    sync.js                  copies Cliff's taps to and from the responses database
+    shared.js                applies John's admin-panel settings (idea edits, nudges, notes)
+    state-defaults.js        the shape of Cliff's saved taps, shared with the admin panel
     data.js                  loads the files in data/
     places.js                distance from home, opening hours, directions links
     schedule.js              what is planned on a given day
@@ -59,7 +65,7 @@ apps/cliff-app/
 ```
 
 Navigation uses the address hash (`#home`, `#my-week`, `#loose`, `#now`, `#ideas`, `#map`,
-`#options`, `#whats-new`), so the phone's back button works naturally.
+`#activities`, `#feedback`, `#stats`, `#options`, `#whats-new`), so the phone's back button works naturally.
 
 ## Data
 
@@ -82,5 +88,8 @@ shelf (`free-agent:demo:*`) that is wiped on every load. Extra options:
 
 ## Not yet
 
-Taps are still saved on the phone only; the database and admin panel are next. See the roadmap in
+Taps save to the phone and, once Cliff is signed in, to the responses
+database (see [database/README.md](database/README.md) and
+`worker/api.js`). John's admin panel reads them and saves its own
+settings separately, so the two never overwrite each other. See the roadmap in
 [CHANGELOG.md](CHANGELOG.md).

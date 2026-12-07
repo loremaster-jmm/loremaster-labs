@@ -27,3 +27,9 @@
 | 17  | 2026-12-07 | Regulars are counted with "I went today" on Activities, with no check-in   | He already knows he likes his gym; asking "would you go again?" every visit would nag.          |
 | 18  | 2026-12-07 | Stats counts every logged outing (Try it + I went today)                   | One simple rule Cliff can trust: if he tapped it, it counts.                                    |
 | 19  | 2026-12-07 | Feedback keeps Cliff's exact words, chip optional, words optional          | One tap is enough; John reads his own words in the admin panel.                                 |
+| 20  | 2026-12-07 | Cliff's taps saved as one JSON object per person, plus 30 days of history  | New features need no database change; any moment in the last month can be restored.             |
+| 21  | 2026-12-07 | Phone copy is written first; the newer copy (phone or database) wins       | Works with no signal; a new phone picks up his taps after sign-in.                              |
+| 22  | 2026-12-07 | Roles come from email lists in the hosting dashboard (cliff, admin)        | Emails stay out of the repo; John can read Cliff's taps for the admin panel.                    |
+| 23  | 2026-12-07 | John's settings are stored apart from Cliff's taps (`shared_data`)         | Cliff's phone and the admin panel never overwrite each other's saves.                           |
+| 24  | 2026-12-07 | Nudges show on Home as "Picked for you", with no name on them              | The card is about the idea; plans stay Cliff's own.                                             |
+| 25  | 2026-12-07 | "Skip the check-in next time" is a time stamp, not an on/off switch        | Each press skips exactly one launch and can't get stuck on.                                     |

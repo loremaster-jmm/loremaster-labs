@@ -150,6 +150,21 @@
             "at": "2027-02-12T14:00"
           }
         ]
+      },
+      "shared": {
+        "nudges": [
+          {
+            "id": "nudge-demo-1",
+            "ideaId": "cards-glendale-adult-center",
+            "note": "Example nudge: rummy tables most weekdays, friendly crowd.",
+            "at": "2027-02-16T18:00:00Z"
+          }
+        ],
+        "whatsNew": [],
+        "ideaEdits": {},
+        "addedIdeas": [],
+        "restoredIdeas": [],
+        "suppressCheckInAt": null
       }
     },
     "summer-heat": {
