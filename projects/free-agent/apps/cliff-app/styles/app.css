@@ -525,6 +525,113 @@ ol {
   font-weight: 700;
 }
 
+/* ---------- Map ---------- */
+.map-slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.map-slider input {
+  width: 100%;
+  height: var(--tap-min);
+  accent-color: var(--color-primary);
+}
+
+.map-box {
+  position: relative;
+  height: 55vh;
+  min-height: 18rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.map-loading {
+  padding: var(--space-lg);
+  text-align: center;
+}
+
+.map-home {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+/* Why big pins: easy to hit with one thumb (44px touch area around a 22px dot) */
+.map-pin {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  box-shadow:
+    0 0 0 11px transparent,
+    0 1px 4px rgb(0 0 0 / 40%);
+  cursor: pointer;
+}
+
+.map-pin.is-selected {
+  width: 30px;
+  height: 30px;
+  border-width: 4px;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: var(--space-sm) 0 var(--space-md);
+}
+
+.map-legend i,
+.place-dot {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: 50%;
+  margin-right: var(--space-xs);
+  vertical-align: middle;
+  flex: none;
+}
+
+.map-hint {
+  text-align: center;
+  margin-bottom: var(--space-md);
+}
+
+.place-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-sm) 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.place-row[aria-pressed="true"] .place-card [data-star] {
+  grid-column: 1 / -1;
+}
+
+.place-row-title {
+  color: var(--color-primary);
+}
+
+.place-row-title {
+  flex: 1;
+  font-weight: 700;
+}
+
 /* ---------- Options ---------- */
 .option-group {
   border: 1px solid var(--color-border);

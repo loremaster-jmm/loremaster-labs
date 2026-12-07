@@ -1,0 +1,6 @@
+{
+  "mapboxToken": "",
+  "mapLibraryVersion": "3.35.2",
+  "mapStyleLight": "mapbox://styles/mapbox/streets-v12",
+  "mapStyleDark": "mapbox://styles/mapbox/dark-v11"
+}

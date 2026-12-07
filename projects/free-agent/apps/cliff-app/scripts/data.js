@@ -22,10 +22,11 @@ async function loadJson(fileName) {
  * @returns {Promise<{ideas, profile, whatsNew, scenario}>}
  */
 export async function loadAppData(demoScenarioId) {
-  const [ideaBank, profile, whatsNew] = await Promise.all([
+  const [ideaBank, profile, whatsNew, config] = await Promise.all([
     loadJson("idea-bank.json"),
     loadJson("cliff-starting-profile.json"),
     loadJson("whats-new.json"),
+    loadJson("app-config.json"),
   ]);
 
   let ideas = ideaBank.ideas;
@@ -52,6 +53,7 @@ export async function loadAppData(demoScenarioId) {
     ideas,
     profile: { ...profile, activities, myWeek },
     whatsNew: whatsNew.notes,
+    config,
     scenario,
   };
 }

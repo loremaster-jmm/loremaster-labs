@@ -77,6 +77,9 @@ site, and every pull request gets its own preview link in a comment.
 - `scripts/build-site.js` copies only the web files (launcher, `shared/styles/`,
   each project's `apps/` and `data/`) into `dist/`, which is what goes online.
 - `index.html` at the root is the launcher: the site's front page.
+- Keys are never committed. The map key is a hosting build variable,
+  `MAPBOX_TOKEN`, that `build-site.js` writes into the site copy. Without it
+  the map screen shows its place list only.
 
 Product names and how they map to our descriptive names are listed once, in
 [CONVENTIONS.md](CONVENTIONS.md#glossary).
