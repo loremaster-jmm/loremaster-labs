@@ -71,7 +71,8 @@ form.addEventListener("change", (event) => {
 document.querySelectorAll("[data-trigger]").forEach((button) => {
   button.addEventListener("click", () => {
     trigger = button.dataset.trigger;
-    screen = "home"; // Why: check-in, What's new and first launch all show on Home
+    // Why: the remove-idea prompt lives on Ideas; everything else shows on Home
+    screen = trigger === "remove-prompt" ? "ideas" : "home";
     refreshFrame();
   });
 });

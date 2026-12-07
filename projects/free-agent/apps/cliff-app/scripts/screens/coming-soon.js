@@ -1,7 +1,7 @@
 /*
   scripts/screens/coming-soon.js
   What this file is: a friendly placeholder for screens that arrive in later
-  updates (Activities, Ideas, Map, Feedback, Stats).
+  updates (Activities, Map, Feedback, Stats).
   Why a placeholder instead of hiding the buttons: Cliff learns the Home
   layout once; buttons never move when the real screens arrive.
 */
@@ -13,11 +13,6 @@ const UPCOMING = {
     title: "Activities",
     icon: "🏅",
     text: "Your regulars, with directions and a star for favorites.",
-  },
-  ideas: {
-    title: "Ideas",
-    icon: "💡",
-    text: "One new thing to try at a time. Try it, save it, or skip it.",
   },
   map: { title: "Map", icon: "🗺️", text: "Everything nearby on a map, centered on home." },
   feedback: {

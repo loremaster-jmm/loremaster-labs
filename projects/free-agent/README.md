@@ -15,10 +15,10 @@ now. John gets a private demo panel today, and an admin panel later.
 
 ## Tools in this project
 
-| Folder             | What it is                                                                  |
-| ------------------ | --------------------------------------------------------------------------- |
-| `apps/cliff-app/`  | Cliff's app: Home, My Week, Loose, Things to Do Now, Options, What's new.   |
-| `apps/demo-panel/` | John's sandbox: the real app in a phone frame, on fake data, with controls. |
+| Folder             | What it is                                                                       |
+| ------------------ | -------------------------------------------------------------------------------- |
+| `apps/cliff-app/`  | Cliff's app: Home, My Week, Loose, Things to Do Now, Ideas, Options, What's new. |
+| `apps/demo-panel/` | John's sandbox: the real app in a phone frame, on fake data, with controls.      |
 
 ## Run it locally
 
@@ -58,7 +58,7 @@ apps/cliff-app/
     screens/                 one file per screen
 ```
 
-Navigation uses the address hash (`#home`, `#my-week`, `#loose`, `#now`,
+Navigation uses the address hash (`#home`, `#my-week`, `#loose`, `#now`, `#ideas`,
 `#options`, `#whats-new`), so the phone's back button works naturally.
 
 ## Data
@@ -77,10 +77,10 @@ Adding `?demo=<scenario>` to the app address switches to demo mode:
 fake scenario data, a frozen clock, a "DEMO" banner, and a separate storage
 shelf (`free-agent:demo:*`) that is wiped on every load. Extra options:
 `now=2027-07-14T14:00`, `theme=light|dark|match`, `text=large|extra-large`,
-`trigger=check-in|whats-new|first-launch`. The demo panel builds these for you.
+`trigger=check-in|whats-new|first-launch|remove-prompt`. The demo panel builds these for you.
 
 ## Not yet
 
-Ideas, Map, Feedback, Stats and Activities show a "Coming soon" card.
+Map, Feedback, Stats and Activities show a "Coming soon" card.
 No hosting, database or admin panel yet. See the roadmap in
 [CHANGELOG.md](CHANGELOG.md).

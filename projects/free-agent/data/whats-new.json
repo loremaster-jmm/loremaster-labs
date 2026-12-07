@@ -1,6 +1,16 @@
 {
   "notes": [
     {
+      "id": "v0-2",
+      "date": "2026-12-07",
+      "title": "New: Ideas",
+      "body": [
+        "Tap Ideas on Home to see one new thing to try at a time.",
+        "Try it, save it for later, or skip it. Skipped ideas come back around.",
+        "Skip one three times and we'll ask if you want it gone for good."
+      ]
+    },
+    {
       "id": "v0-1",
       "date": "2026-12-07",
       "title": "Welcome to Free Agent",

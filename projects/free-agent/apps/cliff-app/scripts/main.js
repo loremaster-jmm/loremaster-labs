@@ -15,6 +15,7 @@ import * as home from "./screens/home.js";
 import * as myWeek from "./screens/my-week.js";
 import * as loose from "./screens/loose.js";
 import * as thingsToDoNow from "./screens/things-to-do-now.js";
+import * as ideas from "./screens/ideas.js";
 import * as comingSoon from "./screens/coming-soon.js";
 import * as whatsNew from "./screens/whats-new.js";
 import * as options from "./screens/options.js";
@@ -25,6 +26,7 @@ const SCREENS = {
   "my-week": myWeek,
   loose,
   now: thingsToDoNow,
+  ideas,
   "whats-new": whatsNew,
   options,
 };
@@ -37,18 +39,28 @@ const DEFAULT_STATE = {
   outings: [],
   favorites: [],
   seenWhatsNew: [],
+  // Ideas screen: where the rotation is, saved ideas, skip counts, and
+  // ideas Cliff asked to remove (kept so John can restore them)
+  ideaCursor: 0,
+  savedIdeas: [],
+  ideaSkips: {},
+  retiredIdeas: [],
   suppressCheckInOnce: false,
   settings: { theme: "match", textSize: "large", mapApp: "google" },
 };
 
 function loadState(store) {
   const saved = store.get("state", {});
-  return { ...DEFAULT_STATE, ...saved, settings: { ...DEFAULT_STATE.settings, ...saved.settings } };
+  // Why structuredClone: a fresh copy of the defaults, so pushing to a list
+  // never changes DEFAULT_STATE itself.
+  const fresh = structuredClone(DEFAULT_STATE);
+  return { ...fresh, ...saved, settings: { ...fresh.settings, ...saved.settings } };
 }
 
 // ---------- Demo mode ----------
 // Address options (demo only): demo=<scenario>, now=<date-time>,
-// theme=light|dark|match, text=large|extra-large, trigger=check-in|whats-new|first-launch
+// theme=light|dark|match, text=large|extra-large,
+// trigger=check-in|whats-new|first-launch|remove-prompt
 function readDemoOptions() {
   const params = new URLSearchParams(location.search);
   const scenario = params.get("demo");
@@ -69,7 +81,7 @@ function readDemoOptions() {
  */
 function seedDemoState(store, scenario, demo) {
   store.clear();
-  const state = { ...DEFAULT_STATE, ...structuredClone(scenario.state) };
+  const state = { ...structuredClone(DEFAULT_STATE), ...structuredClone(scenario.state) };
   state.settings = {
     ...DEFAULT_STATE.settings,
     theme: demo.theme ?? "match",
@@ -80,6 +92,19 @@ function seedDemoState(store, scenario, demo) {
     state.outings.push({ activityId: "gym-eos-fitness", at: scenario.now, checkedIn: false });
   }
   store.set("state", state);
+  return state;
+}
+
+/**
+ * Demo only: make the first idea on the Ideas screen show the
+ * "Stop showing this one?" prompt, as if Cliff had skipped it 3 times.
+ */
+function seedRemovePrompt(store, ctxLike) {
+  const first = ideas.ideasInRotation(ctxLike)[0];
+  if (!first) return;
+  ctxLike.state.ideaCursor = 0;
+  ctxLike.state.ideaSkips[first.id] = ideas.SKIP_LIMIT;
+  store.set("state", ctxLike.state);
 }
 
 function showDemoBanner(scenario) {
@@ -96,7 +121,8 @@ async function start() {
 
   if (demo && data.scenario) {
     setFixedNow(demo.now ?? data.scenario.now);
-    seedDemoState(store, data.scenario, demo);
+    const seeded = seedDemoState(store, data.scenario, demo);
+    if (demo.trigger === "remove-prompt") seedRemovePrompt(store, { data, state: seeded });
     showDemoBanner(data.scenario);
   }
 
