@@ -7,12 +7,13 @@
 
 # Data
 
-| File                          | What it holds                                        | Who edits it  |
-| ----------------------------- | ---------------------------------------------------- | ------------- |
-| `idea-bank.json`              | Local ideas the app can suggest                      | John + Claude |
-| `cliff-starting-profile.json` | Home area, radius, Cliff's real activities and plans | John + Claude |
-| `whats-new.json`              | Update notes, newest first                           | John + Claude |
-| `demo-scenarios.json`         | FAKE stories for the demo panel only                 | Claude        |
+| File                          | What it holds                                         | Who edits it  |
+| ----------------------------- | ----------------------------------------------------- | ------------- |
+| `idea-bank.json`              | Local ideas the app can suggest                       | John + Claude |
+| `cliff-starting-profile.json` | Home area, radius, Cliff's real activities and plans  | John + Claude |
+| `app-config.json`             | Map library version, map styles (key added at deploy) | John + Claude |
+| `whats-new.json`              | Update notes, newest first                            | John + Claude |
+| `demo-scenarios.json`         | FAKE stories for the demo panel only                  | Claude        |
 
 ## Idea fields
 

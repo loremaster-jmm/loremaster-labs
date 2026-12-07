@@ -16,6 +16,7 @@ import * as myWeek from "./screens/my-week.js";
 import * as loose from "./screens/loose.js";
 import * as thingsToDoNow from "./screens/things-to-do-now.js";
 import * as ideas from "./screens/ideas.js";
+import * as map from "./screens/map.js";
 import * as comingSoon from "./screens/coming-soon.js";
 import * as whatsNew from "./screens/whats-new.js";
 import * as options from "./screens/options.js";
@@ -27,6 +28,7 @@ const SCREENS = {
   loose,
   now: thingsToDoNow,
   ideas,
+  map,
   "whats-new": whatsNew,
   options,
 };

@@ -17,6 +17,11 @@
   are kept in a retired list (for the admin panel) and never suggested again,
   including in Things to Do Now and the Loose tab.
 - Demo panel: jump to Ideas, and force the remove-idea prompt.
+- Map screen: a "radar" around home with pins for regulars (teal), new
+  ideas (orange) and favorites (gold); distance slider (1 to 25 miles),
+  category chips and a Favorites filter; tap a pin or list row for details,
+  Directions, Call, Website, his rating, and a favorite star. A large-print
+  list under the map works even when the map can't load.
 
 ## [0.1.0] - 2026-12-07
 
@@ -32,7 +37,6 @@
 
 ## Roadmap
 
-- Map screen (radar around home)
 - Feedback screen (quick-tap chips + voice)
 - Stats screen (monthly scorecard, badges)
 - Admin panel, responses database, hosting

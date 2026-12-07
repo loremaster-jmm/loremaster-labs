@@ -15,10 +15,10 @@ now. John gets a private demo panel today, and an admin panel later.
 
 ## Tools in this project
 
-| Folder             | What it is                                                                       |
-| ------------------ | -------------------------------------------------------------------------------- |
-| `apps/cliff-app/`  | Cliff's app: Home, My Week, Loose, Things to Do Now, Ideas, Options, What's new. |
-| `apps/demo-panel/` | John's sandbox: the real app in a phone frame, on fake data, with controls.      |
+| Folder             | What it is                                                                            |
+| ------------------ | ------------------------------------------------------------------------------------- |
+| `apps/cliff-app/`  | Cliff's app: Home, My Week, Loose, Things to Do Now, Ideas, Map, Options, What's new. |
+| `apps/demo-panel/` | John's sandbox: the real app in a phone frame, on fake data, with controls.           |
 
 ## Run it locally
 
@@ -58,7 +58,7 @@ apps/cliff-app/
     screens/                 one file per screen
 ```
 
-Navigation uses the address hash (`#home`, `#my-week`, `#loose`, `#now`, `#ideas`,
+Navigation uses the address hash (`#home`, `#my-week`, `#loose`, `#now`, `#ideas`, `#map`,
 `#options`, `#whats-new`), so the phone's back button works naturally.
 
 ## Data
@@ -67,6 +67,7 @@ Navigation uses the address hash (`#home`, `#my-week`, `#loose`, `#now`, `#ideas
 | ------------------------------------ | ----------------------------------------------------------- |
 | `data/idea-bank.json`                | Tagged local ideas (see [data/README.md](data/README.md))   |
 | `data/cliff-starting-profile.json`   | Home area, radius, his real activities and plans            |
+| `data/app-config.json`               | Map library version and styles (key added at deploy)        |
 | `data/whats-new.json`                | Update notes shown on Home                                  |
 | `data/demo-scenarios.json`           | Fake stories for the demo panel only                        |
 | Phone storage (`free-agent:cliff:*`) | Cliff's taps for now; moves to the responses database later |
@@ -81,6 +82,6 @@ shelf (`free-agent:demo:*`) that is wiped on every load. Extra options:
 
 ## Not yet
 
-Map, Feedback, Stats and Activities show a "Coming soon" card.
+Feedback, Stats and Activities show a "Coming soon" card.
 No hosting, database or admin panel yet. See the roadmap in
 [CHANGELOG.md](CHANGELOG.md).

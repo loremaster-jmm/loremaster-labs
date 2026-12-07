@@ -42,7 +42,7 @@ Claude → small update with a What's new note.
 | Things to Do Now | Exactly three picks: favorite, liked, new; open now, time of day, distance, heat       | v0.1   |
 | Activities       | His regulars                                                                           | Later  |
 | Ideas            | Featured card, Try / Save / Skip; ask to remove after 3rd skip                         | v0.2   |
-| Map              | Radar around home, 25 mi, filters                                                      | Later  |
+| Map              | Radar around home, 25 mi, filters                                                      | v0.2   |
 | Feedback         | Quick-tap chips + speech to text                                                       | Later  |
 | Stats            | Headline number, monthly scorecard, badges                                             | Later  |
 | What's new       | Dismissible card, reopen from Home link                                                | v0.1   |

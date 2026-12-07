@@ -3,11 +3,12 @@
     {
       "id": "v0-2",
       "date": "2026-12-07",
-      "title": "New: Ideas",
+      "title": "New: Ideas and Map",
       "body": [
         "Tap Ideas on Home to see one new thing to try at a time.",
         "Try it, save it for later, or skip it. Skipped ideas come back around.",
-        "Skip one three times and we'll ask if you want it gone for good."
+        "Skip one three times and we'll ask if you want it gone for good.",
+        "Tap Map to see everything near home. Slide to show closer or farther places."
       ]
     },
     {
