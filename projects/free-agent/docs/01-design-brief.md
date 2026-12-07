@@ -40,11 +40,11 @@ Claude → small update with a What's new note.
 | My Week          | Fixed commitments; starts nearly empty                                                 | v0.1   |
 | Loose            | Roomy 2 to 3 hour blocks; open blocks offer an idea; nothing is a commitment           | v0.1   |
 | Things to Do Now | Exactly three picks: favorite, liked, new; open now, time of day, distance, heat       | v0.1   |
-| Activities       | His regulars                                                                           | Later  |
+| Activities       | His regulars; "I went today" counts a visit; directions, call, favorite star           | v0.2   |
 | Ideas            | Featured card, Try / Save / Skip; ask to remove after 3rd skip                         | v0.2   |
 | Map              | Radar around home, 25 mi, filters                                                      | v0.2   |
-| Feedback         | Quick-tap chips + speech to text                                                       | Later  |
-| Stats            | Headline number, monthly scorecard, badges                                             | Later  |
+| Feedback         | Quick-tap chips + speech to text                                                       | v0.2   |
+| Stats            | Headline number, monthly scorecard, badges                                             | v0.2   |
 | What's new       | Dismissible card, reopen from Home link                                                | v0.1   |
 
 ## Check-in rules

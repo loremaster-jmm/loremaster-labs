@@ -22,6 +22,19 @@
   category chips and a Favorites filter; tap a pin or list row for details,
   Directions, Call, Website, his rating, and a favorite star. A large-print
   list under the map works even when the map can't load.
+- Activities screen: his regulars with "I went today" (counts toward Stats
+  without asking the check-in), Directions, Call and a favorite star.
+- Feedback screen: five quick-tap chips, optional words typed or spoken
+  (mic button where the phone supports it), saved word for word for John.
+- Stats screen: big "you got out N times this month" number with last
+  month for comparison, this month's MVP, a scorecard per place with his
+  thumbs, and trading-card milestone badges.
+- Demo panel: jump to Activities, Feedback and Stats; Busy month scenario
+  has a realistic month of outings.
+
+### Removed
+
+- The "Coming soon" placeholder: every Home button now opens a real screen.
 
 ## [0.1.0] - 2026-12-07
 

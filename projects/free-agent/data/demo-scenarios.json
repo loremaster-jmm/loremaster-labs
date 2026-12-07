@@ -62,12 +62,94 @@
         ],
         "outings": [
           {
+            "activityId": "gym-eos-fitness",
+            "at": "2027-01-06T06:30",
+            "checkedIn": true
+          },
+          {
+            "activityId": "gym-eos-fitness",
+            "at": "2027-01-13T06:30",
+            "checkedIn": true
+          },
+          {
+            "activityId": "gym-eos-fitness",
+            "at": "2027-01-20T06:30",
+            "checkedIn": true
+          },
+          {
+            "activityId": "gym-eos-fitness",
+            "at": "2027-01-27T06:30",
+            "checkedIn": true
+          },
+          {
+            "activityId": "poker-deer-valley-senior-center",
+            "at": "2027-01-22T09:30",
+            "checkedIn": true
+          },
+          {
+            "activityId": "gym-eos-fitness",
+            "at": "2027-02-02T06:30",
+            "checkedIn": true
+          },
+          {
+            "activityId": "gym-eos-fitness",
+            "at": "2027-02-04T06:30",
+            "checkedIn": true
+          },
+          {
+            "activityId": "gym-eos-fitness",
+            "at": "2027-02-09T06:30",
+            "checkedIn": true
+          },
+          {
+            "activityId": "gym-eos-fitness",
+            "at": "2027-02-11T06:30",
+            "checkedIn": true
+          },
+          {
+            "activityId": "gym-eos-fitness",
+            "at": "2027-02-16T06:30",
+            "checkedIn": true
+          },
+          {
+            "activityId": "poker-deer-valley-senior-center",
+            "at": "2027-02-05T09:30",
+            "checkedIn": true
+          },
+          {
+            "activityId": "poker-deer-valley-senior-center",
+            "at": "2027-02-12T09:30",
+            "checkedIn": true
+          },
+          {
+            "activityId": "breakfast-fast-eddies-diner",
+            "at": "2027-02-09T07:30",
+            "checkedIn": true
+          },
+          {
+            "activityId": "breakfast-fast-eddies-diner",
+            "at": "2027-02-16T07:30",
+            "checkedIn": true
+          },
+          {
+            "activityId": "musical-instrument-museum",
+            "at": "2027-02-03T13:00",
+            "checkedIn": true
+          },
+          {
             "activityId": "juniper-library",
             "at": "2027-02-16T14:00",
             "checkedIn": false
           }
         ],
-        "seenWhatsNew": ["v0-1"]
+        "seenWhatsNew": ["v0-1"],
+        "feedback": [
+          {
+            "chip": "working",
+            "text": "Poker group is fun, nice guys.",
+            "at": "2027-02-12T14:00"
+          }
+        ]
       }
     },
     "summer-heat": {

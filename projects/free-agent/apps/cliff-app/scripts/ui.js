@@ -55,3 +55,20 @@ export function showToast(message) {
     toast.hidden = true;
   }, 3000);
 }
+
+/** Cliff's latest thumbs-up or thumbs-down for a place, in words. */
+export function ratingLine(ctx, id) {
+  const latest = ctx.state.ratings
+    .filter((rating) => rating.activityId === id)
+    .sort((a, b) => b.at.localeCompare(a.at))[0];
+  if (!latest) return "Not rated yet";
+  return latest.liked ? "👍 You'd go again" : "👎 Not for you";
+}
+
+/** "+16029385688" becomes "(602) 938-5688". */
+export function formatPhone(phone) {
+  const digits = phone.replace(/\D/g, "").slice(-10);
+  return digits.length === 10
+    ? `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`
+    : phone;
+}

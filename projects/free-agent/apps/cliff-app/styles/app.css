@@ -5,7 +5,8 @@
   comes from shared/styles/brand-tokens.css, so light and dark mode work
   automatically.
   Sections: base, header, cards, check-in, today, button grid, inner
-  screens, My Week, Loose, Things to Do Now, options, pinned bar, extras.
+  screens, My Week, Loose, Things to Do Now, Ideas, Map, Activities,
+  Feedback, Stats, options, pinned bar, extras.
 */
 
 /* ---------- Base ---------- */
@@ -630,6 +631,165 @@ ol {
 .place-row-title {
   flex: 1;
   font-weight: 700;
+}
+
+/* ---------- Activities ---------- */
+.activity-card .went-button {
+  width: 100%;
+  margin-bottom: var(--space-sm);
+}
+
+/* ---------- Feedback ---------- */
+.feedback-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* Same look as the day chips, but they wrap instead of scrolling */
+.feedback-chip {
+  min-height: var(--tap-min);
+  padding: 0 var(--space-md);
+  border-radius: 999px;
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.feedback-chip[aria-pressed="true"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.feedback-text {
+  width: 100%;
+  margin-bottom: var(--space-sm);
+  padding: var(--space-sm);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+
+/* Why full width: Send is the one thing to tap on this screen */
+.send-button {
+  width: 100%;
+  min-height: calc(var(--tap-min) * 1.25);
+  font-size: var(--text-lg);
+}
+
+.feedback-last {
+  text-align: center;
+  margin-top: var(--space-md);
+}
+
+/* ---------- Stats ---------- */
+.stats-headline {
+  text-align: center;
+}
+
+/* Why so big: the one number Cliff should see from arm's length */
+.stats-number {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(var(--text-xl) * 2);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.stats-caption {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin: var(--space-sm) 0;
+}
+
+.stats-mvp {
+  border: 3px solid var(--color-highlight);
+}
+
+.score-list,
+.badge-shelf {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--tap-min);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.score-name {
+  flex: 1;
+  font-weight: 700;
+}
+
+.score-count {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+/* Trading-card badges: gold frame when earned, faded when not yet */
+.badge-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: var(--space-sm);
+  margin: var(--space-sm) 0 var(--space-xl);
+}
+
+.badge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-sm);
+  border-radius: var(--radius-md);
+  text-align: center;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.badge-card.earned {
+  border: 3px solid var(--color-highlight);
+}
+
+.badge-card.locked {
+  border: 3px dashed var(--color-border);
+  opacity: 0.7;
+}
+
+.badge-icon {
+  font-size: var(--text-xl);
+}
+
+.badge-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.badge-text {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* Read by screen readers, invisible on screen */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ---------- Options ---------- */
