@@ -127,3 +127,31 @@ input[type="datetime-local"] {
   border-radius: 34px;
   background: var(--color-bg);
 }
+
+/* ---------- Small screens (John on his phone) ---------- */
+/* Why: the 390px phone frame plus its bezel is wider than a real phone, so on
+   small screens the bezel goes away, the preview fills the width and comes first. */
+@media (max-width: 600px) {
+  body {
+    padding: var(--space-md);
+  }
+
+  .phone {
+    order: -1;
+    width: 100%;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .phone iframe {
+    width: 100%;
+    height: 78vh;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .controls {
+    max-width: none;
+  }
+}
