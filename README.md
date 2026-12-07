@@ -23,6 +23,7 @@ reuse code from `shared/`.
 
 ```text
 loremaster-labs/
+  index.html            launcher: front page of the hosted site
   README.md             you are here (technical overview)
   TLDR.md               plain-English one-pager with a diagram
   CONVENTIONS.md        naming rules, comment style, glossary of terms

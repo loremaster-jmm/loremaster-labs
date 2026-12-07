@@ -1,0 +1,85 @@
+<!--
+  index.html
+  What this file is: the launcher, the front page of the hosted site.
+  What it does: links to every tool in the repo. When the site is hosted,
+  this is the first page you see at the site's address.
+  Why it's here: hosting serves the repo root, and the apps reach the
+  shared brand styles from here. Cliff will later get his own direct link.
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>loremaster-labs</title>
+    <link rel="icon" href="projects/free-agent/apps/cliff-app/images/app-icon.png" />
+    <link rel="stylesheet" href="shared/styles/brand-tokens.css" />
+    <style>
+      /* Launcher layout: one centered column of big links */
+      body {
+        margin: 0;
+        padding: var(--space-xl) var(--space-md);
+        background: var(--color-bg);
+        color: var(--color-text);
+        font-family: var(--font-body);
+      }
+      main {
+        max-width: 32rem;
+        margin: 0 auto;
+      }
+      h1,
+      h2 {
+        font-family: var(--font-display);
+      }
+      .tool {
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+        padding: var(--space-md);
+        margin-bottom: var(--space-md);
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+        color: var(--color-text);
+        text-decoration: none;
+      }
+      .tool img {
+        border-radius: var(--radius-md);
+      }
+      .tool strong {
+        display: block;
+        font-size: var(--text-md);
+      }
+      .tool span {
+        color: var(--color-text-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>loremaster-labs</h1>
+
+      <!-- Free Agent: one link per tool -->
+      <h2>Free Agent</h2>
+      <a class="tool" href="projects/free-agent/apps/demo-panel/">
+        <img
+          src="projects/free-agent/apps/cliff-app/images/app-icon.png"
+          alt=""
+          width="56"
+          height="56"
+        />
+        <div><strong>Demo panel</strong><span>The app on fake data, with controls</span></div>
+      </a>
+      <a class="tool" href="projects/free-agent/apps/cliff-app/">
+        <img
+          src="projects/free-agent/apps/cliff-app/images/logo.png"
+          alt=""
+          width="56"
+          height="56"
+        />
+        <div><strong>Cliff's app</strong><span>The real app (data stays on the device)</span></div>
+      </a>
+    </main>
+  </body>
+</html>
