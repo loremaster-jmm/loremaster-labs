@@ -2,10 +2,18 @@
   scripts/screens/options.js
   What this file is: Cliff's short Options screen.
   What it does: lets him pick light or dark (or match his phone), text size,
-  and which map app opens for directions. More options come later.
+  and which map app opens for directions. A line at the bottom says where
+  his taps are saved (his account, or this phone only).
 */
 
 import { backButton } from "../ui.js";
+import { syncStatus } from "../sync.js";
+
+const SAVED_WHERE = {
+  synced: "✓ Your taps are saved to your account.",
+  pending: "Saving to your account…",
+  "phone-only": "Your taps are saved on this phone.",
+};
 
 const CHOICES = [
   {
@@ -55,7 +63,8 @@ export function render(ctx) {
   return `
     ${backButton()}
     <h1 class="screen-title">Options</h1>
-    ${groups}`;
+    ${groups}
+    <p class="muted saved-where">${ctx.isDemo ? "Demo: nothing is saved for real." : SAVED_WHERE[syncStatus()]}</p>`;
 }
 
 export function bind(ctx, root) {

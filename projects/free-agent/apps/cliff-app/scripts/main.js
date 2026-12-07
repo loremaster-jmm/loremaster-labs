@@ -3,7 +3,8 @@
   What this file is: the starting point of Cliff's app.
   What it does:
     1. Works out whether this is real use or a demo (demo=... in the address).
-    2. Loads the data files and Cliff's saved taps.
+    2. Loads the data files and Cliff's saved taps (phone copy, then the
+       responses database when he is signed in; see sync.js).
     3. Shows the right screen for the address (#home, #my-week ...) and
        redraws it whenever something changes.
 */
@@ -11,6 +12,7 @@
 import { setFixedNow } from "./clock.js";
 import { createStore } from "./store.js";
 import { loadAppData } from "./data.js";
+import { pullOnStart, schedulePush, retryWhenOnline } from "./sync.js";
 import * as home from "./screens/home.js";
 import * as myWeek from "./screens/my-week.js";
 import * as loose from "./screens/loose.js";
@@ -55,11 +57,14 @@ const DEFAULT_STATE = {
   // Feedback screen: notes for John, word for word
   feedback: [],
   suppressCheckInOnce: false,
+  // When this copy was last saved (real time, ISO). Decides which copy wins
+  // when the phone and the database differ.
+  savedAt: null,
   settings: { theme: "match", textSize: "large", mapApp: "google" },
 };
 
-function loadState(store) {
-  const saved = store.get("state", {});
+/** Saved taps filled out with defaults for anything added since they were saved. */
+function withDefaults(saved) {
   // Why structuredClone: a fresh copy of the defaults, so pushing to a list
   // never changes DEFAULT_STATE itself.
   const fresh = structuredClone(DEFAULT_STATE);
@@ -135,7 +140,11 @@ async function start() {
     showDemoBanner(data.scenario);
   }
 
-  const state = loadState(store);
+  let state = withDefaults(store.get("state", {}));
+  if (!demo) {
+    state = withDefaults(await pullOnStart(state, store));
+    retryWhenOnline(() => state, store);
+  }
   state.launchCount += 1;
 
   // Check-in rules for this launch: never on first launch, and never when
@@ -151,7 +160,11 @@ async function start() {
     checkInAllowed,
     forceCheckIn: demo?.trigger === "check-in",
     forceWhatsNew: demo?.trigger === "whats-new",
-    saveState: () => store.set("state", state),
+    saveState: () => {
+      state.savedAt = new Date().toISOString();
+      store.set("state", state);
+      if (!demo) schedulePush(state, store);
+    },
     applySettings: () => applySettings(state.settings),
     rerender: () => renderCurrent(ctx, root),
   };

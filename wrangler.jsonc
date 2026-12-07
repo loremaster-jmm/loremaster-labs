@@ -2,15 +2,18 @@
   wrangler.jsonc
   What this file is: hosting settings, read by the hosting tool on every deploy.
   What it does: runs scripts/build-site.js to gather the web files into
-  dist/, then publishes dist/ as a static site. No server code yet; that
-  arrives with the responses database. Product names behind "hosting" are
-  in CONVENTIONS.md.
+  dist/, publishes dist/ as the website, and runs worker/index.js for /api/
+  addresses (which talk to the responses database). Product names behind
+  "hosting" and "database" are in CONVENTIONS.md.
 */
 {
   "$schema": "node_modules/wrangler/config-schema.json",
 
   // Must match the project name in the hosting dashboard
   "name": "loremaster-labs",
+
+  // The small server program; it only runs for /api/ addresses (see assets)
+  "main": "worker/index.js",
 
   // Locks in hosting behaviour as of this date, so later platform changes can't surprise us
   "compatibility_date": "2026-12-01",
@@ -20,15 +23,41 @@
     "command": "npm run build:site",
   },
 
-  // Static files only
+  // Static files; the server program reaches them through ASSETS
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    // Why: only API calls start the server program; pages load straight from storage
+    "run_worker_first": ["/api/*"],
     // Why: a wrong address shows a plain 404 page instead of silently loading the launcher
     "not_found_handling": "404-page",
   },
 
-  // Turns on a preview link for every pull request. Empty on purpose: the
-  // settings above apply to previews too.
-  // Why: the preview deploy command refuses to run without this block.
-  "previews": {},
+  // Why: logins and email lists are set in the hosting dashboard (they hold
+  // private emails); keep them when a deploy runs instead of wiping them.
+  "keep_vars": true,
+
+  // Free Agent's responses database (Cliff's saved taps)
+  "d1_databases": [
+    {
+      "binding": "RESPONSES_DB",
+      "database_name": "free-agent-responses",
+      "database_id": "cb7b5ace-d11a-42ef-b70d-6be35f2f696e",
+      "migrations_dir": "projects/free-agent/database/migrations",
+    },
+  ],
+
+  // A preview link for every pull request. Settings above apply to previews
+  // too, except databases: previews get their own copy so a test can never
+  // touch Cliff's real taps.
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "RESPONSES_DB",
+        "database_name": "free-agent-responses-preview",
+        "database_id": "851b2c39-29f5-47e5-a26a-1639c2aeb5b6",
+        "migrations_dir": "projects/free-agent/database/migrations",
+      },
+    ],
+  },
 }

@@ -5,8 +5,9 @@
   settings) on his phone, under a named "shelf" (namespace).
   Why namespaces: Cliff's real data lives under "cliff" and demo data under
   "demo". The demo can wipe its own shelf freely and never touch Cliff's.
-  Later: the responses database replaces this for real data; the demo keeps
-  using local storage.
+  The phone copy is always written first, so the app works with no signal;
+  sync.js then copies Cliff's real taps to the responses database. The demo
+  shelf stays on the phone only.
 */
 
 const PREFIX = "free-agent";

@@ -1,0 +1,36 @@
+/*
+  worker/index.js
+  What this file is: the small server program in front of the website.
+  What it does: sends each /api/<project>/ address to that project's API,
+  and lets everything else fall through to the static files in dist/.
+  Why one server for the whole repo: one hosting setup, one address. Each
+  project keeps its own API code in projects/<name>/worker/.
+  Only /api/* addresses reach this code (see run_worker_first in
+  wrangler.jsonc); pages, scripts and pictures are served directly.
+*/
+
+import { handleFreeAgentApi } from "../projects/free-agent/worker/api.js";
+import { jsonResponse } from "./responses.js";
+
+// ---------- Project APIs by address ----------
+const PROJECT_APIS = {
+  "free-agent": handleFreeAgentApi,
+};
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const [, area, project] = url.pathname.split("/");
+    if (area !== "api") return env.ASSETS.fetch(request);
+
+    const handler = PROJECT_APIS[project];
+    if (!handler) return jsonResponse({ error: "Not found" }, 404);
+    try {
+      return await handler(request, env, url);
+    } catch (error) {
+      // Why a plain message: details go to the hosting logs, not to the phone.
+      console.error(error);
+      return jsonResponse({ error: "Something went wrong" }, 500);
+    }
+  },
+};

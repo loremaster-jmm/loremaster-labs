@@ -27,3 +27,6 @@
 | 17  | 2026-12-07 | Regulars are counted with "I went today" on Activities, with no check-in   | He already knows he likes his gym; asking "would you go again?" every visit would nag.          |
 | 18  | 2026-12-07 | Stats counts every logged outing (Try it + I went today)                   | One simple rule Cliff can trust: if he tapped it, it counts.                                    |
 | 19  | 2026-12-07 | Feedback keeps Cliff's exact words, chip optional, words optional          | One tap is enough; John reads his own words in the admin panel.                                 |
+| 20  | 2026-12-07 | Cliff's taps saved as one JSON object per person, plus 30 days of history  | New features need no database change; any moment in the last month can be restored.             |
+| 21  | 2026-12-07 | Phone copy is written first; the newer copy (phone or database) wins       | Works with no signal; a new phone picks up his taps after sign-in.                              |
+| 22  | 2026-12-07 | Roles come from email lists in the hosting dashboard (cliff, admin)        | Emails stay out of the repo; John can read Cliff's taps for the admin panel.                    |
