@@ -104,6 +104,7 @@ descriptive name on the left.
 | ---------------------------------------- | -------------------------- | ----------------------------------------------- |
 | hosting                                  | Cloudflare Pages / Workers | Serves the apps and runs small server functions |
 | responses database                       | Cloudflare D1 (SQLite)     | Stores every tap Cliff makes                    |
+| login service                            | Cloudflare Access          | Sign-in in front of the site (free tier)        |
 | map service                              | Mapbox                     | In-app map, address lookup, drive distances     |
 | code home                                | GitHub                     | Stores code, history and pull requests          |
 | design tool                              | Canva                      | Logo and brand artwork                          |

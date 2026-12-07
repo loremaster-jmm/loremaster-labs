@@ -31,6 +31,12 @@ export default [
     },
   },
 
+  // Server code runs on the hosting platform's worker runtime
+  {
+    files: ["worker/**/*.js", "projects/*/worker/**/*.js"],
+    languageOptions: { globals: { ...globals.serviceworker } },
+  },
+
   // Config and tool scripts run in Node, not the browser
   {
     files: ["*.config.js", "scripts/**/*.js"],

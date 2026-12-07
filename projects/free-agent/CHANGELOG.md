@@ -32,6 +32,11 @@
 - Demo panel: jump to Activities, Feedback and Stats; Busy month scenario
   has a realistic month of outings.
 
+- Responses database: once Cliff signs in, his taps are saved to his
+  account as well as his phone (newer copy wins; unsent taps go up when
+  signal returns). 30 days of save history for restores. Options shows
+  where his taps are saved. Demo mode never touches the database.
+
 ### Removed
 
 - The "Coming soon" placeholder: every Home button now opens a real screen.
