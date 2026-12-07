@@ -1,0 +1,19 @@
+<!--
+  docs/02-decisions.md
+  What this file is: decisions log for Free Agent. Newest at the bottom;
+  entries are never deleted, only superseded by a later entry.
+-->
+
+# 02 · Decisions log
+
+| #   | Date       | Decision                                                                 | Why                                                                                             |
+| --- | ---------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| 1   | 2026-12-07 | Two tools: `cliff-app` and `demo-panel` (admin panel later)              | Group by tool; audiences split by which tool you open.                                          |
+| 2   | 2026-12-07 | Plain HTML/CSS/JS modules, hash navigation, no framework                 | No build step, readable by someone with light HTML/JS, loads fast on a phone.                   |
+| 3   | 2026-12-07 | Cliff's taps saved on his phone for v0.1                                 | Lets the app work before hosting and the responses database exist. Moves to the database later. |
+| 4   | 2026-12-07 | Demo mode = same app with `?demo=`, separate storage shelf, frozen clock | What John sees is exactly what Cliff gets, and demo data can never touch real data.             |
+| 5   | 2026-12-07 | Straight-line distance for now                                           | Needs no online service. Drive distances come with the Map screen.                              |
+| 6   | 2026-12-07 | Things to Do Now checks the place is open now **and** an hour from now   | Suggesting somewhere about to close is no help.                                                 |
+| 7   | 2026-12-07 | Summer heat rule: June to September, 10 AM to 7 PM, no outdoor picks     | Phoenix summers; matches the brief's heat-aware suggestions.                                    |
+| 8   | 2026-12-07 | Unverified hours show "Call ahead to check hours"                        | Honest until each place's hours are confirmed.                                                  |
+| 9   | 2026-12-07 | Not-yet-built screens show "Coming soon" instead of hiding their buttons | Cliff learns the Home layout once; nothing moves later.                                         |

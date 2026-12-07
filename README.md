@@ -15,9 +15,9 @@ reuse code from `shared/`.
 
 ## Projects
 
-| Project                            | What it is                                                                | Status               |
-| ---------------------------------- | ------------------------------------------------------------------------- | -------------------- |
-| [free-agent](projects/free-agent/) | Large-print phone web app that helps Cliff plan a fun, social retirement. | In design, v0.1 next |
+| Project                            | What it is                                                                | Status         |
+| ---------------------------------- | ------------------------------------------------------------------------- | -------------- |
+| [free-agent](projects/free-agent/) | Large-print phone web app that helps Cliff plan a fun, social retirement. | v0.1 in review |
 
 ## Repo layout
 

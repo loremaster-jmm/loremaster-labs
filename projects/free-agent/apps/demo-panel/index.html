@@ -1,0 +1,91 @@
+<!--
+  index.html
+  What this file is: John's Demo panel.
+  What it does: shows Cliff's app inside a phone-sized frame, running on
+  FAKE data, with controls to pick a story (scenario), jump the clock,
+  switch light/dark, and force things like the check-in card.
+  Why it's safe: the app in the frame runs in demo mode, which uses its own
+  storage shelf ("demo") and never reads or writes Cliff's real data.
+  Later: this panel moves behind John's admin login.
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Agent · Demo panel</title>
+    <link rel="icon" href="../cliff-app/images/app-icon.png" />
+    <link rel="stylesheet" href="../../../../shared/styles/brand-tokens.css" />
+    <link rel="stylesheet" href="demo-panel.css" />
+    <script type="module" src="demo-panel.js"></script>
+  </head>
+  <body>
+    <header class="panel-header">
+      <img src="../cliff-app/images/app-icon.png" alt="" width="48" height="48" />
+      <div>
+        <h1>Demo panel</h1>
+        <p>Fake data only. Nothing here touches Cliff's real app.</p>
+      </div>
+    </header>
+
+    <div class="panel-layout">
+      <!-- Controls: every change reloads the phone frame with new settings -->
+      <form id="controls" class="controls" aria-label="Demo controls">
+        <label>
+          Story
+          <select name="demo" id="scenario-select"></select>
+        </label>
+        <p id="scenario-description" class="hint"></p>
+
+        <label>
+          Pretend it's
+          <input type="datetime-local" name="now" id="now-input" />
+        </label>
+
+        <fieldset>
+          <legend>Appearance</legend>
+          <label><input type="radio" name="theme" value="match" checked /> Match device</label>
+          <label><input type="radio" name="theme" value="light" /> Light</label>
+          <label><input type="radio" name="theme" value="dark" /> Dark</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Text size</legend>
+          <label><input type="radio" name="text" value="large" checked /> Large</label>
+          <label><input type="radio" name="text" value="extra-large" /> Extra large</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Force something</legend>
+          <div class="trigger-buttons">
+            <button type="button" data-trigger="check-in">Check-in card</button>
+            <button type="button" data-trigger="whats-new">What's new card</button>
+            <button type="button" data-trigger="first-launch">First launch</button>
+            <button type="button" data-trigger="">Normal</button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Jump to screen</legend>
+          <div class="trigger-buttons">
+            <button type="button" data-screen="home">Home</button>
+            <button type="button" data-screen="my-week">My Week</button>
+            <button type="button" data-screen="loose">Loose</button>
+            <button type="button" data-screen="now">Things to Do Now</button>
+            <button type="button" data-screen="options">Options</button>
+          </div>
+        </fieldset>
+
+        <button type="button" id="reset-button" class="reset-button">Reset demo</button>
+        <p class="hint">
+          Address of this view: <a id="direct-link" href="#" target="_blank">open on its own</a>
+        </p>
+      </form>
+
+      <!-- Phone frame: 390 x 844 is a common modern phone screen -->
+      <div class="phone">
+        <iframe id="phone-frame" title="Free Agent demo preview" width="390" height="844"></iframe>
+      </div>
+    </div>
+  </body>
+</html>

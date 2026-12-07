@@ -1,0 +1,541 @@
+/*
+  styles/app.css
+  What this file is: the layout and look of Cliff's app.
+  What it does: large print, big tap targets, one-thumb layout. Every color
+  comes from shared/styles/brand-tokens.css, so light and dark mode work
+  automatically.
+  Sections: base, header, cards, check-in, today, button grid, inner
+  screens, My Week, Loose, Things to Do Now, options, pinned bar, extras.
+*/
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Why on <html>: rem sizes everywhere scale from here, so one switch changes all text. */
+html[data-text-size="extra-large"] {
+  font-size: 118.75%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+
+.screen {
+  max-width: 34rem;
+  margin: 0 auto;
+  /* Why the big bottom padding: room for the pinned Things to Do Now bar */
+  padding: var(--space-lg) var(--space-md) 8rem;
+  outline: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  margin: 0 0 var(--space-sm);
+}
+
+a {
+  color: var(--color-primary);
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bullets li {
+  list-style: disc;
+  margin-left: 1.25em;
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  margin: 0;
+}
+
+/* Visible focus ring for keyboard and switch users */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.loading {
+  text-align: center;
+  margin-top: var(--space-xl);
+}
+
+/* ---------- Header ---------- */
+.home-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.home-logo {
+  border-radius: var(--radius-md);
+}
+
+.home-greeting {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin: 0;
+}
+
+.home-date {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.empty-note p {
+  margin: 0 0 var(--space-sm);
+}
+
+/* ---------- Check-in ---------- */
+.check-in {
+  text-align: center;
+  border: 3px solid var(--color-highlight);
+}
+
+.check-in-about {
+  margin: 0 0 var(--space-sm);
+  color: var(--color-text-muted);
+}
+
+.check-in-title {
+  font-size: var(--text-xl);
+}
+
+.check-in-answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin: var(--space-lg) 0 var(--space-md);
+}
+
+.answer-button {
+  min-height: calc(var(--tap-min) * 1.4);
+  border: 0;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.answer-yes {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.answer-no {
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 2px solid var(--color-border);
+}
+
+.text-button {
+  background: none;
+  border: 0;
+  color: var(--color-primary);
+  font: inherit;
+  text-decoration: underline;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-md);
+  cursor: pointer;
+}
+
+/* ---------- What's new card ---------- */
+.whats-new-card {
+  border-left: 6px solid var(--color-highlight);
+}
+
+/* ---------- Today ---------- */
+.today-title {
+  font-size: var(--text-lg);
+}
+
+.today-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.today-column-title {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  border-bottom: 2px solid var(--color-highlight);
+  padding-bottom: var(--space-xs);
+}
+
+.today-item {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--space-sm);
+}
+
+.today-item-title {
+  font-weight: 700;
+}
+
+.today-item-when,
+.today-empty {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Button grid (2 x 3) ---------- */
+.button-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.grid-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 6.5rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: var(--shadow-card);
+}
+
+.grid-button:active {
+  transform: scale(0.98);
+}
+
+.grid-button-icon {
+  font-size: 2rem;
+}
+
+.small-links {
+  text-align: center;
+  font-size: var(--text-sm);
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.small-links span {
+  align-self: center;
+}
+
+.small-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-sm);
+}
+
+/* ---------- Inner screens ---------- */
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: var(--tap-min);
+  font-weight: 700;
+  text-decoration: none;
+  margin-bottom: var(--space-sm);
+}
+
+.screen-title {
+  font-size: var(--text-xl);
+}
+
+.screen-subtitle {
+  margin: 0 0 var(--space-lg);
+  color: var(--color-text-muted);
+}
+
+.reason-label {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+/* ---------- My Week ---------- */
+.week-day {
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.week-day.is-today .week-day-name {
+  color: var(--color-primary);
+}
+
+.week-day-name {
+  font-size: var(--text-md);
+}
+
+.week-item {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.week-item-time {
+  min-width: 5.5rem;
+  color: var(--color-text-muted);
+}
+
+.week-item-title {
+  font-weight: 700;
+}
+
+.week-empty {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Loose ---------- */
+.day-chips {
+  display: flex;
+  gap: var(--space-sm);
+  overflow-x: auto;
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.day-chip {
+  flex: 0 0 auto;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-md);
+  border-radius: 999px;
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.day-chip[aria-pressed="true"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.loose-block {
+  /* Why tall blocks: the Loose tab should feel roomy, not like a calendar grid */
+  min-height: 9rem;
+}
+
+.loose-block-title {
+  font-size: var(--text-lg);
+}
+
+.block-plan {
+  font-weight: 700;
+  margin: 0;
+}
+
+.open-block-button {
+  width: 100%;
+  min-height: calc(var(--tap-min) * 1.2);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.block-idea-title {
+  font-weight: 700;
+  margin: 0;
+}
+
+.small-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  margin-top: var(--space-sm);
+  padding: 0 var(--space-lg);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ---------- Things to Do Now ---------- */
+.pick-title {
+  font-size: var(--text-lg);
+}
+
+.pick-blurb {
+  margin: 0 0 var(--space-sm);
+}
+
+.pick-facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0 0 var(--space-md);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.pick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.action-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-min);
+  border-radius: var(--radius-md);
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.action-primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.action-primary:disabled {
+  background: var(--color-highlight);
+  color: var(--color-on-highlight);
+  cursor: default;
+}
+
+.action-secondary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* ---------- Options ---------- */
+.option-group {
+  border: 1px solid var(--color-border);
+}
+
+.option-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  padding: 0 var(--space-xs);
+}
+
+.option-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: var(--tap-min);
+  cursor: pointer;
+}
+
+.option-row input {
+  width: 1.75rem;
+  height: 1.75rem;
+  accent-color: var(--color-primary);
+}
+
+/* ---------- Pinned Things to Do Now bar ---------- */
+.pinned-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--space-md);
+  /* Why: keeps the button above the iPhone home indicator */
+  padding-bottom: calc(var(--space-md) + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--color-bg) 70%, transparent);
+}
+
+.pinned-bar-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  max-width: 32rem;
+  min-height: calc(var(--tap-min) * 1.25);
+  margin: 0 auto;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- Extras: demo banner, toast ---------- */
+.demo-banner {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-highlight);
+  color: var(--color-on-highlight);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 7rem;
+  transform: translateX(-50%);
+  max-width: 90vw;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: 999px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-weight: 700;
+  z-index: 20;
+}
+
+/* Respect "reduce motion" on the phone */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

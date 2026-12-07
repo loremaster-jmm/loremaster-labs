@@ -1,0 +1,386 @@
+{
+  "version": 1,
+  "updated": "2026-12-07",
+  "ideas": [
+    {
+      "id": "poker-deer-valley-senior-center",
+      "title": "Poker at Deer Valley Senior Center",
+      "blurb": "Friendly card games with regulars. Pull up a chair and deal yourself in.",
+      "category": "cards",
+      "social": "group",
+      "setting": "indoor",
+      "bestTimes": ["morning", "afternoon"],
+      "cost": "free",
+      "fromDraftDay": true,
+      "place": {
+        "name": "Deer Valley Senior Center",
+        "address": "2001 W Wahalla Ln, Phoenix, AZ 85027",
+        "lat": 33.666299,
+        "lng": -112.103223
+      },
+      "hours": {
+        "mon": ["08:00", "16:00"],
+        "tue": ["08:00", "16:00"],
+        "wed": ["08:00", "16:00"],
+        "thu": ["08:00", "16:00"],
+        "fri": ["08:00", "16:00"]
+      },
+      "hoursVerified": false
+    },
+    {
+      "id": "pickleball-foothills-rec-center",
+      "title": "Pickleball open play",
+      "blurb": "Drop-in games, no partner needed. Easy to learn and very social.",
+      "category": "sports",
+      "social": "group",
+      "setting": "outdoor",
+      "bestTimes": ["morning"],
+      "cost": "$",
+      "costNote": "Small drop-in fee",
+      "fromDraftDay": true,
+      "place": {
+        "name": "Foothills Recreation and Aquatics Center",
+        "address": "5600 W Union Hills Dr, Glendale, AZ 85308",
+        "lat": 33.655081,
+        "lng": -112.178327
+      },
+      "hours": {
+        "mon": ["06:00", "12:00"],
+        "tue": ["06:00", "12:00"],
+        "wed": ["06:00", "12:00"],
+        "thu": ["06:00", "12:00"],
+        "fri": ["06:00", "12:00"],
+        "sat": ["07:00", "12:00"]
+      },
+      "hoursVerified": false
+    },
+    {
+      "id": "olli-asu-west",
+      "title": "OLLI classes at ASU West",
+      "blurb": "Short, no-homework classes for adults 50+: history, travel, current events.",
+      "category": "learning",
+      "social": "group",
+      "setting": "indoor",
+      "bestTimes": ["morning", "midday"],
+      "cost": "$$",
+      "costNote": "Membership per term",
+      "fromDraftDay": true,
+      "place": {
+        "name": "Osher Lifelong Learning Institute at ASU West",
+        "address": "4701 W Thunderbird Rd, Glendale, AZ 85306",
+        "lat": 33.607047,
+        "lng": -112.159658
+      },
+      "hours": {
+        "mon": ["09:00", "15:00"],
+        "tue": ["09:00", "15:00"],
+        "wed": ["09:00", "15:00"],
+        "thu": ["09:00", "15:00"]
+      },
+      "hoursVerified": false
+    },
+    {
+      "id": "breakfast-fast-eddies-diner",
+      "title": "Breakfast at Fast Eddie's Diner",
+      "blurb": "Become a regular: same booth, same coffee, same faces.",
+      "category": "food",
+      "social": "solo-ok",
+      "setting": "indoor",
+      "bestTimes": ["morning"],
+      "cost": "$",
+      "fromDraftDay": true,
+      "place": {
+        "name": "Fast Eddie's Diner",
+        "address": "17017 N 33rd Ave, Phoenix, AZ 85053",
+        "lat": 33.639859,
+        "lng": -112.129622,
+        "phone": "+16029385688",
+        "website": "https://www.fasteddiesdinerphx.com/"
+      },
+      "hours": {
+        "sun": ["06:00", "14:00"],
+        "mon": ["06:00", "14:00"],
+        "tue": ["06:00", "14:00"],
+        "wed": ["06:00", "14:00"],
+        "thu": ["06:00", "14:00"],
+        "fri": ["06:00", "14:00"],
+        "sat": ["06:00", "14:00"]
+      },
+      "hoursVerified": true
+    },
+    {
+      "id": "trip-sedona-flagstaff",
+      "title": "Trip to Sedona and Flagstaff",
+      "blurb": "Red rocks, cool pines and a good lunch, about two hours up the road.",
+      "category": "trips",
+      "social": "solo-ok",
+      "setting": "outdoor",
+      "bestTimes": [],
+      "cost": "$$",
+      "costNote": "Gas, lunch, maybe one night",
+      "fromDraftDay": true,
+      "place": null,
+      "hours": null,
+      "hoursVerified": false
+    },
+    {
+      "id": "bowling-bowlero-union-hills",
+      "title": "Bowling league at Bowlero Union Hills",
+      "blurb": "You bowled years ago. Senior leagues are relaxed and the same crew every week.",
+      "category": "games",
+      "social": "group",
+      "setting": "indoor",
+      "bestTimes": ["midday", "afternoon"],
+      "cost": "$",
+      "place": {
+        "name": "Bowlero Union Hills",
+        "address": "3424 W Union Hills Dr, Phoenix, AZ 85027",
+        "lat": 33.655939,
+        "lng": -112.132989,
+        "phone": "+16235811595",
+        "website": "http://www.bowlero.com/location/bowlero-union-hills"
+      },
+      "hours": {
+        "sun": ["11:00", "23:00"],
+        "mon": ["16:00", "23:00"],
+        "tue": ["12:00", "23:00"],
+        "wed": ["16:00", "23:00"],
+        "thu": ["14:00", "23:00"],
+        "fri": ["14:00", "24:00"],
+        "sat": ["11:00", "24:00"]
+      },
+      "hoursVerified": true
+    },
+    {
+      "id": "volunteer-st-marys-food-bank",
+      "title": "Volunteer shift at St. Mary's Food Bank",
+      "blurb": "Pack food boxes with a crew. Three hours, lots of chatter, real good done.",
+      "category": "volunteer",
+      "social": "group",
+      "setting": "indoor",
+      "bestTimes": ["morning"],
+      "cost": "free",
+      "place": {
+        "name": "St. Mary's Food Bank",
+        "address": "2831 N 31st Ave, Phoenix, AZ 85009",
+        "lat": 33.479021,
+        "lng": -112.124788
+      },
+      "hours": {
+        "mon": ["08:00", "11:30"],
+        "tue": ["08:00", "11:30"],
+        "wed": ["08:00", "11:30"],
+        "thu": ["08:00", "11:30"],
+        "fri": ["08:00", "11:30"],
+        "sat": ["08:00", "11:30"]
+      },
+      "hoursVerified": false
+    },
+    {
+      "id": "cards-glendale-adult-center",
+      "title": "Card games at Glendale Adult Center",
+      "blurb": "Rummy, cribbage and more, with regular tables most weekdays.",
+      "category": "cards",
+      "social": "group",
+      "setting": "indoor",
+      "bestTimes": ["morning", "midday"],
+      "cost": "free",
+      "place": {
+        "name": "Glendale Adult Center",
+        "address": "5970 W Brown St, Glendale, AZ 85302",
+        "lat": 33.579703,
+        "lng": -112.189719
+      },
+      "hours": {
+        "mon": ["08:00", "16:00"],
+        "tue": ["08:00", "16:00"],
+        "wed": ["08:00", "16:00"],
+        "thu": ["08:00", "16:00"],
+        "fri": ["08:00", "16:00"]
+      },
+      "hoursVerified": false
+    },
+    {
+      "id": "juniper-library",
+      "title": "Juniper Library: large print and audiobooks",
+      "blurb": "Pick up a large-print book or get set up with free audiobooks on your phone.",
+      "category": "reading",
+      "social": "solo-ok",
+      "setting": "indoor",
+      "bestTimes": ["morning", "midday", "afternoon"],
+      "cost": "free",
+      "place": {
+        "name": "Juniper Library",
+        "address": "1825 W Union Hills Dr, Phoenix, AZ 85023",
+        "lat": 33.654129,
+        "lng": -112.098441,
+        "phone": "+16022624636",
+        "website": "http://www.phoenixpubliclibrary.org/"
+      },
+      "hours": {
+        "mon": ["09:00", "17:00"],
+        "tue": ["09:00", "18:00"],
+        "wed": ["09:00", "18:00"],
+        "thu": ["09:00", "18:00"],
+        "fri": ["09:00", "17:00"],
+        "sat": ["09:00", "17:00"]
+      },
+      "hoursVerified": true
+    },
+    {
+      "id": "musical-instrument-museum",
+      "title": "Musical Instrument Museum",
+      "blurb": "Instruments from every country you've visited, with headphones that play as you walk.",
+      "category": "culture",
+      "social": "solo-ok",
+      "setting": "indoor",
+      "bestTimes": ["morning", "midday", "afternoon"],
+      "cost": "$$",
+      "place": {
+        "name": "Musical Instrument Museum",
+        "address": "4725 E Mayo Blvd, Phoenix, AZ 85050",
+        "lat": 33.667553,
+        "lng": -111.978287
+      },
+      "hours": {
+        "sun": ["09:00", "17:00"],
+        "mon": ["09:00", "17:00"],
+        "tue": ["09:00", "17:00"],
+        "wed": ["09:00", "17:00"],
+        "thu": ["09:00", "17:00"],
+        "fri": ["09:00", "17:00"],
+        "sat": ["09:00", "17:00"]
+      },
+      "hoursVerified": false
+    },
+    {
+      "id": "arizona-capitol-museum",
+      "title": "Arizona Capitol Museum",
+      "blurb": "Free tour of the old Capitol. Great fuel for the next politics conversation.",
+      "category": "culture",
+      "social": "solo-ok",
+      "setting": "indoor",
+      "bestTimes": ["morning", "midday"],
+      "cost": "free",
+      "place": {
+        "name": "Arizona Capitol Museum",
+        "address": "1700 W Washington St, Phoenix, AZ 85007",
+        "lat": 33.448195,
+        "lng": -112.096981
+      },
+      "hours": {
+        "mon": ["09:00", "16:00"],
+        "tue": ["09:00", "16:00"],
+        "wed": ["09:00", "16:00"],
+        "thu": ["09:00", "16:00"],
+        "fri": ["09:00", "16:00"]
+      },
+      "hoursVerified": false
+    },
+    {
+      "id": "heard-museum",
+      "title": "Heard Museum",
+      "blurb": "Southwest history and art, with a shady courtyard cafe.",
+      "category": "culture",
+      "social": "solo-ok",
+      "setting": "indoor",
+      "bestTimes": ["morning", "midday"],
+      "cost": "$$",
+      "place": {
+        "name": "Heard Museum",
+        "address": "2301 N Central Ave, Phoenix, AZ 85004",
+        "lat": 33.47168,
+        "lng": -112.072182
+      },
+      "hours": {
+        "sun": ["10:00", "16:00"],
+        "tue": ["10:00", "16:00"],
+        "wed": ["10:00", "16:00"],
+        "thu": ["10:00", "16:00"],
+        "fri": ["10:00", "16:00"],
+        "sat": ["10:00", "16:00"]
+      },
+      "hoursVerified": false
+    },
+    {
+      "id": "phoenix-zoo",
+      "title": "Morning at the Phoenix Zoo",
+      "blurb": "Go early while the animals are awake and it's still cool out.",
+      "category": "outdoors",
+      "social": "solo-ok",
+      "setting": "outdoor",
+      "bestTimes": ["morning"],
+      "cost": "$$",
+      "place": {
+        "name": "Phoenix Zoo",
+        "address": "455 N Galvin Pkwy, Phoenix, AZ 85008",
+        "lat": 33.450035,
+        "lng": -111.947005
+      },
+      "hours": {
+        "sun": ["09:00", "16:00"],
+        "mon": ["09:00", "16:00"],
+        "tue": ["09:00", "16:00"],
+        "wed": ["09:00", "16:00"],
+        "thu": ["09:00", "16:00"],
+        "fri": ["09:00", "16:00"],
+        "sat": ["09:00", "16:00"]
+      },
+      "hoursVerified": false
+    },
+    {
+      "id": "zoolights-phoenix-zoo",
+      "title": "ZooLights at the Phoenix Zoo",
+      "blurb": "Millions of holiday lights after dark. A seasonal favorite.",
+      "category": "events",
+      "social": "solo-ok",
+      "setting": "outdoor",
+      "bestTimes": ["evening"],
+      "cost": "$$",
+      "seasonMonths": [11, 12, 1],
+      "place": {
+        "name": "Phoenix Zoo",
+        "address": "455 N Galvin Pkwy, Phoenix, AZ 85008",
+        "lat": 33.450035,
+        "lng": -111.947005
+      },
+      "hours": {
+        "sun": ["17:30", "22:00"],
+        "mon": ["17:30", "22:00"],
+        "tue": ["17:30", "22:00"],
+        "wed": ["17:30", "22:00"],
+        "thu": ["17:30", "22:00"],
+        "fri": ["17:30", "22:00"],
+        "sat": ["17:30", "22:00"]
+      },
+      "hoursVerified": false
+    },
+    {
+      "id": "glendale-glitters",
+      "title": "Glendale Glitters downtown",
+      "blurb": "Free holiday lights over downtown Glendale, with shops and food nearby.",
+      "category": "events",
+      "social": "solo-ok",
+      "setting": "outdoor",
+      "bestTimes": ["evening"],
+      "cost": "free",
+      "seasonMonths": [11, 12, 1],
+      "place": {
+        "name": "Murphy Park, Downtown Glendale",
+        "address": "W Glendale Ave, Glendale, AZ 85301",
+        "lat": 33.539319,
+        "lng": -112.184377
+      },
+      "hours": {
+        "sun": ["17:00", "22:00"],
+        "mon": ["17:00", "22:00"],
+        "tue": ["17:00", "22:00"],
+        "wed": ["17:00", "22:00"],
+        "thu": ["17:00", "22:00"],
+        "fri": ["17:00", "22:00"],
+        "sat": ["17:00", "22:00"]
+      },
+      "hoursVerified": false
+    }
+  ]
+}

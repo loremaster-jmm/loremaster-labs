@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "home": {
+    "label": "Home (35th Ave and Bell Rd)",
+    "lat": 33.6395,
+    "lng": -112.1347
+  },
+  "radiusMiles": 25,
+  "activities": [
+    {
+      "id": "gym-eos-fitness",
+      "title": "Gym at EoS Fitness",
+      "blurb": "Your gym, about a mile away. Flexible, early mornings work best.",
+      "category": "fitness",
+      "social": "solo-ok",
+      "setting": "indoor",
+      "bestTimes": ["morning"],
+      "cost": "free",
+      "costNote": "Membership already paid",
+      "place": {
+        "name": "EoS Fitness",
+        "address": "2814 W Bell Rd Ste 1490, Phoenix, AZ 85053",
+        "lat": 33.641565,
+        "lng": -112.119577
+      },
+      "hours": null,
+      "hoursVerified": false
+    }
+  ],
+  "myWeek": [],
+  "loose": [
+    {
+      "day": "any",
+      "block": "morning",
+      "activityId": "gym-eos-fitness",
+      "note": "Early morning, any day"
+    }
+  ],
+  "favorites": []
+}

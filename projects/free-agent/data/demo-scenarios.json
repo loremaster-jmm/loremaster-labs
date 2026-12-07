@@ -1,0 +1,95 @@
+{
+  "note": "FAKE DATA for the demo panel only. Never loaded for Cliff's real app. Activities here are examples, not his real schedule.",
+  "scenarios": {
+    "first-week": {
+      "label": "First week",
+      "description": "Brand-new install: only the gym, nothing rated yet.",
+      "now": "2027-01-11T08:30",
+      "profile": {},
+      "state": {
+        "launchCount": 1,
+        "ratings": [],
+        "outings": [],
+        "favorites": []
+      }
+    },
+    "busy-month": {
+      "label": "Busy month",
+      "description": "A few weeks in: two weekly plans, some ratings, a favorite, and a check-in waiting.",
+      "now": "2027-02-17T09:15",
+      "profile": {
+        "activities": ["poker-deer-valley-senior-center", "breakfast-fast-eddies-diner"],
+        "myWeek": [
+          {
+            "day": "tue",
+            "block": "morning",
+            "activityId": "breakfast-fast-eddies-diner",
+            "time": "07:30"
+          },
+          {
+            "day": "wed",
+            "block": "morning",
+            "activityId": "poker-deer-valley-senior-center",
+            "time": "09:30"
+          },
+          {
+            "day": "fri",
+            "block": "morning",
+            "activityId": "poker-deer-valley-senior-center",
+            "time": "09:30"
+          }
+        ]
+      },
+      "state": {
+        "launchCount": 24,
+        "favorites": ["breakfast-fast-eddies-diner"],
+        "ratings": [
+          {
+            "activityId": "poker-deer-valley-senior-center",
+            "liked": true,
+            "at": "2027-02-12T13:00"
+          },
+          {
+            "activityId": "breakfast-fast-eddies-diner",
+            "liked": true,
+            "at": "2027-02-16T09:00"
+          },
+          {
+            "activityId": "musical-instrument-museum",
+            "liked": false,
+            "at": "2027-02-03T15:00"
+          }
+        ],
+        "outings": [
+          {
+            "activityId": "juniper-library",
+            "at": "2027-02-16T14:00",
+            "checkedIn": false
+          }
+        ],
+        "seenWhatsNew": ["v0-1"]
+      }
+    },
+    "summer-heat": {
+      "label": "Summer heat",
+      "description": "A July afternoon: outdoor ideas should drop out of suggestions.",
+      "now": "2027-07-14T14:00",
+      "profile": {
+        "activities": ["breakfast-fast-eddies-diner"]
+      },
+      "state": {
+        "launchCount": 140,
+        "favorites": ["breakfast-fast-eddies-diner"],
+        "ratings": [
+          {
+            "activityId": "pickleball-foothills-rec-center",
+            "liked": true,
+            "at": "2027-04-10T09:00"
+          }
+        ],
+        "outings": [],
+        "seenWhatsNew": ["v0-1"]
+      }
+    }
+  }
+}

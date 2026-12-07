@@ -15,3 +15,4 @@
 - Repo foundation: README, TLDR, CONVENTIONS (naming, comments, glossary),
   numbered docs, shared brand styles, project starter template, pull request
   template, and formatting/lint configuration.
+- Free Agent v0.1 in `projects/free-agent/` (see its own CHANGELOG).
