@@ -1,0 +1,31 @@
+# .gitignore
+# What this file is: files git should never track.
+
+# Dependencies (reinstalled with `npm install`)
+node_modules/
+
+# Secrets and local settings. Why: keys and passwords must never reach GitHub.
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+
+# Hosting tool caches and local database copies
+.wrangler/
+.cache/
+
+# Build and test output
+dist/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Operating system and editor clutter
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
