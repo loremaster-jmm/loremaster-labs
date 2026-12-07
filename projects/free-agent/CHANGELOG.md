@@ -44,6 +44,15 @@
   check-in, download everything). Runs on fake data with `?demo=`.
 - Home: a "Picked for you" card when an idea is nudged.
 
+- Idea bank grew from 15 to 46 ideas: four nearby city senior centers,
+  two libraries, the petroglyph preserve, more museums (art, science, fire,
+  aquarium, butterflies, Taliesin West), a dinner theatre and a movie
+  matinee, two volunteer roles (a hospital greeter, and AARP Tax-Aide for
+  his office skills), markets and fairs, Lake Pleasant, a breakfast spot,
+  and four trips (Tucson, Prescott and Jerome, Grand Canyon, San Diego).
+  All places within 19 miles of home, located on the map service; hours
+  are unverified, so the app says "Call ahead".
+
 ### Removed
 
 - The "Coming soon" placeholder: every Home button now opens a real screen.
