@@ -14,6 +14,7 @@ The product behind it is listed in [CONVENTIONS.md](../../../CONVENTIONS.md#glos
 | --------------- | --------------------------------------------- | -------- |
 | `app_state`     | A person's latest saved taps (JSON)           | Always   |
 | `state_history` | One earlier save, for restores and look-backs | 30 days  |
+| `shared_data`   | John's admin-panel settings (JSON)            | Always   |
 
 ## Changing the layout
 

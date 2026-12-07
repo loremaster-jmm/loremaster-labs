@@ -10,9 +10,11 @@
 */
 
 import { setFixedNow } from "./clock.js";
+import { DEFAULT_STATE, withDefaults } from "./state-defaults.js";
 import { createStore } from "./store.js";
 import { loadAppData } from "./data.js";
 import { pullOnStart, schedulePush, retryWhenOnline } from "./sync.js";
+import { loadShared, applySharedToData, applySharedToState } from "./shared.js";
 import * as home from "./screens/home.js";
 import * as myWeek from "./screens/my-week.js";
 import * as loose from "./screens/loose.js";
@@ -39,37 +41,6 @@ const SCREENS = {
   "whats-new": whatsNew,
   options,
 };
-
-// ---------- Saved state ----------
-// Everything Cliff's taps change. Defaults are used the very first time.
-const DEFAULT_STATE = {
-  launchCount: 0,
-  ratings: [],
-  outings: [],
-  favorites: [],
-  seenWhatsNew: [],
-  // Ideas screen: where the rotation is, saved ideas, skip counts, and
-  // ideas Cliff asked to remove (kept so John can restore them)
-  ideaCursor: 0,
-  savedIdeas: [],
-  ideaSkips: {},
-  retiredIdeas: [],
-  // Feedback screen: notes for John, word for word
-  feedback: [],
-  suppressCheckInOnce: false,
-  // When this copy was last saved (real time, ISO). Decides which copy wins
-  // when the phone and the database differ.
-  savedAt: null,
-  settings: { theme: "match", textSize: "large", mapApp: "google" },
-};
-
-/** Saved taps filled out with defaults for anything added since they were saved. */
-function withDefaults(saved) {
-  // Why structuredClone: a fresh copy of the defaults, so pushing to a list
-  // never changes DEFAULT_STATE itself.
-  const fresh = structuredClone(DEFAULT_STATE);
-  return { ...fresh, ...saved, settings: { ...fresh.settings, ...saved.settings } };
-}
 
 // ---------- Demo mode ----------
 // Address options (demo only): demo=<scenario>, now=<date-time>,
@@ -140,6 +111,10 @@ async function start() {
     showDemoBanner(data.scenario);
   }
 
+  // John's admin-panel settings (idea edits, notes, nudges ...)
+  const shared = await loadShared(store, demo ? data.scenario : null);
+  applySharedToData(data, shared);
+
   let state = withDefaults(store.get("state", {}));
   if (!demo) {
     state = withDefaults(await pullOnStart(state, store));
@@ -149,7 +124,8 @@ async function start() {
 
   // Check-in rules for this launch: never on first launch, and never when
   // John has switched on "suppress on next startup" (which then resets).
-  const checkInAllowed = state.launchCount > 1 && !state.suppressCheckInOnce;
+  const johnSkippedCheckIn = applySharedToState(state, shared);
+  const checkInAllowed = state.launchCount > 1 && !state.suppressCheckInOnce && !johnSkippedCheckIn;
   state.suppressCheckInOnce = false;
 
   const root = document.getElementById("screen");

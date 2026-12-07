@@ -37,6 +37,13 @@
   signal returns). 30 days of save history for restores. Options shows
   where his taps are saved. Demo mode never touches the database.
 
+- John's admin panel (`apps/admin-panel/`): Overview (outings, thumbs,
+  saved, skipped and removed ideas), Feedback word for word, Ideas (edit,
+  hide, add with address lookup, restore removed ones, nudge onto Home),
+  Updates (write or reword What's new notes), Tools (skip the next
+  check-in, download everything). Runs on fake data with `?demo=`.
+- Home: a "Picked for you" card when an idea is nudged.
+
 ### Removed
 
 - The "Coming soon" placeholder: every Home button now opens a real screen.

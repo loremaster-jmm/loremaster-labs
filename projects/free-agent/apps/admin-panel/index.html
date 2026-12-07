@@ -1,0 +1,43 @@
+<!--
+  index.html
+  What this file is: John's admin panel for Free Agent.
+  What it does: shows how Cliff is doing (outings, ratings, his feedback in
+  his own words) and lets John adjust the app: edit or add ideas, restore
+  removed ones, nudge an idea onto Cliff's Home screen, write What's new
+  notes, skip the next check-in, and download everything.
+  Who can use it: only the admin email (checked by the server on every
+  call). With ?demo=<scenario> it runs on fake data and saves nothing.
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Agent · Admin</title>
+    <link rel="icon" href="../cliff-app/images/app-icon.png" />
+    <link rel="stylesheet" href="../../../../shared/styles/brand-tokens.css" />
+    <link rel="stylesheet" href="admin-panel.css" />
+    <script type="module" src="scripts/main.js"></script>
+  </head>
+  <body>
+    <header class="admin-header">
+      <img src="../cliff-app/images/app-icon.png" alt="" width="48" height="48" />
+      <div>
+        <h1>Free Agent admin</h1>
+        <p id="admin-status" class="hint" role="status">Loading…</p>
+      </div>
+    </header>
+
+    <!-- Sections: one button per tab; the chosen one is drawn into #panel -->
+    <nav class="tabs" aria-label="Admin sections">
+      <a href="#overview">Overview</a>
+      <a href="#feedback">Feedback</a>
+      <a href="#ideas">Ideas</a>
+      <a href="#updates">Updates</a>
+      <a href="#tools">Tools</a>
+    </nav>
+
+    <main id="panel" class="panel" tabindex="-1"></main>
+    <p id="saved-note" class="saved-note" role="status" hidden></p>
+  </body>
+</html>
