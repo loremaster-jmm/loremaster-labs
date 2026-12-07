@@ -1,0 +1,99 @@
+/*
+  shared/styles/brand-tokens.css
+  What this file is: the design tokens (named colors, type sizes and spacing)
+  for the Arizona sunset brand: orange, teal and sand, with gold accents.
+  What it does: defines CSS custom properties for a light theme and a dark
+  theme. Apps use the tokens (var(--color-text)) instead of raw hex codes, so
+  the whole look can change from this one file.
+
+  Theme switching:
+    - By default the theme follows the phone ("Match phone").
+    - Setting data-theme="light" or data-theme="dark" on <html> forces one.
+
+  Contrast: every text/background pair below was checked against WCAG AA
+  (4.5:1 for body text); most pass AAA (7:1). Ratios are noted beside each.
+*/
+
+/* ---------- Light theme (default) ---------- */
+:root {
+  color-scheme: light;
+
+  /* Brand colors: raw palette, used for accents and decoration */
+  --brand-orange: #b5481a;
+  --brand-teal: #1d6b73;
+  --brand-sand: #fbf4e6;
+  --brand-gold: #e8a33d;
+
+  /* Role colors: what apps should actually use */
+  --color-bg: #fbf4e6; /* sand page background */
+  --color-surface: #ffffff; /* cards sit on top of the page */
+  --color-text: #1f2a2c; /* 13.5:1 on bg */
+  --color-text-muted: #5a4f3f; /* 7.3:1 on bg */
+  --color-primary: #1d6b73; /* teal buttons; white text on it is 6.2:1 */
+  --color-on-primary: #ffffff;
+  --color-accent: #b5481a; /* orange call-to-action; white text 5.4:1 */
+  --color-on-accent: #ffffff;
+  --color-highlight: #e8a33d; /* gold badges; dark text on it is 6.8:1 */
+  --color-on-highlight: #1f2a2c;
+  --color-border: #e4d6bd;
+  --color-focus: #1d6b73;
+
+  /* Type: large by default because the main user reads large print.
+     Why rem: it respects the phone's own text-size setting. */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --text-sm: 1.125rem; /* 18px, the smallest text we ever show */
+  --text-md: 1.375rem; /* 22px, body text */
+  --text-lg: 1.75rem; /* 28px, card titles */
+  --text-xl: 2.25rem; /* 36px, screen titles and big numbers */
+
+  /* Spacing and shape */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --tap-min: 3.5rem; /* 56px, comfortably above the 44px minimum touch target */
+  --shadow-card: 0 2px 8px rgb(31 42 44 / 12%);
+}
+
+/* ---------- Dark theme ---------- */
+/* Why two blocks: the first follows the phone setting automatically; the
+   second lets the app force dark even when the phone is set to light. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg: #14201f; /* deep desert-night teal */
+    --color-surface: #1e2e2d;
+    --color-text: #f5ebdd; /* 14.2:1 on bg */
+    --color-text-muted: #b9ae9c; /* 7.6:1 on bg */
+    --color-primary: #5fc4c9; /* dark text on it is 8.1:1 */
+    --color-on-primary: #14201f;
+    --color-accent: #f28a4b; /* dark text on it is 6.8:1 */
+    --color-on-accent: #14201f;
+    --color-highlight: #e9b44c;
+    --color-on-highlight: #14201f;
+    --color-border: #2f4544;
+    --color-focus: #5fc4c9;
+    --shadow-card: 0 2px 8px rgb(0 0 0 / 40%);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #14201f;
+  --color-surface: #1e2e2d;
+  --color-text: #f5ebdd;
+  --color-text-muted: #b9ae9c;
+  --color-primary: #5fc4c9;
+  --color-on-primary: #14201f;
+  --color-accent: #f28a4b;
+  --color-on-accent: #14201f;
+  --color-highlight: #e9b44c;
+  --color-on-highlight: #14201f;
+  --color-border: #2f4544;
+  --color-focus: #5fc4c9;
+  --shadow-card: 0 2px 8px rgb(0 0 0 / 40%);
+}

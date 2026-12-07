@@ -1,0 +1,6 @@
+# .prettierignore
+# What this file is: files Prettier should leave alone.
+node_modules/
+package-lock.json
+.wrangler/
+dist/
