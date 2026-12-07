@@ -15,7 +15,7 @@
 
 import { now } from "../clock.js";
 import { distanceMiles, friendlyDistance, hoursLine, directionsUrl } from "../places.js";
-import { escapeHtml, backButton, findItem, showToast } from "../ui.js";
+import { escapeHtml, backButton, findItem, showToast, ratingLine, formatPhone } from "../ui.js";
 
 // ---------- Filters (kept while the app is open) ----------
 const filters = { miles: 10, group: "all", favoritesOnly: false };
@@ -90,14 +90,6 @@ function legend() {
     </p>`;
 }
 
-function ratingLine(ctx, id) {
-  const latest = ctx.state.ratings
-    .filter((rating) => rating.activityId === id)
-    .sort((a, b) => b.at.localeCompare(a.at))[0];
-  if (!latest) return "Not rated yet";
-  return latest.liked ? "👍 You'd go again" : "👎 Not for you";
-}
-
 function placeCard(ctx, place) {
   const { item } = place;
   const starred = ctx.state.favorites.includes(item.id);
@@ -128,14 +120,6 @@ function placeCard(ctx, place) {
         </button>
       </div>
     </article>`;
-}
-
-/** "+16029385688" becomes "(602) 938-5688". */
-function formatPhone(phone) {
-  const digits = phone.replace(/\D/g, "").slice(-10);
-  return digits.length === 10
-    ? `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`
-    : phone;
 }
 
 function placeList(ctx, places) {

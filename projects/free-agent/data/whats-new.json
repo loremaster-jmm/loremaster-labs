@@ -3,12 +3,15 @@
     {
       "id": "v0-2",
       "date": "2026-12-07",
-      "title": "New: Ideas and Map",
+      "title": "New: Ideas, Map, Stats and more",
       "body": [
         "Tap Ideas on Home to see one new thing to try at a time.",
         "Try it, save it for later, or skip it. Skipped ideas come back around.",
         "Skip one three times and we'll ask if you want it gone for good.",
-        "Tap Map to see everything near home. Slide to show closer or farther places."
+        "Tap Map to see everything near home. Slide to show closer or farther places.",
+        "Activities shows your regulars. Tap \"I went today\" so it counts.",
+        "Stats shows how often you got out this month, plus badges to collect.",
+        "Feedback: tell us how it's going in one tap, or say it in your own words."
       ]
     },
     {

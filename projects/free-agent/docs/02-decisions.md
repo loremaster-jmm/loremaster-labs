@@ -24,3 +24,6 @@
 | 14  | 2026-12-07 | Map library loads only when the Map screen opens, pinned to version 3.35.2 | Keeps every other screen fast; a pinned version can't change under us.                          |
 | 15  | 2026-12-07 | A list of the same places sits under the map                               | Large print, works without signal, and is easier than tapping small pins.                       |
 | 16  | 2026-12-07 | Map service key is set at deploy (`MAPBOX_TOKEN`), not kept in the repo    | GitHub blocks committed keys; the build writes it into `data/app-config.json` in the site copy. |
+| 17  | 2026-12-07 | Regulars are counted with "I went today" on Activities, with no check-in   | He already knows he likes his gym; asking "would you go again?" every visit would nag.          |
+| 18  | 2026-12-07 | Stats counts every logged outing (Try it + I went today)                   | One simple rule Cliff can trust: if he tapped it, it counts.                                    |
+| 19  | 2026-12-07 | Feedback keeps Cliff's exact words, chip optional, words optional          | One tap is enough; John reads his own words in the admin panel.                                 |

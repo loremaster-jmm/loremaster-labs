@@ -82,6 +82,5 @@ shelf (`free-agent:demo:*`) that is wiped on every load. Extra options:
 
 ## Not yet
 
-Feedback, Stats and Activities show a "Coming soon" card.
-No hosting, database or admin panel yet. See the roadmap in
+Taps are still saved on the phone only; the database and admin panel are next. See the roadmap in
 [CHANGELOG.md](CHANGELOG.md).

@@ -17,7 +17,9 @@ import * as loose from "./screens/loose.js";
 import * as thingsToDoNow from "./screens/things-to-do-now.js";
 import * as ideas from "./screens/ideas.js";
 import * as map from "./screens/map.js";
-import * as comingSoon from "./screens/coming-soon.js";
+import * as activities from "./screens/activities.js";
+import * as feedback from "./screens/feedback.js";
+import * as stats from "./screens/stats.js";
 import * as whatsNew from "./screens/whats-new.js";
 import * as options from "./screens/options.js";
 
@@ -29,6 +31,9 @@ const SCREENS = {
   now: thingsToDoNow,
   ideas,
   map,
+  activities,
+  feedback,
+  stats,
   "whats-new": whatsNew,
   options,
 };
@@ -47,6 +52,8 @@ const DEFAULT_STATE = {
   savedIdeas: [],
   ideaSkips: {},
   retiredIdeas: [],
+  // Feedback screen: notes for John, word for word
+  feedback: [],
   suppressCheckInOnce: false,
   settings: { theme: "match", textSize: "large", mapApp: "google" },
 };
@@ -168,10 +175,6 @@ function applySettings(settings) {
 
 function renderCurrent(ctx, root) {
   const screenId = location.hash.replace("#", "") || "home";
-  if (comingSoon.COMING_SOON_IDS.includes(screenId)) {
-    root.innerHTML = comingSoon.render(ctx, screenId);
-    return;
-  }
   const screen = SCREENS[screenId] ?? home;
   root.innerHTML = screen.render(ctx);
   screen.bind?.(ctx, root);
