@@ -26,4 +26,9 @@
     // Why: a wrong address shows a plain 404 page instead of silently loading the launcher
     "not_found_handling": "404-page",
   },
+
+  // Turns on a preview link for every pull request. Empty on purpose: the
+  // settings above apply to previews too.
+  // Why: the preview deploy command refuses to run without this block.
+  "previews": {},
 }
