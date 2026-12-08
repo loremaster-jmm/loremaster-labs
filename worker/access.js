@@ -37,16 +37,26 @@ async function signingKeys(domain, forceRefresh = false) {
 }
 
 /**
- * The verified email of whoever sent this request, or null.
- * @returns {Promise<string|null>}
+ * Who sent this request, checked.
+ * @returns {Promise<{ email: string|null, reason: string }>}
+ *   reason says why nobody counts as signed in (safe to show: it holds no
+ *   keys or emails), or "ok".
  */
-export async function signedInEmail(request, env) {
+export async function checkSignIn(request, env) {
   const token = request.headers.get("cf-access-jwt-assertion");
-  const domain = env.ACCESS_TEAM_DOMAIN;
-  if (!token || !domain || !env.ACCESS_AUD) return null;
+  // Why the clean-up: a pasted "https://team.cloudflareaccess.com/" should still work
+  const domain = String(env.ACCESS_TEAM_DOMAIN ?? "")
+    .trim()
+    .replace(/^https?:\/\//, "")
+    .replace(/\/+$/, "");
+  const no = (reason) => ({ email: null, reason });
+  // Why separate reasons: the first two mean a hosting setting is missing,
+  // the rest mean the pass itself was wrong.
+  if (!domain || !env.ACCESS_AUD) return no("login settings missing on the server");
+  if (!token) return no("no login pass on the request");
 
   const parts = token.split(".");
-  if (parts.length !== 3) return null;
+  if (parts.length !== 3) return no("login pass is malformed");
   const [headerPart, payloadPart, signaturePart] = parts;
   let header;
   let payload;
@@ -54,14 +64,14 @@ export async function signedInEmail(request, env) {
     header = base64UrlToJson(headerPart);
     payload = base64UrlToJson(payloadPart);
   } catch {
-    return null;
+    return no("login pass is malformed");
   }
-  if (header.alg !== "RS256") return null;
+  if (header.alg !== "RS256") return no("login pass uses an unexpected signature type");
 
   // Find the key that signed it; refresh once in case keys were rotated.
   let jwk = (await signingKeys(domain)).find((key) => key.kid === header.kid);
   if (!jwk) jwk = (await signingKeys(domain, true)).find((key) => key.kid === header.kid);
-  if (!jwk) return null;
+  if (!jwk) return no("login pass signed by an unknown key (check ACCESS_TEAM_DOMAIN)");
 
   const algorithm = { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" };
   const key = await crypto.subtle.importKey("jwk", jwk, algorithm, false, ["verify"]);
@@ -72,16 +82,24 @@ export async function signedInEmail(request, env) {
     base64UrlToBytes(signaturePart),
     signed,
   );
-  if (!valid) return null;
+  if (!valid) return no("login pass signature is not valid");
 
   // Meant for this site, from our login service, and not expired
   const audiences = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
   const nowSeconds = Date.now() / 1000;
-  if (!audiences.includes(env.ACCESS_AUD)) return null;
-  if (payload.iss !== `https://${domain}`) return null;
-  if (typeof payload.exp !== "number" || payload.exp < nowSeconds) return null;
-  if (typeof payload.email !== "string") return null;
-  return payload.email.toLowerCase();
+  if (!audiences.includes(env.ACCESS_AUD.trim()))
+    return no("login pass is for another app (check ACCESS_AUD)");
+  if (payload.iss !== `https://${domain}`)
+    return no("login pass is from another team (check ACCESS_TEAM_DOMAIN)");
+  if (typeof payload.exp !== "number" || payload.exp < nowSeconds)
+    return no("login pass has expired");
+  if (typeof payload.email !== "string") return no("login pass has no email");
+  return { email: payload.email.toLowerCase(), reason: "ok" };
+}
+
+/** The verified email of whoever sent this request, or null. */
+export async function signedInEmail(request, env) {
+  return (await checkSignIn(request, env)).email;
 }
 
 /** "a@x.com, b@y.com" from a setting, as a clean list. */

@@ -22,6 +22,8 @@ async function api(path, options = {}) {
   if (!response.ok) {
     const error = new Error(`${path} answered ${response.status}`);
     error.status = response.status;
+    // The server says why sign-in failed (no keys or emails in it)
+    error.reason = (await response.json().catch(() => ({}))).reason;
     throw error;
   }
   return response.json();
