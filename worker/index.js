@@ -2,15 +2,17 @@
   worker/index.js
   What this file is: the small server program in front of the website.
   What it does: sends each /api/<project>/ address to that project's API,
+  sends Cliff to his own app if he opens any other page (send-cliff-home.js),
   runs each project's weekly job on the hosting schedule (backups),
   and lets everything else fall through to the static files in dist/.
   Why one server for the whole repo: one hosting setup, one address. Each
   project keeps its own API code in projects/<name>/worker/.
-  Only /api/* addresses reach this code (see run_worker_first in
-  wrangler.jsonc); pages, scripts and pictures are served directly.
+  Only /api/* and a few page addresses reach this code (see
+  run_worker_first in wrangler.jsonc); everything else is served directly.
 */
 
 import { handleFreeAgentApi } from "../projects/free-agent/worker/api.js";
+import { sendCliffHome } from "../projects/free-agent/worker/send-cliff-home.js";
 import { weeklyBackup } from "../projects/free-agent/worker/backups.js";
 import { jsonResponse } from "./responses.js";
 
@@ -27,7 +29,14 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const [, area, project] = url.pathname.split("/");
-    if (area !== "api") return env.ASSETS.fetch(request);
+    if (area !== "api") {
+      const redirect = await sendCliffHome(request, env, url).catch((error) => {
+        // Why carry on: a login check failure must never block the page.
+        console.error(error);
+        return null;
+      });
+      return redirect ?? env.ASSETS.fetch(request);
+    }
 
     const handler = PROJECT_APIS[project];
     if (!handler) return jsonResponse({ error: "Not found" }, 404);

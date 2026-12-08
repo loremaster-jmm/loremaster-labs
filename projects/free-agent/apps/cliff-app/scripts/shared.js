@@ -8,6 +8,7 @@
     - Restored ideas: an idea Cliff removed comes back into rotation.
     - "Skip the check-in next time": the next launch doesn't ask.
     - Nudges: ideas John picked for Cliff, shown on Home as "Picked for you".
+    - Plans: My Week and Loose plans John set (applied in regulars.js).
   Where the settings come from: the responses database (kept on the phone
   too, so they still apply with no signal). In demo mode: the scenario's
   fake settings, if any.
@@ -25,6 +26,8 @@ export function emptyShared() {
     nudges: [],
     whatsNew: [],
     suppressCheckInAt: null,
+    // null until John saves plans; then { myWeek: [...], loose: [...] }
+    plan: null,
   };
 }
 

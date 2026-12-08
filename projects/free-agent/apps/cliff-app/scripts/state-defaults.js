@@ -21,6 +21,10 @@ export const DEFAULT_STATE = {
   retiredIdeas: [],
   // Feedback screen: notes for John, word for word
   feedback: [],
+  // Ideas Cliff made his regulars: [{ id, since }] (see regulars.js)
+  regulars: [],
+  // Monthly "pick one" answers: [{ month: "2026-11", activityId | null, at }]
+  monthlyPicks: [],
   suppressCheckInOnce: false,
   // John's admin actions already applied on this phone (see shared.js)
   appliedRestores: [],
@@ -32,7 +36,13 @@ export const DEFAULT_STATE = {
   // Set by the server when John resets or restores. A different stamp on
   // the server means "throw away the phone copy and use mine" (sync.js).
   generation: null,
-  settings: { theme: "match", textSize: "large", mapApp: "google" },
+  settings: {
+    theme: "match",
+    textSize: "large",
+    mapApp: "google",
+    distanceMiles: 25,
+    sounds: true,
+  },
 };
 
 /** Saved taps filled out with defaults for anything added since they were saved. */

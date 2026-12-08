@@ -146,6 +146,13 @@ ol {
   margin: var(--space-lg) 0 var(--space-md);
 }
 
+/* Monthly MVP pick: one big button per place, stacked */
+.monthly-choices {
+  display: grid;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+
 .answer-button {
   min-height: calc(var(--tap-min) * 1.4);
   border: 0;
@@ -712,6 +719,11 @@ ol {
   font-size: var(--text-lg);
   font-weight: 700;
   margin: var(--space-sm) 0;
+}
+
+.stats-streak {
+  font-weight: 700;
+  margin: var(--space-sm) 0 0;
 }
 
 .stats-mvp {

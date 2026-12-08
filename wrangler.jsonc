@@ -12,7 +12,7 @@
   // Must match the project name in the hosting dashboard
   "name": "loremaster-labs",
 
-  // The small server program; it only runs for /api/ addresses (see assets)
+  // The small server program; it only runs for the addresses in run_worker_first
   "main": "worker/index.js",
 
   // Locks in hosting behaviour as of this date, so later platform changes can't surprise us
@@ -27,8 +27,20 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    // Why: only API calls start the server program; pages load straight from storage
-    "run_worker_first": ["/api/*"],
+    // Why only these: API calls, plus the pages Cliff must never land on
+    // (launcher, admin panel, demo panel, and his app's front door so a demo
+    // link can be caught). Everything else loads straight from storage.
+    "run_worker_first": [
+      "/api/*",
+      "/",
+      "/index.html",
+      "/projects/free-agent/apps/admin-panel",
+      "/projects/free-agent/apps/admin-panel/*",
+      "/projects/free-agent/apps/demo-panel",
+      "/projects/free-agent/apps/demo-panel/*",
+      "/projects/free-agent/apps/cliff-app/",
+      "/projects/free-agent/apps/cliff-app/index.html",
+    ],
     // Why: a wrong address shows a plain 404 page instead of silently loading the launcher
     "not_found_handling": "404-page",
   },

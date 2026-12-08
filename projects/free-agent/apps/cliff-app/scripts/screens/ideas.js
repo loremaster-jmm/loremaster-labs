@@ -28,7 +28,9 @@ export const SKIP_LIMIT = 3;
  * Trips have no single place, so they always stay in.
  */
 export function ideasInRotation(ctx) {
-  const { home, radiusMiles } = ctx.data.profile;
+  const { home } = ctx.data.profile;
+  // Cliff can shrink his range in Options, never stretch it past the profile's.
+  const radiusMiles = Math.min(ctx.state.settings.distanceMiles, ctx.data.profile.radiusMiles);
   const retired = ctx.state.retiredIdeas.map((entry) => entry.id);
   // Why Infinity for trips: they have no single place, so they sort to the end.
   const distance = (idea) => (idea.place ? distanceMiles(home, idea.place) : Infinity);
