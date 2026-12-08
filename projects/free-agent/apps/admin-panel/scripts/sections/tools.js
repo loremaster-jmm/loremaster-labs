@@ -141,6 +141,12 @@ export function render(ctx) {
       <button type="button" class="button" data-suppress>${pending ? "Turn off" : "Skip it next time"}</button>
     </section>
     <section class="card">
+      <h2>ⓘ Reset info tips</h2>
+      <p class="hint">Opens every "i" help tip in Cliff's app again (they shrink to a small "i" once he closes them). Applies on his next launch.</p>
+      <p>${ctx.shared.resetTipsAt ? `Last reset: <b>${escapeHtml(when(ctx.shared.resetTipsAt))}</b>` : "Never reset."}</p>
+      <button type="button" class="button" data-reset-tips>Reset info tips</button>
+    </section>
+    <section class="card">
       <h2>💾 Download everything</h2>
       <p class="hint">One file with Cliff's taps, the last 30 days of history and your settings. Keep it anywhere you like, such as Google Drive.</p>
       <button type="button" class="button" data-export>Download</button>
@@ -206,6 +212,12 @@ export function bind(ctx, root) {
     ctx.saveShared(
       pending ? "Check-in back to normal" : "Done. His next launch skips the check-in.",
     );
+  });
+
+  root.querySelector("[data-reset-tips]").addEventListener("click", () => {
+    // Why a time stamp: each new stamp reopens the tips exactly once.
+    ctx.shared.resetTipsAt = new Date().toISOString();
+    ctx.saveShared("Done. His info tips open again on his next launch.");
   });
 
   root.querySelector("[data-export]").addEventListener("click", async () => {

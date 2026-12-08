@@ -11,17 +11,17 @@ reasons to leave the house. Each day it shows what's on, asks one quick
 question about how an outing went, and offers three good things to do right
 now. John gets a private demo panel today, and an admin panel later.
 
-> Plain-English version: [TLDR.md](TLDR.md) · Full design: [docs/01-design-brief.md](docs/01-design-brief.md)
+> Plain-English version: [TLDR.md](TLDR.md) · Full design: [docs/01-design-brief.md](docs/01-design-brief.md) · Design rules: [docs/03-design-principles.md](docs/03-design-principles.md)
 
 ## Tools in this project
 
-| Folder              | What it is                                                                                                         |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `apps/cliff-app/`   | Cliff's app: Home, My Week, Loose, Things to Do Now, Ideas, Map, Activities, Feedback, Stats, Options, What's new. |
-| `apps/demo-panel/`  | John's sandbox: the real app in a phone frame, on fake data, with controls.                                        |
-| `apps/admin-panel/` | John's admin panel: Overview, Feedback, Ideas (edit, add, restore, nudge), Updates, Tools.                         |
-| `worker/api.js`     | The API that saves Cliff's taps to the responses database.                                                         |
-| `database/`         | Database layout (numbered migrations) and how to change it.                                                        |
+| Folder              | What it is                                                                                                 |
+| ------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `apps/cliff-app/`   | Cliff's app: Home, Calendar, Things to Do Now, Ideas, Map, Regulars, Feedback, Stats, Options, What's new. |
+| `apps/demo-panel/`  | John's sandbox: the real app in a phone frame, on fake data, with controls.                                |
+| `apps/admin-panel/` | John's admin panel: Overview, Feedback, Ideas (edit, add, restore, nudge), Updates, Tools.                 |
+| `worker/api.js`     | The API that saves Cliff's taps to the responses database.                                                 |
+| `database/`         | Database layout (numbered migrations) and how to change it.                                                |
 
 ## Run it locally
 

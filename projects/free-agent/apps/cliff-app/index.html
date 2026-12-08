@@ -3,7 +3,7 @@
   What this file is: the single page that holds Cliff's whole app.
   What it does: loads the shared brand colors, the app's styles and its
   scripts. Screens are drawn into <main id="screen"> by scripts/main.js,
-  based on the address (#home, #my-week, #loose, #now ...).
+  based on the address (#home, #calendar, #now ...).
   Why one page: it loads once and every tap after that feels instant.
 -->
 <!doctype html>
@@ -22,9 +22,20 @@
     <meta name="theme-color" content="#fbf4e6" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#14201f" media="(prefers-color-scheme: dark)" />
 
-    <!-- Styles: shared brand tokens first, then this app's layout -->
+    <!-- Lettering for the Game Day look. If it can't load (no signal), the
+         phone's own fonts stand in, so nothing breaks. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Libre+Franklin:wght@400;600;800&family=Source+Serif+4:opsz,wght@8..60,700;8..60,800&display=swap"
+    />
+
+    <!-- Styles: shared brand tokens, then the looks (skins), then this app's layout -->
     <link rel="stylesheet" href="../../../../shared/styles/brand-tokens.css" />
+    <link rel="stylesheet" href="styles/skins.css" />
     <link rel="stylesheet" href="styles/app.css" />
+    <link rel="stylesheet" href="styles/components.css" />
 
     <!-- Why type="module": lets scripts import each other with no build step -->
     <script type="module" src="scripts/main.js"></script>
@@ -37,6 +48,9 @@
     <main id="screen" class="screen" tabindex="-1">
       <p class="loading">Loading…</p>
     </main>
+
+    <!-- The place card pop-over opens here (scripts/components/place-card.js) -->
+    <div id="popover" class="popover" hidden></div>
 
     <!-- Short confirmation messages ("Have fun!") appear here -->
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>

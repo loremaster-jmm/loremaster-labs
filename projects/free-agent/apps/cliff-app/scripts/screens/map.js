@@ -2,24 +2,31 @@
   scripts/screens/map.js
   What this file is: the Map screen, a "radar" centered on Cliff's home.
   What it does:
-    - Shows his regular places (teal), new ideas (orange) and favorites
-      (gold star) as pins within a chosen distance of home.
-    - A distance slider (1 to 25 miles), category chips and a Favorites
-      filter narrow what's shown.
-    - Tapping a pin (or a row in the list below the map) opens a card with
-      details, Directions, Call, Website, his rating, and a star.
+    - Shows his regular places (teal), new ideas (orange) and saved places
+      (gold) as pins within a chosen distance of home.
+    - A distance slider (1 to 25 miles) and a sliding row of chips (Saved,
+      kinds of places) narrow what's shown.
+    - Below the map: every place, closest first.
+    - Tapping a pin or a row opens the same place card pop-over as
+      everywhere else.
+    - The map is short and doesn't move with a one-finger swipe, so
+      scrolling down to the list is easy. "Bigger map" makes it taller;
+      two fingers move it.
   The map itself comes from the map service (product name in CONVENTIONS.md)
   and loads only when this screen opens. If it can't load (no signal), the
   list below the map still works.
 */
 
-import { now } from "../clock.js";
-import { distanceMiles, friendlyDistance, hoursLine, directionsUrl } from "../places.js";
-import { escapeHtml, backButton, findItem, showToast, ratingLine, formatPhone } from "../ui.js";
+import { distanceMiles } from "../places.js";
+import { escapeHtml, masthead, thingsToDoNowBar } from "../ui.js";
+import { bindPlaceActions, openPlace } from "../components/place-card.js";
+import { chipScroller, bindChipScrollers } from "../components/chip-scroller.js";
+import { infoTip, bindInfoTips } from "../components/info-tip.js";
+import { icon } from "../components/icons.js";
 
 // ---------- Filters (kept while the app is open) ----------
 const filters = { miles: 10, group: "all", favoritesOnly: false };
-let selectedId = null;
+let bigMap = false;
 
 // Category groups shown as chips. Why groups: ten categories is too many buttons.
 const GROUPS = [
@@ -66,7 +73,7 @@ function pinKind(ctx, place) {
 function controls(ctx) {
   const chips = GROUPS.map(
     (group) => `
-      <button class="day-chip" type="button" data-group="${group.id}"
+      <button class="chip" type="button" data-group="${group.id}"
               aria-pressed="${filters.group === group.id}">${group.label}</button>`,
   ).join("");
   return `
@@ -75,10 +82,10 @@ function controls(ctx) {
       <input type="range" min="1" max="${ctx.data.profile.radiusMiles}" step="1"
              value="${filters.miles}" id="miles-input" aria-describedby="miles-label">
     </label>
-    <div class="day-chips" role="group" aria-label="Kinds of places">
-      <button class="day-chip" type="button" data-favorites aria-pressed="${filters.favoritesOnly}">⭐ Favorites</button>
-      ${chips}
-    </div>`;
+    ${chipScroller(
+      `<button class="chip" type="button" data-favorites aria-pressed="${filters.favoritesOnly}">Saved</button>${chips}`,
+      "Kinds of places",
+    )}`;
 }
 
 function legend() {
@@ -86,40 +93,13 @@ function legend() {
     <p class="map-legend" aria-hidden="true">
       <span><i style="background:${PIN_COLORS.regular}"></i>Your regulars</span>
       <span><i style="background:${PIN_COLORS.idea}"></i>New ideas</span>
-      <span><i style="background:${PIN_COLORS.favorite}"></i>Favorites</span>
+      <span><i style="background:${PIN_COLORS.favorite}"></i>Saved</span>
     </p>`;
 }
 
-function placeCard(ctx, place) {
-  const { item } = place;
-  const starred = ctx.state.favorites.includes(item.id);
-  const phone = item.place.phone;
-  return `
-    <article class="card place-card" aria-live="polite">
-      <p class="reason-label">${place.kind === "regular" ? "Your regular" : "✨ New idea"}</p>
-      <h2 class="pick-title">${escapeHtml(item.title)}</h2>
-      <p class="pick-blurb">${escapeHtml(item.blurb)}</p>
-      <ul class="idea-facts">
-        <li>📍 ${friendlyDistance(place.miles)} · ${escapeHtml(item.place.address)}</li>
-        <li>🕘 ${escapeHtml(hoursLine(item, now()))}</li>
-        <li>${ratingLine(ctx, item.id)}</li>
-        ${phone ? `<li>📞 ${escapeHtml(formatPhone(phone))}</li>` : ""}
-      </ul>
-      <div class="idea-actions">
-        <a class="action-button action-primary idea-try" target="_blank" rel="noopener"
-           href="${directionsUrl(item.place, ctx.state.settings.mapApp)}">Directions</a>
-        ${phone ? `<a class="action-button action-secondary" href="tel:${escapeHtml(phone)}">Call</a>` : ""}
-        ${
-          item.place.website
-            ? `<a class="action-button action-secondary" target="_blank" rel="noopener"
-                  href="${escapeHtml(item.place.website)}">Website</a>`
-            : ""
-        }
-        <button class="action-button action-quiet" type="button" data-star="${escapeHtml(item.id)}">
-          ${starred ? "★ Favorite" : "☆ Add to favorites"}
-        </button>
-      </div>
-    </article>`;
+/** "0.3 mi" / "12 mi": short, so the place name gets the room. */
+function shortMiles(miles) {
+  return `${miles.toFixed(miles < 10 ? 1 : 0)} mi`;
 }
 
 function placeList(ctx, places) {
@@ -127,39 +107,43 @@ function placeList(ctx, places) {
     return `<p class="card empty-note">Nothing matches. Try a bigger distance or "All".</p>`;
   }
   return `
-    <h2 class="saved-title">${places.length} ${places.length === 1 ? "place" : "places"}</h2>
-    <ul class="place-list">
+    <h2 class="section-title">Closest first <span class="muted">${places.length} ${places.length === 1 ? "place" : "places"}</span></h2>
+    <div class="list">
       ${places
         .map(
           (place) => `
-        <li>
-          <button class="place-row" type="button" data-place="${escapeHtml(place.item.id)}"
-                  aria-pressed="${selectedId === place.item.id}">
-            <i class="place-dot" style="background:${PIN_COLORS[pinKind(ctx, place)]}"></i>
-            <span class="place-row-title">${escapeHtml(place.item.title)}</span>
-            <span class="muted">${friendlyDistance(place.miles)}</span>
-          </button>
-        </li>`,
+        <button class="list-row" type="button" data-open-place="${escapeHtml(place.item.id)}">
+          <i class="place-dot" style="background:${PIN_COLORS[pinKind(ctx, place)]}"></i>
+          <span><b>${escapeHtml(place.item.title)}</b></span>
+          <span class="list-distance">${shortMiles(place.miles)}</span>
+          ${icon("next")}
+        </button>`,
         )
         .join("")}
-    </ul>`;
+    </div>`;
 }
 
 // ---------- Screen ----------
 
 export function render(ctx) {
   const places = visiblePlaces(ctx);
-  const selected = places.find((place) => place.item.id === selectedId);
   return `
-    ${backButton()}
-    <h1 class="screen-title">Map</h1>
+    ${masthead({ title: "Places near home", subtitle: "Closest first" })}
     ${controls(ctx)}
-    <div id="map" class="map-box" role="img" aria-label="Map of places near home">
-      <p class="map-loading muted">Loading map…</p>
+    <div class="map-frame${bigMap ? " is-big" : ""}">
+      <div id="map" class="map-box" role="img" aria-label="Map of places near home">
+        <p class="map-loading muted">Loading map…</p>
+      </div>
+      <button class="map-size" type="button" data-map-size>${bigMap ? "Smaller map" : "Bigger map"}</button>
     </div>
     ${legend()}
-    ${selected ? placeCard(ctx, selected) : `<p class="muted map-hint">Tap a pin or a place below for details.</p>`}
-    ${placeList(ctx, places)}`;
+    ${infoTip(ctx, "map", "Using the map", [
+      "Tap a dot to see that place.",
+      "Or scroll down: the list has the same places, closest first.",
+      "Bigger map makes the map taller. Use two fingers to move it.",
+    ])}
+    ${placeList(ctx, places)}
+    ${thingsToDoNowBar()}`;
 }
 
 export function bind(ctx, root) {
@@ -189,23 +173,13 @@ export function bind(ctx, root) {
     filters.favoritesOnly = !filters.favoritesOnly;
     rerenderKeepingScroll();
   });
-  root.querySelectorAll("[data-place]").forEach((row) =>
-    row.addEventListener("click", () => {
-      selectedId = row.dataset.place;
-      ctx.rerender();
-      root.querySelector(".place-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
-    }),
-  );
-  root.querySelector("[data-star]")?.addEventListener("click", (event) => {
-    const id = event.currentTarget.dataset.star;
-    const starred = ctx.state.favorites.includes(id);
-    ctx.state.favorites = starred
-      ? ctx.state.favorites.filter((fav) => fav !== id)
-      : [...ctx.state.favorites, id];
-    ctx.saveState();
-    showToast(starred ? "Removed from favorites" : `⭐ ${findItem(ctx, id).title} is a favorite`);
+  root.querySelector("[data-map-size]").addEventListener("click", () => {
+    bigMap = !bigMap;
     rerenderKeepingScroll();
   });
+  bindChipScrollers(root);
+  bindInfoTips(ctx, root);
+  bindPlaceActions(ctx, root);
 
   drawMap(ctx, root.querySelector("#map"), visiblePlaces(ctx));
 }
@@ -279,11 +253,13 @@ async function drawMap(ctx, container, places) {
       style: isDark() ? config.mapStyleDark : config.mapStyleLight,
       center: home,
       zoom: 10,
-      // Why no rotate/tilt: one-finger panning only, nothing to get lost in
+      // Why no rotate/tilt: nothing to get lost in.
       dragRotate: false,
       pitchWithRotate: false,
       touchPitch: false,
-      cooperativeGestures: false,
+      // Why: one finger scrolls the PAGE, two fingers move the map. Before
+      // this, swiping on the map trapped Cliff above the list.
+      cooperativeGestures: true,
     });
     map.touchZoomRotate.disableRotation();
 
@@ -317,20 +293,14 @@ async function drawMap(ctx, container, places) {
     // Home marker
     const homePin = document.createElement("div");
     homePin.className = "map-home";
-    homePin.textContent = "🏠";
+    homePin.innerHTML = icon("home");
     new mapboxgl.Marker({ element: homePin }).setLngLat(home).addTo(map);
 
     // Place pins
     places.forEach((place) => {
       const kind = pinKind(ctx, place);
       const pin = pinElement(PIN_COLORS[kind], place.item.title);
-      if (place.item.id === selectedId) pin.classList.add("is-selected");
-      pin.addEventListener("click", () => {
-        selectedId = place.item.id;
-        const y = window.scrollY;
-        ctx.rerender();
-        window.scrollTo(0, y);
-      });
+      pin.addEventListener("click", () => openPlace(ctx, place.item.id));
       new mapboxgl.Marker({ element: pin })
         .setLngLat([place.item.place.lng, place.item.place.lat])
         .addTo(map);

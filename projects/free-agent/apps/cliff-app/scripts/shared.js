@@ -8,6 +8,7 @@
     - Restored ideas: an idea Cliff removed comes back into rotation.
     - "Skip the check-in next time": the next launch doesn't ask.
     - Nudges: ideas John picked for Cliff, shown on Home as "Picked for you".
+    - "Reset info tips": every "i" tip shows open again, once.
     - Plans: My Week and Loose plans John set (applied in regulars.js).
   Where the settings come from: the responses database (kept on the phone
   too, so they still apply with no signal). In demo mode: the scenario's
@@ -26,6 +27,7 @@ export function emptyShared() {
     nudges: [],
     whatsNew: [],
     suppressCheckInAt: null,
+    resetTipsAt: null,
     // null until John saves plans; then { myWeek: [...], loose: [...] }
     plan: null,
   };
@@ -84,6 +86,12 @@ export function applySharedToState(state, shared) {
     state.retiredIdeas = state.retiredIdeas.filter((entry) => entry.id !== restore.id);
     state.ideaSkips[restore.id] = 0;
     state.appliedRestores.push(key);
+  }
+
+  // Reopen every info tip, once for each time John presses "Reset info tips".
+  if (shared.resetTipsAt && shared.resetTipsAt !== state.seenTipsReset) {
+    state.seenTipsReset = shared.resetTipsAt;
+    state.tipsClosed = {};
   }
 
   // Skip the check-in once for each time John flips the switch.

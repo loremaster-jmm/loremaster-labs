@@ -1,6 +1,20 @@
 {
   "notes": [
     {
+      "id": "v0-4",
+      "date": "2026-12-08",
+      "title": "New: a fresh look and a Calendar",
+      "body": [
+        "Bigger, bolder screens, with the same buttons in the same places everywhere.",
+        "My Week is now called Calendar. Tap Today on Home to open it.",
+        "Tap any place, on the Map, in a list or in Ideas, and the same card opens. Tap the big X to close it.",
+        "Add to Calendar: pick a day and a time of day. Nothing is a promise.",
+        "The Map list now goes from nearest to farthest.",
+        "Little \"i\" boxes explain each screen. Tap to close them, tap the \"i\" to open again.",
+        "Prefer the old look? Options, then Look."
+      ]
+    },
+    {
       "id": "v0-3",
       "date": "2026-12-08",
       "title": "New: make an idea a regular",

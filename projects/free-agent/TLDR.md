@@ -22,8 +22,10 @@ flowchart LR
 
 - **Home:** one quick question ("Had a good time? Would you go again?"), today
   in big letters, and six big buttons.
-- **My Week:** the fixed stuff, once he has some.
-- **Loose:** easy, roomy time. The gym lives here. Empty blocks offer an idea.
+- **Calendar:** the next two weeks in roomy blocks. The gym lives here.
+  Empty blocks offer an idea; nothing on it is a promise.
+- **One card for every place:** tap a place anywhere and the same card pops
+  up, same buttons in the same spots, big X to close.
 - **Things to Do Now:** exactly three picks. Never a wall of options. In July
   it knows better than to send him outside at 2 PM.
 

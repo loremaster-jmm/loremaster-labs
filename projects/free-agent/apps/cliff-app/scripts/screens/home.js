@@ -2,22 +2,28 @@
   scripts/screens/home.js
   What this file is: Cliff's Home screen.
   What it does, top to bottom:
+    0. The masthead (logo, greeting, date).
     1. One check-in question about his last outing (when one is waiting).
        After a thumbs-up on a new idea: "Make it one of your regulars?"
        Early in a month, when nothing else is asked: "Pick last month's MVP".
     2. A What's new card after an update (dismissible).
-    2b. A "Picked for you" card when John has nudged an idea.
-    3. Today, in large print, split Morning / Afternoon.
-    4. Six big buttons in a 2 x 3 grid.
-    5. Small What's new and Options links.
+    3. Today, in large print, split Morning / Later today. Tapping it
+       opens the Calendar.
+    4. The action bar: six buttons to get around.
+    4b. A "Picked for you" card when John has nudged an idea (the same
+        place card used everywhere). Why below the buttons: getting around
+        should never need scrolling past a suggestion.
+    5. Small What's new and Options links, and the welcome tip.
   Things to Do Now is pinned to the bottom.
 */
 
-import { now, greeting, friendlyTime, localStamp, DAY_NAMES } from "../clock.js";
+import { now, greeting, friendlyTime, localStamp } from "../clock.js";
 import { planFor } from "../schedule.js";
-import { escapeHtml, thingsToDoNowBar, findItem, showToast, playChime } from "../ui.js";
+import { escapeHtml, masthead, thingsToDoNowBar, findItem, showToast, playChime } from "../ui.js";
 import { monthKey, countByPlace } from "./stats.js";
-import { directionsUrl } from "../places.js";
+import { actionBar } from "../components/action-bar.js";
+import { placeCard, bindPlaceActions } from "../components/place-card.js";
+import { infoTip, bindInfoTips } from "../components/info-tip.js";
 
 const ONE_HOUR_MS = 60 * 60 * 1000;
 
@@ -47,16 +53,15 @@ function checkInCard(ctx, outing) {
   return `
     <section class="card check-in" aria-labelledby="check-in-title">
       <p class="check-in-about">About: <strong>${escapeHtml(item.title)}</strong></p>
-      <h2 id="check-in-title" class="check-in-title">Had a good time?<br>Would you go again?</h2>
+      <h2 id="check-in-title" class="check-in-title">Had a good time? Would you go again?</h2>
       <div class="check-in-answers">
-        <button class="answer-button answer-yes" data-answer="yes" type="button">
-          <span aria-hidden="true">👍</span> Yes
-        </button>
-        <button class="answer-button answer-no" data-answer="no" type="button">
-          <span aria-hidden="true">👎</span> No
-        </button>
+        <button class="answer-button answer-yes" data-answer="yes" type="button">Yes</button>
+        <button class="answer-button answer-no" data-answer="no" type="button">No</button>
       </div>
-      <button class="text-button" data-answer="skip" type="button">Skip for now</button>
+      <div class="check-in-more">
+        ${outing.fromPlan ? `<button class="text-button" data-answer="didnt-go" type="button">I didn't go</button>` : ""}
+        <button class="text-button" data-answer="skip" type="button">Skip for now</button>
+      </div>
     </section>`;
 }
 
@@ -108,13 +113,13 @@ function monthlyPickCard(pick) {
   const monthName = lastMonthDate().toLocaleDateString("en-US", { month: "long" });
   return `
     <section class="card check-in" aria-labelledby="monthly-title">
-      <p class="reason-label">🏅 ${escapeHtml(monthName)} MVP</p>
+      <p class="reason-label">${escapeHtml(monthName)} MVP</p>
       <h2 id="monthly-title" class="check-in-title">Which did you enjoy most?</h2>
       <div class="monthly-choices">
         ${pick.choices
           .map(
             (item) => `
-          <button class="action-button action-secondary" type="button" data-monthly="${escapeHtml(item.id)}">
+          <button class="big-button is-quiet" type="button" data-monthly="${escapeHtml(item.id)}">
             ${escapeHtml(item.title)}
           </button>`,
           )
@@ -135,7 +140,7 @@ function unseenNote(ctx) {
 function whatsNewCard(note) {
   return `
     <section class="card whats-new-card" aria-labelledby="whats-new-title">
-      <h2 id="whats-new-title">🎉 ${escapeHtml(note.title)}</h2>
+      <h2 id="whats-new-title">${escapeHtml(note.title)}</h2>
       <ul class="bullets">${note.body.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>
       <button class="text-button" data-dismiss-note="${escapeHtml(note.id)}" type="button">Got it</button>
     </section>`;
@@ -145,96 +150,76 @@ function whatsNewCard(note) {
 // Why no name on it: the card is about the idea, not who suggested it.
 
 function pendingNudge(ctx) {
+  // Why skip nudges already on the Calendar: he has said yes to it.
+  const planned = new Set(ctx.state.planned.map((plan) => plan.activityId));
   return (
     (ctx.data.nudges ?? []).find(
-      (nudge) => !ctx.state.dismissedNudges.includes(nudge.id) && findItem(ctx, nudge.ideaId),
+      (nudge) =>
+        !ctx.state.dismissedNudges.includes(nudge.id) &&
+        !planned.has(nudge.ideaId) &&
+        findItem(ctx, nudge.ideaId),
     ) ?? null
   );
 }
 
 function nudgeCard(ctx, nudge) {
   const item = findItem(ctx, nudge.ideaId);
+  // John's note, if he wrote one, replaces the usual description.
+  const shown = nudge.note ? { ...item, blurb: nudge.note } : item;
   return `
-    <section class="card nudge-card" aria-labelledby="nudge-title">
-      <p class="reason-label">📌 Picked for you</p>
-      <h2 id="nudge-title" class="pick-title">${escapeHtml(item.title)}</h2>
-      <p class="pick-blurb">${escapeHtml(nudge.note || item.blurb)}</p>
-      <div class="idea-actions">
-        <button class="action-button action-primary" type="button" data-nudge="try">👋 I'll try it</button>
-        ${
-          item.place
-            ? `<a class="action-button action-secondary" target="_blank" rel="noopener"
-                  href="${directionsUrl(item.place, ctx.state.settings.mapApp)}">Directions</a>`
-            : ""
-        }
-        <button class="action-button action-quiet" type="button" data-nudge="later">Not now</button>
-      </div>
+    <section class="nudge" aria-label="Picked for you">
+      ${placeCard(ctx, shown, { label: "Picked for you" })}
+      <button class="text-button" type="button" data-nudge="later">Not now</button>
     </section>`;
 }
 
 // ---------- Today ----------
 
-function todayColumn(title, entries) {
+function todayBlock(title, entries) {
   const rows = entries.length
     ? entries
         .map(
           (entry) => `
-          <li class="today-item">
-            <span class="today-item-title">${escapeHtml(entry.item.title)}</span>
-            <span class="today-item-when">${
-              entry.time ? friendlyTime(entry.time) : escapeHtml(entry.note ?? "Whenever you like")
-            }</span>
-          </li>`,
+          <span class="today-item"><b>${escapeHtml(entry.item.title)}</b>
+            <small>${escapeHtml(entry.time ? friendlyTime(entry.time) : (entry.note ?? (entry.kind === "planned" ? "You added this" : "Whenever you like")))}</small></span>`,
         )
         .join("")
-    : `<li class="today-empty">Wide open</li>`;
+    : `<span class="today-item is-open"><b>Wide open</b><small>Tap for your Calendar</small></span>`;
   return `
-    <div class="today-column">
-      <h3 class="today-column-title">${title}</h3>
-      <ul class="today-list">${rows}</ul>
-    </div>`;
+    <a class="today-block${entries.length ? "" : " is-open"}" href="#calendar">
+      <span class="today-block-name">${title}</span>${rows}
+    </a>`;
 }
 
 function todayCard(ctx) {
-  const date = now();
-  const plan = planFor(ctx, date);
-  // Why two columns, not a timeline: Cliff thinks in "morning" and
-  // "afternoon", and loose plans have no exact time.
+  const plan = planFor(ctx, now());
+  // Why two parts, not a timeline: Cliff thinks in "morning" and "later",
+  // and loose plans have no exact time.
   const morning = plan.filter((entry) => entry.block === "morning");
-  const afternoon = plan.filter((entry) => entry.block !== "morning");
+  const later = plan.filter((entry) => entry.block !== "morning");
   return `
-    <section class="card today-card" aria-labelledby="today-title">
-      <h2 id="today-title" class="today-title">Today · ${DAY_NAMES[date.getDay()]}</h2>
-      <div class="today-columns">
-        ${todayColumn("Morning", morning)}
-        ${todayColumn("Afternoon", afternoon)}
+    <section class="today" aria-labelledby="today-title">
+      <div class="section-head">
+        <h2 id="today-title" class="section-title">Today</h2>
+        <a class="text-link" href="#calendar">Open Calendar</a>
+      </div>
+      <div class="today-blocks">
+        ${todayBlock("Morning", morning)}
+        ${todayBlock("Later today", later)}
       </div>
     </section>`;
 }
 
-// ---------- Button grid ----------
+// ---------- Getting around: the action bar ----------
 
-const GRID_BUTTONS = [
-  { href: "#my-week", icon: "📅", label: "My Week" },
-  { href: "#activities", icon: "🏅", label: "Activities" },
-  { href: "#ideas", icon: "💡", label: "Ideas" },
-  { href: "#map", icon: "🗺️", label: "Map" },
-  { href: "#feedback", icon: "💬", label: "Feedback" },
-  { href: "#stats", icon: "📊", label: "Stats" },
+const NAV = [
+  { href: "#calendar", icon: "calendar", label: "Calendar" },
+  { href: "#activities", icon: "regulars", label: "Regulars" },
+  { href: "#ideas", icon: "ideas", label: "Ideas" },
+  { href: "#map", icon: "map", label: "Map" },
+  { href: "#feedback", icon: "feedback", label: "Feedback" },
+  { href: "#stats", icon: "stats", label: "Stats" },
 ];
-
-function buttonGrid() {
-  return `
-    <nav class="button-grid" aria-label="Sections">
-      ${GRID_BUTTONS.map(
-        (button) => `
-        <a class="grid-button" href="${button.href}">
-          <span class="grid-button-icon" aria-hidden="true">${button.icon}</span>
-          <span class="grid-button-label">${button.label}</span>
-        </a>`,
-      ).join("")}
-    </nav>`;
-}
 
 // ---------- Screen ----------
 
@@ -246,21 +231,26 @@ export function render(ctx) {
   const note = unseenNote(ctx);
   const nudge = pendingNudge(ctx);
   const date = now();
+  const longDate = date.toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  });
   return `
-    <header class="home-header">
-      <img class="home-logo" src="images/logo.png" alt="" width="64" height="64">
-      <div>
-        <p class="home-greeting">${greeting(date)}, Cliff</p>
-        <p class="home-date">${date.toLocaleDateString("en-US", { month: "long", day: "numeric" })}</p>
-      </div>
-    </header>
+    ${masthead({ title: `${greeting(date)}, Cliff`, subtitle: longDate, home: true })}
     ${outing ? checkInCard(ctx, outing) : ""}
     ${offer}
     ${monthly ? monthlyPickCard(monthly) : ""}
     ${note ? whatsNewCard(note) : ""}
-    ${nudge ? nudgeCard(ctx, nudge) : ""}
     ${todayCard(ctx)}
-    ${buttonGrid()}
+    ${actionBar(NAV, "Get around")}
+    ${nudge ? nudgeCard(ctx, nudge) : ""}
+    ${infoTip(ctx, "welcome", "Welcome to the new look", [
+      "Tap Today to see your Calendar.",
+      "The six buttons take you everywhere.",
+      "Tap any place to see its card. The orange X closes it.",
+      "Things to Do Now is always at the bottom.",
+    ])}
     <p class="small-links">
       <a href="#whats-new">What's new</a>
       <span aria-hidden="true">·</span>
@@ -280,6 +270,11 @@ export function bind(ctx, root) {
       if (answer === "skip") {
         // Why not mark it answered: a skipped check-in can be asked next time.
         ctx.checkInAllowed = false;
+      } else if (answer === "didnt-go") {
+        // A Calendar plan he didn't make it to: not an outing after all.
+        ctx.state.outings = ctx.state.outings.filter((entry) => entry !== outing);
+        ctx.saveState();
+        showToast("No problem. Maybe next time.");
       } else {
         ctx.state.ratings.push({
           activityId: outing.activityId,
@@ -307,7 +302,7 @@ export function bind(ctx, root) {
         ctx.refreshRegulars();
         ctx.saveState();
         playChime(ctx);
-        showToast("Added to your Activities 🏅");
+        showToast("Added to your Regulars");
       }
       offerRegularFor = null;
       ctx.rerender();
@@ -325,29 +320,25 @@ export function bind(ctx, root) {
         at: localStamp(now()),
       });
       ctx.saveState();
-      if (button.dataset.monthly) showToast("Great pick! 🏅");
+      if (button.dataset.monthly) showToast("Great pick!");
       ctx.rerender();
     });
   });
 
-  // Picked for you: "I'll try it" logs an outing (check-in asks later)
+  // Picked for you: "Not now" puts the nudge away (the place card's own
+  // buttons are wired by bindPlaceActions below)
   root.querySelectorAll("[data-nudge]").forEach((button) => {
     button.addEventListener("click", () => {
       const nudge = pendingNudge(ctx);
       if (!nudge) return;
-      if (button.dataset.nudge === "try") {
-        ctx.state.outings.push({
-          activityId: nudge.ideaId,
-          at: localStamp(now()),
-          checkedIn: false,
-        });
-        showToast("Have fun! We'll ask how it went.");
-      }
       ctx.state.dismissedNudges.push(nudge.id);
       ctx.saveState();
       ctx.rerender();
     });
   });
+
+  bindPlaceActions(ctx, root);
+  bindInfoTips(ctx, root);
 
   // Dismiss What's new
   root.querySelectorAll("[data-dismiss-note]").forEach((button) => {

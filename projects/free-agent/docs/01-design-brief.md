@@ -34,18 +34,20 @@ Claude → small update with a What's new note.
 
 ## Screens
 
-| Screen           | Summary                                                                                | Status |
-| ---------------- | -------------------------------------------------------------------------------------- | ------ |
-| Home             | Check-in first, Today (Morning / Afternoon), 2 x 3 buttons, What's new + Options links | v0.1   |
-| My Week          | Fixed commitments; starts nearly empty                                                 | v0.1   |
-| Loose            | Roomy 2 to 3 hour blocks; open blocks offer an idea; nothing is a commitment           | v0.1   |
-| Things to Do Now | Exactly three picks: favorite, liked, new; open now, time of day, distance, heat       | v0.1   |
-| Activities       | His regulars; "I went today" counts a visit; directions, call, favorite star           | v0.2   |
-| Ideas            | Featured card, Try / Save / Skip; ask to remove after 3rd skip                         | v0.2   |
-| Map              | Radar around home, 25 mi, filters                                                      | v0.2   |
-| Feedback         | Quick-tap chips + speech to text                                                       | v0.2   |
-| Stats            | Headline number, monthly scorecard, badges                                             | v0.2   |
-| What's new       | Dismissible card, reopen from Home link                                                | v0.1   |
+| Screen           | Summary                                                                                  | Status |
+| ---------------- | ---------------------------------------------------------------------------------------- | ------ |
+| Home             | Check-in first, Today (Morning / Later today) opens Calendar, 2 x 3 tiles, links         | v0.4   |
+| Calendar         | Next two weeks in Morning / Midday / Afternoon / Evening blocks; replaces My Week, Loose | v0.4   |
+| Things to Do Now | Exactly three picks: favorite, liked, new; open now, time of day, distance, heat         | v0.1   |
+| Regulars         | His regulars as place cards; "I went today" counts a visit                               | v0.4   |
+| Ideas            | One idea at a time as a place card; ask to remove after 3rd "Not for me"                 | v0.4   |
+| Map              | Radar around home, 25 mi, filters; list nearest first; pins open the place card          | v0.4   |
+| Feedback         | Quick-tap chips + speech to text                                                         | v0.2   |
+| Stats            | Headline number, monthly scorecard, badges                                               | v0.2   |
+| What's new       | Dismissible card, reopen from Home link                                                  | v0.1   |
+
+Design rules for all of these (one place card, fixed action order, info
+tips, skins): [03-design-principles.md](03-design-principles.md).
 
 ## Check-in rules
 

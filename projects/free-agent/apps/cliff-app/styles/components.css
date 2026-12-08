@@ -1,0 +1,801 @@
+/*
+  styles/components.css
+  What this file is: the look of the pieces every screen shares.
+  What it does: styles the masthead, the action bar, the place card and its
+  pop-over, the "i" info tips, the sliding chip rows, list rows, the Today
+  blocks on Home, the Calendar and the pinned Things to Do Now bar.
+  Every value that differs between the two looks (Game Day, Classic) is a
+  named value from styles/skins.css; colors come from the brand tokens, so
+  light and dark both work.
+  Sections: icons, masthead, sections and lists, chips, action bar, place
+  card, pop-over, info tip, Home, Calendar, Ideas, Map, Stats, pinned bar.
+*/
+
+/* ---------- Icons ---------- */
+.icon {
+  width: 1.4em;
+  height: 1.4em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Masthead ---------- */
+/* Why the negative margins: the band reaches the edges of the phone. */
+.masthead {
+  margin: calc(-1 * var(--space-lg)) calc(-1 * var(--space-md)) var(--space-lg);
+  padding: var(--space-md) var(--space-lg) var(--space-lg);
+  background: var(--mast-bg);
+  color: var(--mast-text);
+  border-radius: var(--mast-radius);
+  /* Gold frame inside the band, like a trading card (Game Day only) */
+  box-shadow:
+    inset 0 0 0 5px var(--frame),
+    inset 0 0 0 7px var(--mast-bg);
+}
+
+.masthead-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--tap-min);
+  border-bottom: 2px solid var(--frame);
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  letter-spacing: var(--label-spacing);
+  color: var(--mast-detail);
+}
+
+.masthead-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.masthead-brand img {
+  border-radius: 0.5rem;
+}
+
+.masthead-home {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: var(--tap-min);
+  padding-right: var(--space-md);
+  color: var(--mast-text);
+  font-size: var(--text-md);
+  text-decoration: none;
+}
+
+.masthead-title {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.masthead-subtitle {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--text-sm);
+}
+
+/* ---------- Sections and lists ---------- */
+.section-title {
+  font-size: var(--text-lg);
+  font-weight: 800;
+  margin: var(--space-lg) 0 var(--space-sm);
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+}
+
+.text-link {
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+/* A tappable row that opens a place's card: words on the left, › on the right */
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-sm) 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.list-row > span:not(.list-distance):not(.score-count) {
+  flex: 1;
+  min-width: 0;
+}
+
+.list-row b {
+  display: block;
+  font-family: var(--font-display);
+  line-height: 1.2;
+}
+
+.list-row small {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.list-row > .icon {
+  color: var(--color-primary);
+}
+
+.list-distance,
+.score-count {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-md);
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.pick-reason {
+  font-family: var(--font-label);
+  font-weight: 700;
+  letter-spacing: var(--label-spacing);
+  color: var(--color-accent) !important;
+}
+
+/* ---------- Chips and the sliding chip row ---------- */
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 var(--space-md);
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.chip-scroller {
+  position: relative;
+  margin-bottom: var(--space-md);
+}
+
+.chip-row {
+  display: flex;
+  gap: var(--space-sm);
+  overflow-x: auto;
+  padding: 2px;
+  /* Why hide the scrollbar: the round arrows show there's more */
+  scrollbar-width: none;
+}
+
+.chip-row::-webkit-scrollbar {
+  display: none;
+}
+
+.chip-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow:
+    0 0 0 4px var(--color-bg),
+    0 4px 10px rgb(0 0 0 / 25%);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.chip-arrow .icon {
+  stroke-width: 2.6;
+}
+
+.chip-arrow.is-left {
+  left: -4px;
+}
+
+.chip-arrow.is-right {
+  right: -4px;
+}
+
+.chip-arrow[hidden] {
+  display: none;
+}
+
+/* ---------- Action bar: the same block of buttons everywhere ---------- */
+.action-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+
+.action-tile {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-xs);
+  min-height: 5.25rem;
+  padding: var(--space-sm) 2px;
+  border-radius: var(--tile-radius);
+  border: var(--tile-border);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-family: var(--font-label);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: var(--label-spacing);
+  line-height: 1.05;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.action-tile .icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.action-tile.is-primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.action-tile.is-on {
+  background: var(--pale);
+}
+
+.action-tile[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---------- Place card ---------- */
+.place-card {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+  border-radius: var(--tile-radius);
+  border: var(--tile-border);
+  background: var(--color-surface);
+}
+
+.place-card .action-bar {
+  margin: var(--space-xs) 0 0;
+}
+
+.place-head {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.place-icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--pale);
+  color: var(--color-primary);
+  box-shadow: inset 0 0 0 2px var(--frame);
+}
+
+.place-icon .icon {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.place-photo {
+  height: 10.5rem;
+  border-radius: var(--tile-radius);
+  overflow: hidden;
+}
+
+.place-photo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.place-label,
+.place-meta,
+.place-count {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: var(--label-spacing);
+}
+
+.place-label {
+  color: var(--color-primary);
+}
+
+.place-meta,
+.place-count {
+  color: var(--color-accent);
+}
+
+.place-name {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.place-blurb {
+  margin: 0;
+}
+
+/* The info box: address, hours, phone, website at a glance */
+.info-box {
+  border: 2px solid var(--line);
+  border-radius: var(--tile-radius);
+  background: var(--color-bg);
+}
+
+.info-box li {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: center;
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--text-sm);
+  line-height: 1.3;
+}
+
+.info-box li + li {
+  border-top: 1px solid var(--line);
+}
+
+.info-box .icon {
+  color: var(--color-primary);
+}
+
+/* ---------- Pop-over ---------- */
+.popover {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+
+.popover-dim {
+  position: absolute;
+  inset: 0;
+  background: rgb(10 20 22 / 60%);
+}
+
+/* Why near the top: the card is always in view, wherever Cliff tapped */
+.popover-panel {
+  position: relative;
+  width: min(34rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 2.5rem - env(safe-area-inset-top));
+  margin: calc(1rem + env(safe-area-inset-top)) auto 0;
+  padding: var(--space-md) 0.75rem;
+  overflow-y: auto;
+  border-radius: 1.25rem;
+  border: 3px solid var(--color-highlight);
+  background: var(--color-bg);
+  box-shadow: 0 20px 40px rgb(0 0 0 / 40%);
+}
+
+.popover .place-card {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+}
+
+.popover .action-bar {
+  gap: 0.375rem;
+}
+
+/* Room for the X so the title never runs under it */
+.popover .place-head,
+.popover-panel > .place-label,
+.popover-panel > .place-name {
+  padding-right: 3.5rem;
+}
+
+/* The big, high-contrast X. Sticky: stays reachable if the card scrolls. */
+.popover-close {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  /* Why the negative bottom margin: the card flows up underneath the X
+     instead of being pushed below it (a float squeezed the boxes) */
+  margin: -0.25rem -0.25rem -3.25rem auto;
+  border-radius: 50%;
+  border: 4px solid var(--color-surface);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 35%);
+  cursor: pointer;
+}
+
+.popover-close .icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  stroke-width: 3.2;
+}
+
+body.has-popover {
+  overflow: hidden;
+}
+
+.pop-question {
+  margin: var(--space-md) 0 var(--space-sm);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-md);
+  color: var(--color-accent);
+}
+
+.block-choices,
+.two-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.block-choice {
+  min-height: 3.5rem;
+  border-radius: var(--tile-radius);
+  border: 2px solid var(--line);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-label);
+  font-size: var(--text-md);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.block-choice[aria-pressed="true"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.big-button {
+  width: 100%;
+  min-height: 3.75rem;
+  margin: var(--space-sm) 0;
+  border: 0;
+  border-radius: var(--tile-radius);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-label);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.big-button.is-quiet {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 2px solid var(--line);
+}
+
+/* ---------- Info tip ("i") ---------- */
+.info-tip {
+  margin: var(--space-md) 0;
+  padding: var(--space-md);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--tile-radius);
+  background: var(--color-surface);
+}
+
+.info-tip-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-md);
+  color: var(--color-primary);
+}
+
+.info-tip-steps {
+  margin: var(--space-sm) 0;
+}
+
+.info-tip-steps li {
+  list-style: disc;
+  margin-left: 1.25em;
+  font-size: var(--text-sm);
+}
+
+.info-tip-steps li + li {
+  margin-top: var(--space-xs);
+}
+
+.info-tip-close {
+  min-height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Once closed: a small "i" bubble at the right, out of the way */
+.info-bubble {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: var(--space-sm) 0 var(--space-sm) auto;
+  border-radius: 50%;
+  border: 2px solid var(--color-primary);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+/* ---------- Home ---------- */
+.today-blocks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.today-block {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xs);
+  min-height: 7rem;
+  padding: var(--space-md);
+  border-radius: var(--tile-radius);
+  border: 1px solid var(--line);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.today-block.is-open {
+  border: 2px dashed var(--line);
+  background: none;
+}
+
+.today-block-name {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  letter-spacing: var(--label-spacing);
+  color: var(--color-accent);
+}
+
+.today-item b {
+  display: block;
+  line-height: 1.2;
+}
+
+.today-item small {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.nudge,
+.regular {
+  margin-bottom: var(--space-lg);
+}
+
+.check-in-more {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---------- Calendar ---------- */
+.slot {
+  padding: var(--space-sm) 0;
+  border-bottom: var(--rule);
+}
+
+.slot-name {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: var(--text-md);
+  font-weight: 700;
+  letter-spacing: var(--label-spacing);
+  color: var(--color-accent);
+}
+
+.slot-name span {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.slot .list-row:last-child {
+  border-bottom: 0;
+}
+
+.slot-open {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: var(--tap-min);
+}
+
+.slot-open-word {
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+/* ---------- Ideas ---------- */
+.next-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.next-row .text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ---------- Map ---------- */
+.map-frame {
+  position: relative;
+  height: 16rem;
+  margin-bottom: var(--space-sm);
+  border-radius: var(--tile-radius);
+  border: var(--tile-border);
+  overflow: hidden;
+}
+
+.map-frame.is-big {
+  height: 60vh;
+}
+
+.map-size {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  z-index: 2;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-md);
+  border-radius: 999px;
+  border: 2px solid var(--color-primary);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-family: var(--font-label);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.map-home {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+/* ---------- Stats ---------- */
+.stats-mvp {
+  display: grid;
+  gap: var(--space-xs);
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.score-bar {
+  display: block;
+  height: 0.5rem;
+  margin-top: var(--space-xs);
+  border-radius: 0.25rem;
+  background: var(--line);
+}
+
+.score-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 0.25rem;
+  background: var(--color-accent);
+}
+
+/* ---------- Pinned Things to Do Now bar ---------- */
+.pinned-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+}
+
+.pinned-bar-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  max-width: 34rem;
+  min-height: 4rem;
+  margin: 0 auto;
+  /* Why: keeps the words above the iPhone home indicator */
+  padding-bottom: env(safe-area-inset-bottom);
+  border-radius: var(--bar-radius);
+  border-top: var(--bar-border);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-label);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: var(--label-spacing);
+  text-decoration: none;
+  box-shadow: 0 -4px 14px rgb(0 0 0 / 15%);
+}
+
+/* Classic keeps its floating pill */
+:root[data-skin="classic"] .pinned-bar {
+  padding: var(--space-md);
+  padding-bottom: calc(var(--space-md) + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--color-bg) 70%, transparent);
+}
+
+:root[data-skin="classic"] .pinned-bar-button {
+  padding-bottom: 0;
+}

@@ -8,7 +8,7 @@
 */
 
 import { now, localStamp } from "../clock.js";
-import { escapeHtml, backButton, showToast } from "../ui.js";
+import { escapeHtml, masthead, showToast } from "../ui.js";
 
 // ---------- The quick chips ----------
 // Why these five: they map to what John changes month to month
@@ -49,7 +49,7 @@ function startListening(textarea, button) {
   });
   listener.start();
   button.setAttribute("aria-pressed", "true");
-  button.textContent = "⏹ Stop";
+  button.textContent = "Stop";
 }
 
 function stopListening(button) {
@@ -57,7 +57,7 @@ function stopListening(button) {
   listener = null;
   if (button.isConnected) {
     button.setAttribute("aria-pressed", "false");
-    button.textContent = "🎤 Talk";
+    button.textContent = "Talk";
   }
 }
 
@@ -68,7 +68,7 @@ function chipButtons() {
     (chip) => `
       <button class="feedback-chip" type="button" data-chip="${chip.id}"
               aria-pressed="${draft.chip === chip.id}">
-        <span aria-hidden="true">${chip.icon}</span> ${escapeHtml(chip.label)}
+        ${escapeHtml(chip.label)}
       </button>`,
   ).join("");
 }
@@ -83,8 +83,7 @@ function lastSent(ctx) {
 
 export function render(ctx) {
   return `
-    ${backButton()}
-    <h1 class="screen-title"><span aria-hidden="true">💬</span> Feedback</h1>
+    ${masthead({ title: "Feedback", subtitle: "Tell us how it's going" })}
     <p class="screen-subtitle">How's it going? One tap is plenty.</p>
     <section class="card" aria-labelledby="feedback-pick">
       <h2 id="feedback-pick" class="saved-title">Pick one</h2>
@@ -96,8 +95,8 @@ export function render(ctx) {
                 placeholder="Type here, or tap Talk and say it.">${escapeHtml(draft.text)}</textarea>
       ${
         Recognition
-          ? `<button class="action-button action-secondary" type="button" data-talk aria-pressed="false">🎤 Talk</button>`
-          : `<p class="muted">Tip: tap the 🎤 on your keyboard to talk instead of type.</p>`
+          ? `<button class="action-button action-secondary" type="button" data-talk aria-pressed="false">Talk</button>`
+          : `<p class="muted">Tip: tap the microphone on your keyboard to talk instead of type.</p>`
       }
     </section>
     <button class="action-button action-primary send-button" type="button" data-send

@@ -16,6 +16,7 @@ export const DEFAULT_STATE = {
   // Ideas screen: where the rotation is, saved ideas, skip counts, and
   // ideas Cliff asked to remove (kept so John can restore them)
   ideaCursor: 0,
+  // Old "Saved for later" list; now merged into favorites (see withDefaults)
   savedIdeas: [],
   ideaSkips: {},
   retiredIdeas: [],
@@ -25,6 +26,13 @@ export const DEFAULT_STATE = {
   regulars: [],
   // Monthly "pick one" answers: [{ month: "2026-11", activityId | null, at }]
   monthlyPicks: [],
+  // Plans Cliff added with "Add to Calendar":
+  // [{ id, activityId, date: "2026-12-10", block, addedAt, logged? }]
+  planned: [],
+  // Info tips he closed: { calendar: true, ... }. John can reopen them all
+  // from the admin panel (resetTipsAt in shared.js).
+  tipsClosed: {},
+  seenTipsReset: null,
   suppressCheckInOnce: false,
   // John's admin actions already applied on this phone (see shared.js)
   appliedRestores: [],
@@ -37,6 +45,8 @@ export const DEFAULT_STATE = {
   // the server means "throw away the phone copy and use mine" (sync.js).
   generation: null,
   settings: {
+    // The look: "game-day" (default) or "classic". Same screens, different colors and type.
+    skin: "game-day",
     theme: "match",
     textSize: "large",
     mapApp: "google",
@@ -50,5 +60,12 @@ export function withDefaults(saved) {
   // Why structuredClone: a fresh copy of the defaults, so pushing to a list
   // never changes DEFAULT_STATE itself.
   const fresh = structuredClone(DEFAULT_STATE);
-  return { ...fresh, ...saved, settings: { ...fresh.settings, ...saved.settings } };
+  const state = { ...fresh, ...saved, settings: { ...fresh.settings, ...saved.settings } };
+  // "Saved for later" on Ideas and "Favorites" on the Map became one list
+  // ("Save" on every place card). Move any old saved ideas across once.
+  if (state.savedIdeas?.length) {
+    state.favorites = [...new Set([...state.favorites, ...state.savedIdeas])];
+    state.savedIdeas = [];
+  }
+  return state;
 }

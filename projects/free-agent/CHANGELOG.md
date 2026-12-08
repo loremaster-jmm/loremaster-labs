@@ -10,6 +10,46 @@
 
 ### Added
 
+- New look for Cliff's app, "Game Day": bold big type, a header with a Home
+  button on every screen, the Arizona sunset palette and a trading-card feel.
+  The old look stays available as "Classic" in Options → Look (skins only
+  change colors, fonts and corners; see docs/03-design-principles.md).
+- Calendar screen: the next two weeks in Morning / Midday / Afternoon /
+  Evening blocks. "Add to Calendar" on any place picks a day and a time of
+  day; empty blocks offer "Find something". Tapping Today on Home opens it.
+  Past plans turn into check-ins, with "I didn't go" as an answer.
+- One place card for every place (map pins, lists, Ideas, Regulars, Stats,
+  Things to Do Now, "Picked for you"), opened in the same pop-over near the
+  top of the screen with a big X. It has an info box (address, hours,
+  phone, website) and the same six actions in the same order everywhere.
+- "i" info tips on Home, Calendar, Ideas and Map: open at first, then a
+  small bubble. Admin panel → Tools → "Reset info tips" reopens them all.
+- Admin Overview lists what's on Cliff's Calendar.
+- design principles doc (docs/03-design-principles.md), a living page.
+- What's new note v0-4 for Cliff.
+
+### Changed
+
+- "My Week" and "Loose" are now one screen called Calendar; "Activities" is
+  now "Regulars". Old links (#my-week, #loose) still open the Calendar.
+- Map: one finger scrolls the page, two fingers move the map; "Bigger map"
+  button; the list is sorted nearest first and every row opens the card.
+- Ideas: Try / Save / Skip replaced by the standard action bar ("Not for me"
+  replaces Skip; still asks to remove after the third time).
+- Saved ideas and favorites are now one "Saved" list.
+- Category chips scroll with ‹ › arrows instead of a scroll bar.
+- Emoji removed from buttons and labels (line icons instead); Stats badges
+  keep theirs.
+- Offline copy version bumped so phones drop old files.
+
+### Removed
+
+- My Week and Loose screen files (replaced by Calendar).
+
+## [0.3.0] - 2026-12-08
+
+### Added
+
 - Cliff always lands on his own app: if someone on the Cliff list opens the
   launcher, the admin panel, the demo panel or a demo link, they go straight
   to the real Free Agent home screen. People on the admin list are not

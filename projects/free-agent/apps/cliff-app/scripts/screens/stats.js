@@ -12,7 +12,9 @@
 */
 
 import { now } from "../clock.js";
-import { escapeHtml, backButton, findItem } from "../ui.js";
+import { escapeHtml, masthead, thingsToDoNowBar, findItem } from "../ui.js";
+import { bindPlaceActions } from "../components/place-card.js";
+import { icon } from "../components/icons.js";
 
 // ---------- Badges ----------
 // Why these steps: an early win (1) keeps it fun, then a steady climb.
@@ -110,7 +112,7 @@ function latestThumb(ctx, id) {
     .filter((rating) => rating.activityId === id)
     .sort((a, b) => b.at.localeCompare(a.at))[0];
   if (!latest) return "";
-  return latest.liked ? "👍" : "👎";
+  return latest.liked ? "Would go again" : "Not for you";
 }
 
 // ---------- Pieces ----------
@@ -120,7 +122,7 @@ function headline(thisMonth, lastMonth, monthName, streak) {
   let compare = "";
   if (lastMonth > 0) {
     compare =
-      thisMonth > lastMonth ? `Up from ${lastMonth} last month. 📈` : `Last month: ${lastMonth}.`;
+      thisMonth > lastMonth ? `Up from ${lastMonth} last month.` : `Last month: ${lastMonth}.`;
   }
   return `
     <section class="card stats-headline" aria-labelledby="stats-number">
@@ -128,28 +130,32 @@ function headline(thisMonth, lastMonth, monthName, streak) {
       <p id="stats-number" class="stats-number">${thisMonth}</p>
       <p class="stats-caption">${thisMonth === 0 ? "Your season starts with one outing." : `You got out ${thisMonth} ${times} this month!`}</p>
       ${compare ? `<p class="muted">${compare}</p>` : ""}
-      ${streak >= 2 ? `<p class="stats-streak">🔥 ${streak} weeks in a row</p>` : ""}
+      ${streak >= 2 ? `<p class="stats-streak">${streak} weeks in a row</p>` : ""}
     </section>`;
 }
 
 function scorecard(ctx, counts) {
   if (counts.length === 0) return "";
+  const top = counts[0][1];
   const rows = counts
     .map(([id, count]) => {
       const item = findItem(ctx, id);
       const name = item?.title ?? "Somewhere new";
-      return `
-        <li class="score-row">
-          <span class="score-name">${escapeHtml(name)}</span>
-          <span class="score-thumb" aria-label="Your rating">${latestThumb(ctx, id)}</span>
-          <span class="score-count">${count}×</span>
-        </li>`;
+      const thumb = latestThumb(ctx, id);
+      const inside = `
+          <span><b>${escapeHtml(name)}</b>${thumb ? `<small>${escapeHtml(thumb)}</small>` : ""}
+            <span class="score-bar"><i style="width:${Math.round((count / top) * 100)}%"></i></span></span>
+          <span class="score-count">${count}</span>`;
+      // Why a button only when the place still exists: it opens its card.
+      return item
+        ? `<button class="list-row" type="button" data-open-place="${escapeHtml(id)}">${inside}${icon("next")}</button>`
+        : `<div class="list-row">${inside}</div>`;
     })
     .join("");
   return `
-    <section class="card" aria-labelledby="score-title">
-      <h2 id="score-title" class="saved-title">This month's scorecard</h2>
-      <ul class="score-list">${rows}</ul>
+    <section aria-labelledby="score-title">
+      <h2 id="score-title" class="section-title">This month's scorecard</h2>
+      <div class="list">${rows}</div>
     </section>`;
 }
 
@@ -159,11 +165,11 @@ function mvp(ctx, counts) {
   const item = findItem(ctx, id);
   if (!item) return "";
   return `
-    <section class="card stats-mvp">
-      <p class="reason-label">🏅 This month's MVP</p>
-      <h2 class="pick-title">${escapeHtml(item.title)}</h2>
-      <p class="muted">${count} ${count === 1 ? "visit" : "visits"}</p>
-    </section>`;
+    <button class="card stats-mvp" type="button" data-open-place="${escapeHtml(id)}">
+      <span class="place-label">This month's MVP</span>
+      <span class="place-name">${escapeHtml(item.title)}</span>
+      <span class="muted">${count} ${count === 1 ? "visit" : "visits"}</span>
+    </button>`;
 }
 
 /** True once a badge's goal is met. */
@@ -205,12 +211,16 @@ export function render(ctx) {
   const monthName = date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
   const streak = streaks(ctx.state.outings, date);
   return `
-    ${backButton()}
-    <h1 class="screen-title"><span aria-hidden="true">📊</span> Stats</h1>
+    ${masthead({ title: "Your stats", subtitle: "How the season is going" })}
     ${headline(thisMonth.length, lastMonth.length, monthName, streak.current)}
     ${mvp(ctx, counts)}
     ${scorecard(ctx, counts)}
-    ${badgeShelf(ctx, streak.best)}`;
+    ${badgeShelf(ctx, streak.best)}
+    ${thingsToDoNowBar()}`;
+}
+
+export function bind(ctx, root) {
+  bindPlaceActions(ctx, root);
 }
 
 // Exported for tests and the admin panel's monthly summary.
