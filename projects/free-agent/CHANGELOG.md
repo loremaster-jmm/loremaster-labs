@@ -10,6 +10,10 @@
 
 ### Added
 
+- Cliff always lands on his own app: if someone on the Cliff list opens the
+  launcher, the admin panel, the demo panel or a demo link, they go straight
+  to the real Free Agent home screen. People on the admin list are not
+  affected.
 - Ideas screen: one featured idea at a time with Try it / Save / Skip,
   rotating through the whole idea bank (Draft Day picks first, then nearest).
   "Try it" logs an outing so Home asks the check-in later. Saved ideas list.
