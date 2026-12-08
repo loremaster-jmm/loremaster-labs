@@ -1,22 +1,33 @@
 /*
   scripts/screens/options.js
   What this file is: Cliff's short Options screen.
-  What it does: lets him pick light or dark (or match his phone), text size,
+  What it does: lets him pick the look (Game Day or Classic), light or dark
+  (or match his phone), text size,
   which map app opens for directions, how far suggestions may be, and
   whether the app plays a little chime. A line at the bottom says where
   his taps are saved (his account, or this phone only).
 */
 
-import { backButton } from "../ui.js";
+import { masthead } from "../ui.js";
 import { syncStatus } from "../sync.js";
 
 const SAVED_WHERE = {
-  synced: "✓ Your taps are saved to your account.",
+  synced: "Your taps are saved to your account.",
   pending: "Saving to your account…",
   "phone-only": "Your taps are saved on this phone.",
 };
 
 const CHOICES = [
+  {
+    // Why only colors and lettering change: every look has the same
+    // screens and buttons in the same places (see docs/03-design-principles.md).
+    key: "skin",
+    title: "Look",
+    options: [
+      { value: "game-day", label: "Game Day (bold, big type)" },
+      { value: "classic", label: "Classic (the first look)" },
+    ],
+  },
   {
     key: "theme",
     title: "Appearance",
@@ -86,8 +97,7 @@ export function render(ctx) {
     </fieldset>`,
   ).join("");
   return `
-    ${backButton()}
-    <h1 class="screen-title">Options</h1>
+    ${masthead({ title: "Options", subtitle: "Make the app work your way" })}
     ${groups}
     <p class="muted saved-where">${ctx.isDemo ? "Demo: nothing is saved for real." : SAVED_WHERE[syncStatus()]}</p>`;
 }

@@ -126,5 +126,9 @@ descriptive name on the left.
 | idea bank         | Free Agent's tagged list of local activities it can suggest.                                    |
 | check-in          | Free Agent's one-question card: "Had a good time? Would you go again?"                          |
 | Things to Do Now  | Free Agent's button that offers exactly three suggestions for right now.                        |
-| Loose tab         | Free Agent's relaxed view of open 2 to 3 hour blocks, apart from fixed plans.                   |
+| Calendar          | Free Agent's screen for the next two weeks in roomy blocks (replaced My Week and Loose).        |
+| place card        | Free Agent's one card for any place: info box plus action bar, opened in the same pop-over.     |
+| action bar        | The fixed row of six action tiles on every place card, always in the same order.                |
+| info tip          | The "i" help box on a Cliff screen: open at first, then a small bubble he can reopen.           |
+| skin              | A look Cliff can pick in Options; only colors, fonts and corners change, never the screens.     |
 | demo mode         | A sandbox with fake data, so features can be shown without touching Cliff's real data.          |

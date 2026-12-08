@@ -1,16 +1,20 @@
 /*
   scripts/schedule.js
   What this file is: works out what is on Cliff's plate for a given day.
-  What it does: combines My Week (fixed plans with a time) and the Loose tab
-  (easy, no-commitment plans like "gym, any morning") for one date.
+  What it does: combines, for one date:
+    - fixed plans with a set time (John's "My Week" plans),
+    - easy plans like "gym, any morning" (John's "Loose" plans),
+    - plans Cliff added himself with "Add to Calendar" (calendar.js).
 */
 
 import { dayKey, blockOf } from "./clock.js";
 import { findItem } from "./ui.js";
+import { plansOn } from "./calendar.js";
 
 /**
  * Everything planned for one date, each tagged with its block.
- * @returns {Array<{item, block, time, note, kind}>}  kind is "fixed" or "loose"
+ * @returns {Array<{item, block, time, note, kind, planId}>}
+ *   kind is "fixed", "loose" or "planned" (planId is set for "planned")
  */
 export function planFor(ctx, date) {
   const today = dayKey(date);
@@ -37,7 +41,16 @@ export function planFor(ctx, date) {
       kind: "loose",
     }));
 
-  return [...fixed, ...easy]
+  const mine = plansOn(ctx.state, date).map((plan) => ({
+    item: findItem(ctx, plan.activityId),
+    block: plan.block,
+    time: null,
+    note: null,
+    kind: "planned",
+    planId: plan.id,
+  }));
+
+  return [...fixed, ...easy, ...mine]
     .filter((entry) => entry.item)
     .sort((a, b) => (a.time ?? "99").localeCompare(b.time ?? "99"));
 }

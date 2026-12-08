@@ -2,8 +2,12 @@
   scripts/ui.js
   What this file is: small building blocks shared by every screen.
   What it does: safely inserts text into HTML, and draws the pieces that
-  repeat across screens (back button, pinned Things to Do Now bar).
+  repeat across screens (the masthead at the top, the pinned Things to Do
+  Now bar at the bottom).
 */
+
+import { icon } from "./components/icons.js";
+import { now } from "./clock.js";
 
 /**
  * Make text safe to put inside HTML.
@@ -19,21 +23,33 @@ export function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
-/** Big "back to Home" button at the top of every inner screen. */
-export function backButton() {
-  return `<a class="back-button" href="#home"><span aria-hidden="true">‹</span> Home</a>`;
+/**
+ * The masthead: the framed title band at the top of every screen.
+ * Inner screens get a big "Home" button in it; Home gets the logo instead.
+ * Why one helper: the top of every screen looks and works the same way.
+ */
+export function masthead({ title, subtitle = "", home = false, date = now() }) {
+  const shortDate = date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const left = home
+    ? `<span class="masthead-brand"><img src="images/app-icon.png" alt="" width="32" height="32">Free Agent</span>`
+    : `<a class="masthead-home" href="#home">${icon("back")}Home</a>`;
+  return `
+    <header class="masthead">
+      <div class="masthead-bar">${left}<span class="masthead-date">${escapeHtml(shortDate)}</span></div>
+      <h1 class="masthead-title">${escapeHtml(title)}</h1>
+      ${subtitle ? `<p class="masthead-subtitle">${escapeHtml(subtitle)}</p>` : ""}
+    </header>`;
 }
 
 /**
- * The Things to Do Now button, pinned to the bottom of every schedule screen
- * (Home, My Week, Loose). Why pinned: help is always one tap away.
+ * The Things to Do Now bar, pinned to the bottom of the screens Cliff
+ * plans from (Home, Calendar, Ideas, Map, Stats ...).
+ * Why pinned: help is always one tap away.
  */
 export function thingsToDoNowBar() {
   return `
     <nav class="pinned-bar" aria-label="Quick help">
-      <a class="pinned-bar-button" href="#now">
-        <span aria-hidden="true">☀️</span> Things to Do Now
-      </a>
+      <a class="pinned-bar-button" href="#now">${icon("sun")}Things to Do Now</a>
     </nav>`;
 }
 
@@ -62,7 +78,7 @@ export function ratingLine(ctx, id) {
     .filter((rating) => rating.activityId === id)
     .sort((a, b) => b.at.localeCompare(a.at))[0];
   if (!latest) return "Not rated yet";
-  return latest.liked ? "👍 You'd go again" : "👎 Not for you";
+  return latest.liked ? "You'd go again" : "Not for you";
 }
 
 /** "+16029385688" becomes "(602) 938-5688". */

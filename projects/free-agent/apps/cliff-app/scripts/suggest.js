@@ -22,10 +22,10 @@ const ONE_HOUR_MS = 60 * 60 * 1000;
 
 // Labels Cliff sees above each pick
 export const REASON_LABELS = {
-  favorite: "⭐ A favorite",
-  liked: "👍 You liked this",
+  favorite: "One you saved",
+  liked: "You liked this",
   regular: "Your regular",
-  new: "✨ Something new",
+  new: "Something new",
 };
 
 // ---------- Rule check ----------

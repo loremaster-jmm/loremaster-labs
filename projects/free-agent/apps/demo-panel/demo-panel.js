@@ -2,7 +2,7 @@
   demo-panel.js
   What this file is: the controls behind John's Demo panel.
   What it does: reads the scenario list, turns the form into an address
-  like "../cliff-app/?demo=busy-month&now=...#loose", and loads that
+  like "../cliff-app/?demo=busy-month&now=...#calendar", and loads that
   address into the phone frame.
   Why an address and not shared code: the app in the frame is exactly the
   real app, just told to run in demo mode. What you see is what Cliff gets.

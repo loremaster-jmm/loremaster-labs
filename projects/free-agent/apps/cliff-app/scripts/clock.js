@@ -44,11 +44,13 @@ export function addDays(date, days) {
 }
 
 // ---------- Day blocks ----------
-// Roomy 2 to 3 hour blocks, matching the Loose tab design.
+// Roomy 2 to 3 hour blocks, the parts of the day on the Calendar.
+// endHour: when the block is over (used to turn Calendar plans into outings).
 export const BLOCKS = [
-  { id: "morning", label: "Morning", hours: "6 to 11", sampleHour: 9 },
-  { id: "midday", label: "Midday", hours: "11 to 2", sampleHour: 12 },
-  { id: "afternoon", label: "Afternoon", hours: "2 to 5", sampleHour: 15 },
+  { id: "morning", label: "Morning", hours: "6 to 11", sampleHour: 9, endHour: 11 },
+  { id: "midday", label: "Midday", hours: "11 to 2", sampleHour: 12, endHour: 14 },
+  { id: "afternoon", label: "Afternoon", hours: "2 to 5", sampleHour: 15, endHour: 17 },
+  { id: "evening", label: "Evening", hours: "5 to 8", sampleHour: 18, endHour: 20 },
 ];
 
 /** Which block a time falls in: morning, midday, afternoon or evening. */

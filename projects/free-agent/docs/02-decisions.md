@@ -44,3 +44,10 @@
 | 34  | 2026-12-08 | Reset and restore stamp a new "generation" that phones must match          | Stops an old phone copy from quietly undoing a reset or restore.                                         |
 | 35  | 2026-12-08 | Weekly and monthly summaries live in the admin panel, read-only            | More data for John without asking Cliff for anything new.                                                |
 | 36  | 2026-12-08 | John sets plans in the admin panel; Cliff doesn't edit plans on his phone  | Fewer screens for Cliff to learn; he says what he wants and John sets it.                                |
+| 37  | 2026-12-08 | Cliff's cards, pop-overs and menus are identical everywhere                | Change in navigation is Cliff's biggest hurdle (John's core rule). See 03-design-principles.md.          |
+| 38  | 2026-12-08 | Every place opens one place card with six actions in a fixed order         | Learn it once, use it everywhere; missing actions show greyed out so nothing moves.                      |
+| 39  | 2026-12-08 | "My Week" and "Loose" become one screen called "Calendar"                  | Clarity beats low-pressure wording here (John's call).                                                   |
+| 40  | 2026-12-08 | Looks are skins: CSS tokens only, Game Day default, Classic kept           | Cliff can pick a look without anything moving; new looks cost one token block.                           |
+| 41  | 2026-12-08 | Help is an "i" info tip that starts open, then collapses                   | Explains each screen once without nagging; John can reopen all tips.                                     |
+| 42  | 2026-12-08 | Map list sorted nearest first; one finger scrolls, two move the map        | Cliff's request; the map never traps scrolling.                                                          |
+| 43  | 2026-12-08 | Pop-overs open near the top of the screen with no big photo                | Always fully in view; photos are a later, low-priority add.                                              |

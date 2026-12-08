@@ -74,7 +74,17 @@ export function render(ctx) {
       <section class="card"><h2>Most visited this month</h2>${list(top, "No outings yet this month.")}</section>
       <section class="card"><h2>👍 Would go again</h2>${list([...new Set(liked)], "No thumbs up yet.")}</section>
       <section class="card"><h2>👎 Not for him</h2>${list([...new Set(disliked)], "None so far.")}</section>
-      <section class="card"><h2>Saved for later</h2>${list(state.savedIdeas.map(name), "Nothing saved.")}</section>
+      <section class="card"><h2>Saved</h2>${list((state.favorites ?? []).map(name), "Nothing saved.")}</section>
+      <section class="card"><h2>On his Calendar</h2>${list(
+        (state.planned ?? [])
+          .filter((plan) => !plan.logged)
+          .sort((a, b) => a.date.localeCompare(b.date))
+          .map(
+            (plan) =>
+              `${escapeHtml(plan.date)} ${escapeHtml(plan.block)}: ${name(plan.activityId)}`,
+          ),
+        "Nothing added.",
+      )}</section>
       <section class="card"><h2>Keeps skipping</h2>${list(skipped, "Nothing skipped.")}</section>
       <section class="card"><h2>Removed by Cliff</h2>
         ${list(

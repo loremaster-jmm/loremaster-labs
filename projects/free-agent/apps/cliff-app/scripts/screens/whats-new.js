@@ -4,7 +4,7 @@
   Why: the Home card is dismissible; this lets Cliff reread past notes.
 */
 
-import { escapeHtml, backButton } from "../ui.js";
+import { escapeHtml, masthead } from "../ui.js";
 
 export function render(ctx) {
   const notes = ctx.data.whatsNew
@@ -18,7 +18,6 @@ export function render(ctx) {
     )
     .join("");
   return `
-    ${backButton()}
-    <h1 class="screen-title">What's new</h1>
+    ${masthead({ title: "What's new", subtitle: "Changes to your app" })}
     <ol class="notes-list">${notes}</ol>`;
 }
