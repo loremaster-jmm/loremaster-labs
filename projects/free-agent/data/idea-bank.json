@@ -1,31 +1,33 @@
 {
   "version": 1,
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "ideas": [
     {
       "id": "poker-deer-valley-senior-center",
       "title": "Poker at Deer Valley Senior Center",
-      "blurb": "Friendly card games with regulars. Pull up a chair and deal yourself in.",
+      "blurb": "Poker group meets Tuesdays and Thursdays, 9 to 11 in the morning. Bridge on Mondays and euchre on Wednesdays too.",
       "category": "cards",
       "social": "group",
       "setting": "indoor",
-      "bestTimes": ["morning", "afternoon"],
+      "bestTimes": ["morning"],
       "cost": "free",
       "fromDraftDay": true,
       "place": {
         "name": "Deer Valley Senior Center",
         "address": "2001 W Wahalla Ln, Phoenix, AZ 85027",
         "lat": 33.666299,
-        "lng": -112.103223
+        "lng": -112.103223,
+        "phone": "+16024953714",
+        "website": "https://www.phoenix.gov/humanservices/programs/older/senior-centers"
       },
       "hours": {
-        "mon": ["08:00", "16:00"],
-        "tue": ["08:00", "16:00"],
-        "wed": ["08:00", "16:00"],
-        "thu": ["08:00", "16:00"],
-        "fri": ["08:00", "16:00"]
+        "mon": ["08:00", "17:00"],
+        "tue": ["08:00", "17:00"],
+        "wed": ["08:00", "17:00"],
+        "thu": ["08:00", "17:00"],
+        "fri": ["08:00", "17:00"]
       },
-      "hoursVerified": false
+      "hoursVerified": true
     },
     {
       "id": "pickleball-foothills-rec-center",
@@ -42,17 +44,19 @@
         "name": "Foothills Recreation and Aquatics Center",
         "address": "5600 W Union Hills Dr, Glendale, AZ 85308",
         "lat": 33.655081,
-        "lng": -112.178327
+        "lng": -112.178327,
+        "phone": "+16239304600",
+        "website": "https://www.glendaleaz.gov/Play/Parks-and-Recreation/Facilities-Centers/Foothills-Recreation-Aquatics-Center"
       },
       "hours": {
-        "mon": ["06:00", "12:00"],
-        "tue": ["06:00", "12:00"],
-        "wed": ["06:00", "12:00"],
-        "thu": ["06:00", "12:00"],
-        "fri": ["06:00", "12:00"],
-        "sat": ["07:00", "12:00"]
+        "mon": ["05:30", "19:30"],
+        "tue": ["05:30", "19:30"],
+        "wed": ["05:30", "19:30"],
+        "thu": ["05:30", "19:30"],
+        "fri": ["05:30", "19:30"],
+        "sat": ["07:00", "17:00"]
       },
-      "hoursVerified": false
+      "hoursVerified": true
     },
     {
       "id": "olli-asu-west",
@@ -63,13 +67,15 @@
       "setting": "indoor",
       "bestTimes": ["morning", "midday"],
       "cost": "$$",
-      "costNote": "Membership per term",
+      "costNote": "Parking $3 an hour",
       "fromDraftDay": true,
       "place": {
         "name": "Osher Lifelong Learning Institute at ASU West",
-        "address": "4701 W Thunderbird Rd, Glendale, AZ 85306",
+        "address": "4701 W Thunderbird Rd, Phoenix, AZ 85069",
         "lat": 33.607047,
-        "lng": -112.159658
+        "lng": -112.159658,
+        "phone": "+16025436440",
+        "website": "https://lifelonglearning.asu.edu/west"
       },
       "hours": {
         "mon": ["09:00", "15:00"],
@@ -94,7 +100,7 @@
         "address": "17017 N 33rd Ave, Phoenix, AZ 85053",
         "lat": 33.639859,
         "lng": -112.129622,
-        "phone": "+16029385688",
+        "phone": "+16029384641",
         "website": "https://www.fasteddiesdinerphx.com/"
       },
       "hours": {
@@ -161,20 +167,21 @@
       "bestTimes": ["morning"],
       "cost": "free",
       "place": {
-        "name": "St. Mary's Food Bank",
-        "address": "2831 N 31st Ave, Phoenix, AZ 85009",
-        "lat": 33.479021,
-        "lng": -112.124788
+        "name": "St. Mary's Food Bank Volunteer Center",
+        "address": "2804 N 29th Ave, Phoenix, AZ 85009",
+        "lat": 33.479074,
+        "lng": -112.122098,
+        "phone": "+16022423663",
+        "website": "https://www.stmarysfoodbank.org"
       },
       "hours": {
-        "mon": ["08:00", "11:30"],
-        "tue": ["08:00", "11:30"],
-        "wed": ["08:00", "11:30"],
-        "thu": ["08:00", "11:30"],
-        "fri": ["08:00", "11:30"],
-        "sat": ["08:00", "11:30"]
+        "tue": ["08:00", "15:00"],
+        "wed": ["08:00", "15:00"],
+        "thu": ["08:00", "15:00"],
+        "fri": ["08:00", "15:00"],
+        "sat": ["08:00", "15:00"]
       },
-      "hoursVerified": false
+      "hoursVerified": true
     },
     {
       "id": "cards-glendale-adult-center",
@@ -189,16 +196,19 @@
         "name": "Glendale Adult Center",
         "address": "5970 W Brown St, Glendale, AZ 85302",
         "lat": 33.579703,
-        "lng": -112.189719
+        "lng": -112.189719,
+        "phone": "+16239304321",
+        "website": "https://www.glendaleaz.gov/Play/Parks-and-Recreation/Facilities-Centers/Glendale-Adult-Center"
       },
       "hours": {
-        "mon": ["08:00", "16:00"],
-        "tue": ["08:00", "16:00"],
-        "wed": ["08:00", "16:00"],
-        "thu": ["08:00", "16:00"],
-        "fri": ["08:00", "16:00"]
+        "mon": ["08:00", "17:00"],
+        "tue": ["08:00", "17:00"],
+        "wed": ["08:00", "17:00"],
+        "thu": ["08:00", "17:00"],
+        "fri": ["08:00", "17:00"]
       },
-      "hoursVerified": false
+      "hoursVerified": true,
+      "costNote": "Non-resident membership $15 a quarter, or a $2 day pass"
     },
     {
       "id": "juniper-library",
@@ -215,7 +225,7 @@
         "lat": 33.654129,
         "lng": -112.098441,
         "phone": "+16022624636",
-        "website": "http://www.phoenixpubliclibrary.org/"
+        "website": "https://www.phoenixpubliclibrary.org/locations/juniper"
       },
       "hours": {
         "mon": ["09:00", "17:00"],
@@ -240,7 +250,8 @@
         "name": "Musical Instrument Museum",
         "address": "4725 E Mayo Blvd, Phoenix, AZ 85050",
         "lat": 33.667553,
-        "lng": -111.978287
+        "lng": -111.978287,
+        "website": "https://mim.org"
       },
       "hours": {
         "sun": ["09:00", "17:00"],
@@ -251,7 +262,7 @@
         "fri": ["09:00", "17:00"],
         "sat": ["09:00", "17:00"]
       },
-      "hoursVerified": false
+      "hoursVerified": true
     },
     {
       "id": "arizona-capitol-museum",
@@ -266,16 +277,20 @@
         "name": "Arizona Capitol Museum",
         "address": "1700 W Washington St, Phoenix, AZ 85007",
         "lat": 33.448195,
-        "lng": -112.096981
+        "lng": -112.096981,
+        "phone": "+16029263620",
+        "website": "https://azcapitolmuseum.gov"
       },
       "hours": {
         "mon": ["09:00", "16:00"],
         "tue": ["09:00", "16:00"],
         "wed": ["09:00", "16:00"],
         "thu": ["09:00", "16:00"],
-        "fri": ["09:00", "16:00"]
+        "fri": ["09:00", "16:00"],
+        "sat": ["10:00", "14:00"]
       },
-      "hoursVerified": false
+      "hoursVerified": true,
+      "costNote": "Always free. Saturdays only September to May"
     },
     {
       "id": "heard-museum",
@@ -290,17 +305,20 @@
         "name": "Heard Museum",
         "address": "2301 N Central Ave, Phoenix, AZ 85004",
         "lat": 33.47168,
-        "lng": -112.072182
+        "lng": -112.072182,
+        "website": "https://heard.org"
       },
       "hours": {
-        "sun": ["10:00", "16:00"],
-        "tue": ["10:00", "16:00"],
-        "wed": ["10:00", "16:00"],
-        "thu": ["10:00", "16:00"],
-        "fri": ["10:00", "16:00"],
-        "sat": ["10:00", "16:00"]
+        "mon": ["09:30", "17:00"],
+        "tue": ["09:30", "17:00"],
+        "wed": ["09:30", "17:00"],
+        "thu": ["09:30", "17:00"],
+        "fri": ["09:30", "17:00"],
+        "sat": ["09:30", "17:00"],
+        "sun": ["11:00", "17:00"]
       },
-      "hoursVerified": false
+      "hoursVerified": true,
+      "costNote": "Seniors $20 online, $22 at the door"
     },
     {
       "id": "phoenix-zoo",
@@ -315,7 +333,9 @@
         "name": "Phoenix Zoo",
         "address": "455 N Galvin Pkwy, Phoenix, AZ 85008",
         "lat": 33.450035,
-        "lng": -111.947005
+        "lng": -111.947005,
+        "phone": "+16022863800",
+        "website": "https://www.phoenixzoo.org"
       },
       "hours": {
         "sun": ["09:00", "16:00"],
@@ -326,7 +346,8 @@
         "fri": ["09:00", "16:00"],
         "sat": ["09:00", "16:00"]
       },
-      "hoursVerified": false
+      "hoursVerified": true,
+      "costNote": "Adults $44.95"
     },
     {
       "id": "zoolights-phoenix-zoo",
@@ -342,18 +363,19 @@
         "name": "Phoenix Zoo",
         "address": "455 N Galvin Pkwy, Phoenix, AZ 85008",
         "lat": 33.450035,
-        "lng": -111.947005
+        "lng": -111.947005,
+        "website": "https://www.phoenixzoo.org/zoolights"
       },
       "hours": {
-        "sun": ["17:30", "22:00"],
-        "mon": ["17:30", "22:00"],
-        "tue": ["17:30", "22:00"],
-        "wed": ["17:30", "22:00"],
-        "thu": ["17:30", "22:00"],
-        "fri": ["17:30", "22:00"],
-        "sat": ["17:30", "22:00"]
+        "sun": ["17:30", "22:30"],
+        "mon": ["17:30", "22:30"],
+        "tue": ["17:30", "22:30"],
+        "wed": ["17:30", "22:30"],
+        "thu": ["17:30", "22:30"],
+        "fri": ["17:30", "22:30"],
+        "sat": ["17:30", "22:30"]
       },
-      "hoursVerified": false
+      "hoursVerified": true
     },
     {
       "id": "glendale-glitters",
@@ -364,12 +386,13 @@
       "setting": "outdoor",
       "bestTimes": ["evening"],
       "cost": "free",
-      "seasonMonths": [11, 12, 1],
+      "seasonMonths": [11, 12],
       "place": {
         "name": "Murphy Park, Downtown Glendale",
-        "address": "W Glendale Ave, Glendale, AZ 85301",
-        "lat": 33.539319,
-        "lng": -112.184377
+        "address": "5750 W Glenn Dr, Glendale, AZ 85301",
+        "lat": 33.540591,
+        "lng": -112.182473,
+        "website": "https://www.glendaleaz.gov/Play/Special-Events/Events"
       },
       "hours": {
         "sun": ["17:00", "22:00"],
@@ -380,7 +403,7 @@
         "fri": ["17:00", "22:00"],
         "sat": ["17:00", "22:00"]
       },
-      "hoursVerified": false
+      "hoursVerified": true
     },
     {
       "id": "goelet-beuf-senior-center",
@@ -397,10 +420,17 @@
         "address": "3435 W Pinnacle Peak Rd, Phoenix, AZ 85027",
         "lat": 33.697068,
         "lng": -112.131691,
-        "website": "https://www.phoenix.gov/administration/departments/humanservices/service-locations.html"
+        "website": "https://www.phoenix.gov/administration/departments/humanservices/service-locations.html",
+        "phone": "+16025349743"
       },
-      "hours": null,
-      "hoursVerified": false
+      "hours": {
+        "mon": ["08:00", "17:00"],
+        "tue": ["08:00", "17:00"],
+        "wed": ["08:00", "17:00"],
+        "thu": ["08:00", "17:00"],
+        "fri": ["08:00", "17:00"]
+      },
+      "hoursVerified": true
     },
     {
       "id": "helen-drake-senior-center",
@@ -416,10 +446,17 @@
         "address": "7600 N 27th Ave, Phoenix, AZ 85051",
         "lat": 33.548355,
         "lng": -112.117685,
-        "website": "https://www.phoenix.gov/administration/departments/humanservices/service-locations.html"
+        "website": "https://www.phoenix.gov/administration/departments/humanservices/service-locations.html",
+        "phone": "+16022624949"
       },
-      "hours": null,
-      "hoursVerified": false
+      "hours": {
+        "mon": ["08:00", "17:00"],
+        "tue": ["08:00", "17:00"],
+        "wed": ["08:00", "17:00"],
+        "thu": ["08:00", "17:00"],
+        "fri": ["08:00", "17:00"]
+      },
+      "hoursVerified": true
     },
     {
       "id": "sunnyslope-senior-center",
@@ -435,10 +472,17 @@
         "address": "802 E Vogel Ave, Phoenix, AZ 85020",
         "lat": 33.573646,
         "lng": -112.062005,
-        "website": "https://www.phoenix.gov/administration/departments/humanservices/service-locations.html"
+        "website": "https://www.phoenix.gov/administration/departments/humanservices/service-locations.html",
+        "phone": "+16022627572"
       },
-      "hours": null,
-      "hoursVerified": false
+      "hours": {
+        "mon": ["08:00", "17:00"],
+        "tue": ["08:00", "17:00"],
+        "wed": ["08:00", "17:00"],
+        "thu": ["08:00", "17:00"],
+        "fri": ["08:00", "17:00"]
+      },
+      "hoursVerified": true
     },
     {
       "id": "paradise-valley-senior-center",
@@ -454,47 +498,17 @@
         "address": "17402 N 40th St, Phoenix, AZ 85032",
         "lat": 33.645405,
         "lng": -111.99716,
-        "website": "https://www.phoenix.gov/administration/departments/humanservices/service-locations.html"
+        "website": "https://www.phoenix.gov/administration/departments/humanservices/service-locations.html",
+        "phone": "+16024953785"
       },
-      "hours": null,
-      "hoursVerified": false
-    },
-    {
-      "id": "cholla-library",
-      "title": "Cholla Library",
-      "blurb": "A big, bright branch library: large-print shelves, audiobooks to borrow, and free talks.",
-      "category": "reading",
-      "social": "solo-ok",
-      "setting": "indoor",
-      "bestTimes": ["morning", "midday", "afternoon"],
-      "cost": "free",
-      "place": {
-        "name": "Cholla Library",
-        "address": "10050 N Metro Pkwy E, Phoenix, AZ 85051",
-        "lat": 33.578133,
-        "lng": -112.119806,
-        "website": "https://www.phoenixpubliclibrary.org"
+      "hours": {
+        "mon": ["08:00", "17:00"],
+        "tue": ["08:00", "17:00"],
+        "wed": ["08:00", "17:00"],
+        "thu": ["08:00", "17:00"],
+        "fri": ["08:00", "17:00"]
       },
-      "hours": null,
-      "hoursVerified": false
-    },
-    {
-      "id": "glendale-foothills-library",
-      "title": "Glendale Foothills Library",
-      "blurb": "Glendale's north-side library. Newspapers, large print and a calm place to read.",
-      "category": "reading",
-      "social": "solo-ok",
-      "setting": "indoor",
-      "bestTimes": ["morning", "midday", "afternoon"],
-      "cost": "free",
-      "place": {
-        "name": "Foothills Branch Library",
-        "address": "19055 N 57th Ave, Glendale, AZ 85308",
-        "lat": 33.6594,
-        "lng": -112.17976
-      },
-      "hours": null,
-      "hoursVerified": false
+      "hoursVerified": true
     },
     {
       "id": "deer-valley-rock-art-center",
@@ -510,10 +524,19 @@
         "name": "Deer Valley Petroglyph Preserve",
         "address": "3711 W Deer Valley Rd, Glendale, AZ 85308",
         "lat": 33.683779,
-        "lng": -112.140027
+        "lng": -112.140027,
+        "phone": "+16235828007",
+        "website": "https://deervalley.asu.edu"
       },
-      "hours": null,
-      "hoursVerified": false
+      "hours": {
+        "tue": ["08:00", "14:00"],
+        "wed": ["08:00", "14:00"],
+        "thu": ["08:00", "14:00"],
+        "fri": ["08:00", "14:00"],
+        "sat": ["08:00", "14:00"]
+      },
+      "hoursVerified": true,
+      "costNote": "Seniors 62+ $13. Tuesdays only January to April; closed June and July"
     },
     {
       "id": "phoenix-art-museum",
@@ -529,10 +552,18 @@
         "address": "1625 N Central Ave, Phoenix, AZ 85004",
         "lat": 33.466656,
         "lng": -112.072731,
-        "website": "https://phoenixart.org"
+        "website": "https://phxart.org",
+        "phone": "+16022571880"
       },
-      "hours": null,
-      "hoursVerified": false
+      "hours": {
+        "wed": ["10:00", "20:00"],
+        "thu": ["10:00", "17:00"],
+        "fri": ["10:00", "20:00"],
+        "sat": ["10:00", "17:00"],
+        "sun": ["12:00", "17:00"]
+      },
+      "hoursVerified": true,
+      "costNote": "Seniors $25, or pay what you wish Wednesdays 3 to 8 pm"
     },
     {
       "id": "arizona-science-center",
@@ -548,10 +579,18 @@
         "address": "600 E Washington St, Phoenix, AZ 85004",
         "lat": 33.448845,
         "lng": -112.066101,
-        "website": "https://www.azscience.org"
+        "website": "https://www.azscience.org",
+        "phone": "+16027162000"
       },
-      "hours": null,
-      "hoursVerified": false
+      "hours": {
+        "tue": ["10:30", "16:00"],
+        "wed": ["10:30", "16:00"],
+        "thu": ["10:30", "16:00"],
+        "fri": ["10:30", "16:00"],
+        "sat": ["10:30", "16:00"],
+        "sun": ["10:30", "16:00"]
+      },
+      "hoursVerified": true
     },
     {
       "id": "desert-botanical-garden",
@@ -568,10 +607,19 @@
         "address": "1201 N Galvin Pkwy, Phoenix, AZ 85008",
         "lat": 33.461758,
         "lng": -111.944793,
-        "website": "https://dbg.org"
+        "website": "https://dbg.org",
+        "phone": "+14809411225"
       },
-      "hours": null,
-      "hoursVerified": false
+      "hours": {
+        "sun": ["07:00", "20:00"],
+        "mon": ["07:00", "20:00"],
+        "tue": ["07:00", "20:00"],
+        "wed": ["07:00", "20:00"],
+        "thu": ["07:00", "20:00"],
+        "fri": ["07:00", "20:00"],
+        "sat": ["07:00", "20:00"]
+      },
+      "hoursVerified": true
     },
     {
       "id": "luminarias-desert-botanical-garden",
@@ -582,17 +630,26 @@
       "setting": "outdoor",
       "bestTimes": ["evening"],
       "cost": "$$",
-      "costNote": "Tickets sell out; book ahead",
-      "seasonMonths": [12],
+      "costNote": "Tickets required. Dec 11 to Jan 3, select nights",
+      "seasonMonths": [12, 1],
       "place": {
         "name": "Desert Botanical Garden",
         "address": "1201 N Galvin Pkwy, Phoenix, AZ 85008",
         "lat": 33.461758,
         "lng": -111.944793,
-        "website": "https://dbg.org"
+        "website": "https://dbg.org",
+        "phone": "+14809411225"
       },
-      "hours": null,
-      "hoursVerified": false
+      "hours": {
+        "sun": ["17:00", "21:30"],
+        "mon": ["17:00", "21:30"],
+        "tue": ["17:00", "21:30"],
+        "wed": ["17:00", "21:30"],
+        "thu": ["17:00", "21:30"],
+        "fri": ["17:00", "21:30"],
+        "sat": ["17:00", "21:30"]
+      },
+      "hoursVerified": true
     },
     {
       "id": "pioneer-living-history-museum",
@@ -609,10 +666,18 @@
         "address": "3901 W Pioneer Rd, Phoenix, AZ 85086",
         "lat": 33.81914,
         "lng": -112.14955,
-        "website": "https://pioneeraz.org"
+        "website": "https://pioneeraz.org",
+        "phone": "+16234651052"
       },
-      "hours": null,
-      "hoursVerified": false
+      "hours": {
+        "wed": ["09:00", "16:00"],
+        "thu": ["09:00", "16:00"],
+        "fri": ["09:00", "16:00"],
+        "sat": ["09:00", "16:00"],
+        "sun": ["09:00", "16:00"]
+      },
+      "hoursVerified": true,
+      "costNote": "Seniors $8"
     },
     {
       "id": "sahuaro-ranch-park",
@@ -628,10 +693,21 @@
         "name": "Sahuaro Ranch Park",
         "address": "9802 N 59th Ave, Glendale, AZ 85302",
         "lat": 33.576586,
-        "lng": -112.190633
+        "lng": -112.190633,
+        "phone": "+16239304200",
+        "website": "https://www.glendaleaz.gov/Play/Parks-and-Recreation/Parks-Trails/Regional-Parks/Sahuaro-Ranch-Park/Historic-Sahuaro-Ranch"
       },
-      "hours": null,
-      "hoursVerified": false
+      "hours": {
+        "sun": ["06:00", "18:00"],
+        "mon": ["06:00", "18:00"],
+        "tue": ["06:00", "18:00"],
+        "wed": ["06:00", "18:00"],
+        "thu": ["06:00", "18:00"],
+        "fri": ["06:00", "18:00"],
+        "sat": ["06:00", "18:00"]
+      },
+      "hoursVerified": true,
+      "costNote": "Free. House tours paused; call 623-930-4201 to check"
     },
     {
       "id": "hall-of-flame-museum",
@@ -647,10 +723,18 @@
         "address": "6101 E Van Buren St, Phoenix, AZ 85008",
         "lat": 33.447542,
         "lng": -111.953179,
-        "website": "https://www.hallofflame.org"
+        "website": "https://www.hallofflame.org",
+        "phone": "+16022753473"
       },
-      "hours": null,
-      "hoursVerified": false
+      "hours": {
+        "tue": ["10:00", "18:00"],
+        "wed": ["10:00", "18:00"],
+        "thu": ["10:00", "18:00"],
+        "fri": ["10:00", "18:00"],
+        "sat": ["10:00", "18:00"]
+      },
+      "hoursVerified": true,
+      "costNote": "Seniors 62+ $15"
     },
     {
       "id": "arizona-broadway-theatre",
@@ -667,7 +751,8 @@
         "address": "7701 W Paradise Ln, Peoria, AZ 85382",
         "lat": 33.634399,
         "lng": -112.225021,
-        "website": "https://azbroadway.org"
+        "website": "https://azbroadway.org",
+        "phone": "+16237768400"
       },
       "hours": null,
       "hoursVerified": false
@@ -686,7 +771,8 @@
         "address": "16046 N Arrowhead Fountains Center Dr, Peoria, AZ 85382",
         "lat": 33.630559,
         "lng": -112.238747,
-        "website": "https://www.harkins.com"
+        "website": "https://www.harkins.com",
+        "phone": "+16234120122"
       },
       "hours": null,
       "hoursVerified": false
@@ -705,10 +791,21 @@
         "name": "McCormick-Stillman Railroad Park",
         "address": "7301 E Indian Bend Rd, Scottsdale, AZ 85250",
         "lat": 33.537057,
-        "lng": -111.923301
+        "lng": -111.923301,
+        "phone": "+14803122312",
+        "website": "https://www.therailroadpark.com"
       },
-      "hours": null,
-      "hoursVerified": false
+      "hours": {
+        "sun": ["09:00", "17:00"],
+        "mon": ["09:00", "17:00"],
+        "tue": ["09:00", "17:00"],
+        "wed": ["09:00", "17:00"],
+        "thu": ["09:00", "17:00"],
+        "fri": ["09:00", "17:00"],
+        "sat": ["09:00", "17:00"]
+      },
+      "hoursVerified": true,
+      "costNote": "Free park; train and carousel rides $3"
     },
     {
       "id": "odysea-aquarium",
@@ -724,9 +821,18 @@
         "address": "9500 E Via de Ventura, Scottsdale, AZ 85256",
         "lat": 33.554748,
         "lng": -111.877679,
-        "website": "https://www.odyseaaquarium.com"
+        "website": "https://www.odyseaaquarium.com",
+        "phone": "+14802918000"
       },
-      "hours": null,
+      "hours": {
+        "sun": ["09:00", "17:00"],
+        "mon": ["09:00", "17:00"],
+        "tue": ["09:00", "17:00"],
+        "wed": ["09:00", "17:00"],
+        "thu": ["09:00", "17:00"],
+        "fri": ["09:00", "17:00"],
+        "sat": ["09:00", "17:00"]
+      },
       "hoursVerified": false
     },
     {
@@ -743,9 +849,18 @@
         "address": "9500 E Via de Ventura, Scottsdale, AZ 85256",
         "lat": 33.554512,
         "lng": -111.87619,
-        "website": "https://www.butterflywonderland.com"
+        "website": "https://www.butterflywonderland.com",
+        "phone": "+14802918000"
       },
-      "hours": null,
+      "hours": {
+        "sun": ["09:00", "17:00"],
+        "mon": ["09:00", "17:00"],
+        "tue": ["09:00", "17:00"],
+        "wed": ["09:00", "17:00"],
+        "thu": ["09:00", "17:00"],
+        "fri": ["09:00", "17:00"],
+        "sat": ["09:00", "17:00"]
+      },
       "hoursVerified": false
     },
     {
@@ -763,31 +878,49 @@
         "address": "16501 W Northern Ave, Litchfield Park, AZ 85340",
         "lat": 33.550442,
         "lng": -112.411326,
-        "website": "https://www.wildlifeworld.com"
+        "website": "https://www.wildlifeworld.com",
+        "phone": "+16239359453"
       },
-      "hours": null,
-      "hoursVerified": false
+      "hours": {
+        "sun": ["09:00", "18:00"],
+        "mon": ["09:00", "18:00"],
+        "tue": ["09:00", "18:00"],
+        "wed": ["09:00", "18:00"],
+        "thu": ["09:00", "18:00"],
+        "fri": ["09:00", "18:00"],
+        "sat": ["09:00", "18:00"]
+      },
+      "hoursVerified": true
     },
     {
       "id": "taliesin-west-tour",
       "title": "Taliesin West tour",
-      "blurb": "Frank Lloyd Wright's desert home and studio, with a guided tour full of stories.",
+      "blurb": "Frank Lloyd Wright's desert home and studio. The audio tour lets you go at your own pace.",
       "category": "culture",
       "social": "group",
       "setting": "outdoor",
       "bestTimes": ["morning"],
       "cost": "$$",
-      "costNote": "Book a tour time ahead",
+      "costNote": "Audio tour $44 (October to May); book ahead",
       "seasonMonths": [10, 11, 12, 1, 2, 3, 4],
       "place": {
         "name": "Taliesin West",
         "address": "12621 N Frank Lloyd Wright Blvd, Scottsdale, AZ 85259",
         "lat": 33.606386,
         "lng": -111.845186,
-        "website": "https://franklloydwright.org/taliesin-west/"
+        "website": "https://franklloydwright.org/taliesin-west-tours/",
+        "phone": "+18885160811"
       },
-      "hours": null,
-      "hoursVerified": false
+      "hours": {
+        "sun": ["09:00", "15:45"],
+        "mon": ["09:00", "15:45"],
+        "tue": ["09:00", "15:45"],
+        "wed": ["09:00", "15:45"],
+        "thu": ["09:00", "15:45"],
+        "fri": ["09:00", "15:45"],
+        "sat": ["09:00", "15:45"]
+      },
+      "hoursVerified": true
     },
     {
       "id": "volunteer-banner-thunderbird",
@@ -803,7 +936,9 @@
         "name": "Banner Thunderbird Medical Center",
         "address": "5555 W Thunderbird Rd, Glendale, AZ 85306",
         "lat": 33.609436,
-        "lng": -112.1799
+        "lng": -112.1799,
+        "phone": "+16028655760",
+        "website": "https://www.bannerhealth.com/services/volunteer/banner-thunderbird-volunteer"
       },
       "hours": null,
       "hoursVerified": false
@@ -839,21 +974,26 @@
         "address": "5757 N Central Ave, Phoenix, AZ 85012",
         "lat": 33.523181,
         "lng": -112.070579,
-        "website": "https://uptownmarketaz.com"
+        "website": "https://uptownmarketaz.com",
+        "phone": "+16028595648"
       },
-      "hours": null,
-      "hoursVerified": false
+      "hours": {
+        "wed": ["09:00", "13:00"],
+        "fri": ["17:00", "21:00"],
+        "sat": ["08:00", "13:00"]
+      },
+      "hoursVerified": true
     },
     {
       "id": "arizona-state-fair",
       "title": "Arizona State Fair",
-      "blurb": "Fair food, exhibits and concerts each fall. Weekday mornings are calmest.",
+      "blurb": "Fair food, exhibits and concerts each October, Thursday to Sunday. Go early for the calmest crowds.",
       "category": "events",
       "social": "solo-ok",
       "setting": "outdoor",
       "bestTimes": ["midday", "afternoon"],
       "cost": "$",
-      "seasonMonths": [10, 11],
+      "seasonMonths": [10],
       "place": {
         "name": "Arizona State Fairgrounds",
         "address": "1826 W McDowell Rd, Phoenix, AZ 85007",
@@ -877,12 +1017,22 @@
       "seasonMonths": [11, 12, 1, 2, 3, 4],
       "place": {
         "name": "Lake Pleasant Regional Park",
-        "address": "41835 N Castle Hot Springs Rd, Peoria, AZ 85383",
+        "address": "41835 N Castle Hot Springs Rd, Morristown, AZ 85342",
         "lat": 33.864499,
-        "lng": -112.317296
+        "lng": -112.317296,
+        "phone": "+16025062930",
+        "website": "https://www.maricopacountyparks.net/park-locator/lake-pleasant-regional-park"
       },
-      "hours": null,
-      "hoursVerified": false
+      "hours": {
+        "sun": ["06:00", "20:00"],
+        "mon": ["06:00", "20:00"],
+        "tue": ["06:00", "20:00"],
+        "wed": ["06:00", "20:00"],
+        "thu": ["06:00", "20:00"],
+        "fri": ["06:00", "20:00"],
+        "sat": ["06:00", "20:00"]
+      },
+      "hoursVerified": true
     },
     {
       "id": "breakfast-original-breakfast-house",
@@ -897,7 +1047,9 @@
         "name": "Original Breakfast House",
         "address": "13623 N 32nd St, Phoenix, AZ 85032",
         "lat": 33.610733,
-        "lng": -112.012848
+        "lng": -112.012848,
+        "phone": "+16024822328",
+        "website": "https://www.originalbreakfasthouse.com"
       },
       "hours": null,
       "hoursVerified": false
