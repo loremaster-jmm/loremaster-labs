@@ -17,7 +17,7 @@
     CLIFF_EMAILS, ADMIN_EMAILS   comma-separated lists
 */
 
-import { signedInEmail, emailList } from "../../../worker/access.js";
+import { checkSignIn, emailList } from "../../../worker/access.js";
 import { jsonResponse } from "../../../worker/responses.js";
 
 // Why a cap: a phone's whole state is a few KB; anything huge is a mistake.
@@ -130,8 +130,8 @@ async function exportAll(db) {
 }
 
 export async function handleFreeAgentApi(request, env, url) {
-  const email = await signedInEmail(request, env);
-  if (!email) return jsonResponse({ error: "Not signed in" }, 401);
+  const { email, reason } = await checkSignIn(request, env);
+  if (!email) return jsonResponse({ error: "Not signed in", reason }, 401);
   const role = roleFor(email, env);
   if (!role) return jsonResponse({ error: "Not on the list" }, 403);
   if (!env.RESPONSES_DB) return jsonResponse({ error: "No database connected" }, 503);

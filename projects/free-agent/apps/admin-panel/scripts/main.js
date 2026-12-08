@@ -10,6 +10,7 @@
 */
 
 import { loadAppData } from "../../cliff-app/scripts/data.js";
+import { escapeHtml } from "../../cliff-app/scripts/ui.js";
 import { liveBackend, demoBackend } from "./backend.js";
 import * as overview from "./sections/overview.js";
 import * as feedback from "./sections/feedback.js";
@@ -45,13 +46,14 @@ function renderSection(ctx) {
 /** The calm message shown when the panel can't load real data. */
 function showBlocked(error) {
   const reasons = {
-    401: "You're not signed in yet. Sign-in turns on once the login service is set up.",
+    401: "The server couldn't confirm your sign-in.",
     403: "This account isn't on the admin list.",
   };
   statusLine.textContent = "Can't load Cliff's data";
   panel.innerHTML = `
     <section class="card">
       <h2>${reasons[error.status] ?? "The server didn't answer. Try again in a minute."}</h2>
+      ${error.reason ? `<p class="hint">Server says: ${escapeHtml(error.reason)}.</p>` : ""}
       <p>Meanwhile, the panel works on fake data:
         <a href="?demo=busy-month#overview">open the demo admin panel</a>.</p>
     </section>`;
