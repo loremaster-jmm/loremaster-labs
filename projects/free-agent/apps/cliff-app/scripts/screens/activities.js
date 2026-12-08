@@ -4,13 +4,16 @@
   What it does: one card per regular activity with:
     - "I went today": logs an outing so it counts on the Stats screen
     - Directions, Call and a star for favorites
+    - For ideas he made regulars: a small "Not a regular anymore" link
+      that sends it back to the Ideas list
   Why "I went today" lives here: regulars like the gym never pass through
   the Ideas screen, so this is the one-tap way to count them.
 */
 
 import { now, localStamp } from "../clock.js";
 import { distanceMiles, friendlyDistance, hoursLine, directionsUrl } from "../places.js";
-import { escapeHtml, backButton, showToast, ratingLine, formatPhone } from "../ui.js";
+import { escapeHtml, backButton, showToast, ratingLine, formatPhone, playChime } from "../ui.js";
+import { isCliffsRegular } from "../regulars.js";
 
 /** True when an outing for this activity is already logged today. */
 function wentToday(ctx, id) {
@@ -56,6 +59,11 @@ function activityCard(ctx, item) {
           ${starred ? "★ Favorite" : "☆ Add to favorites"}
         </button>
       </div>
+      ${
+        isCliffsRegular(ctx.state, item.id)
+          ? `<button class="text-button" type="button" data-drop="${escapeHtml(item.id)}">Not a regular anymore</button>`
+          : ""
+      }
     </article>`;
 }
 
@@ -84,6 +92,7 @@ export function bind(ctx, root) {
         logged: "regular",
       });
       ctx.saveState();
+      playChime(ctx);
       showToast("Nice! That one counts. 💪");
       ctx.rerender();
     });
@@ -98,6 +107,16 @@ export function bind(ctx, root) {
         : [...ctx.state.favorites, id];
       ctx.saveState();
       showToast(starred ? "Removed from favorites" : "⭐ Added to favorites");
+      ctx.rerender();
+    });
+  });
+
+  root.querySelectorAll("[data-drop]").forEach((button) => {
+    button.addEventListener("click", () => {
+      ctx.state.regulars = ctx.state.regulars.filter((entry) => entry.id !== button.dataset.drop);
+      ctx.refreshRegulars();
+      ctx.saveState();
+      showToast("Moved back to Ideas");
       ctx.rerender();
     });
   });

@@ -1,6 +1,18 @@
 {
   "notes": [
     {
+      "id": "v0-3",
+      "date": "2026-12-08",
+      "title": "New: make an idea a regular",
+      "body": [
+        "Liked a new place? Say yes and we'll offer to make it one of your regulars.",
+        "Once a month, pick the place you enjoyed most last month. One tap.",
+        "Stats now shows how many weeks in a row you got out, with two new cards to earn.",
+        "Options: choose how far away suggestions can be, and turn the little chime on or off.",
+        "The app now opens even with no signal."
+      ]
+    },
+    {
       "id": "v0-2",
       "date": "2026-12-07",
       "title": "New: Ideas, Map, Stats and more",

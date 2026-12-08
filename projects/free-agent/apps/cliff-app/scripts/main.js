@@ -5,8 +5,11 @@
     1. Works out whether this is real use or a demo (demo=... in the address).
     2. Loads the data files and Cliff's saved taps (phone copy, then the
        responses database when he is signed in; see sync.js).
-    3. Shows the right screen for the address (#home, #my-week ...) and
+    3. Applies John's settings and Cliff's regulars (shared.js, regulars.js).
+    4. Shows the right screen for the address (#home, #my-week ...) and
        redraws it whenever something changes.
+    5. Keeps a copy of the app on the phone so it opens with no signal
+       (sw.js; real use only).
 */
 
 import { setFixedNow } from "./clock.js";
@@ -15,6 +18,7 @@ import { createStore } from "./store.js";
 import { loadAppData } from "./data.js";
 import { pullOnStart, schedulePush, retryWhenOnline } from "./sync.js";
 import { loadShared, applySharedToData, applySharedToState } from "./shared.js";
+import { applyRegulars } from "./regulars.js";
 import * as home from "./screens/home.js";
 import * as myWeek from "./screens/my-week.js";
 import * as loose from "./screens/loose.js";
@@ -127,6 +131,7 @@ async function start() {
   const johnSkippedCheckIn = applySharedToState(state, shared);
   const checkInAllowed = state.launchCount > 1 && !state.suppressCheckInOnce && !johnSkippedCheckIn;
   state.suppressCheckInOnce = false;
+  applyRegulars(data, state, shared);
 
   const root = document.getElementById("screen");
   const ctx = {
@@ -142,6 +147,8 @@ async function start() {
       if (!demo) schedulePush(state, store);
     },
     applySettings: () => applySettings(state.settings),
+    // After Cliff adds or drops a regular: move it between Ideas and Activities.
+    refreshRegulars: () => applyRegulars(data, state, shared),
     rerender: () => renderCurrent(ctx, root),
   };
 
@@ -152,6 +159,19 @@ async function start() {
     window.scrollTo(0, 0);
   });
   renderCurrent(ctx, root);
+  if (!demo) keepOfflineCopy();
+}
+
+/**
+ * Ask the phone to keep a copy of the app (sw.js) so it opens with no signal.
+ * Why real use only: the demo should always show the newest files.
+ */
+function keepOfflineCopy() {
+  if (!("serviceWorker" in navigator)) return;
+  navigator.serviceWorker.register("sw.js").catch((error) => {
+    // Not fatal: the app works fine online without it.
+    console.warn("Offline copy not set up", error);
+  });
 }
 
 /** Theme and text size live on <html> so the shared brand tokens can react. */

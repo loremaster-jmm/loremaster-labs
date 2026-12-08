@@ -2,7 +2,8 @@
   scripts/screens/options.js
   What this file is: Cliff's short Options screen.
   What it does: lets him pick light or dark (or match his phone), text size,
-  and which map app opens for directions. A line at the bottom says where
+  which map app opens for directions, how far suggestions may be, and
+  whether the app plays a little chime. A line at the bottom says where
   his taps are saved (his account, or this phone only).
 */
 
@@ -41,7 +42,31 @@ const CHOICES = [
       { value: "apple", label: "Apple Maps" },
     ],
   },
+  {
+    key: "distanceMiles",
+    title: "Suggest places within",
+    // Why a few fixed choices, not a slider: big targets, easy to tap.
+    options: [
+      { value: 5, label: "5 miles" },
+      { value: 10, label: "10 miles" },
+      { value: 15, label: "15 miles" },
+      { value: 25, label: "25 miles" },
+    ],
+  },
+  {
+    key: "sounds",
+    title: "Sounds",
+    options: [
+      { value: true, label: "On (a little chime for wins)" },
+      { value: false, label: "Off" },
+    ],
+  },
 ];
+
+/** Radio buttons give back text; turn it back into a number or true/false. */
+function settingValue(choice, text) {
+  return choice.options.find((option) => String(option.value) === text)?.value ?? text;
+}
 
 export function render(ctx) {
   const groups = CHOICES.map(
@@ -70,7 +95,8 @@ export function render(ctx) {
 export function bind(ctx, root) {
   root.querySelectorAll("input[type=radio]").forEach((input) => {
     input.addEventListener("change", () => {
-      ctx.state.settings[input.name] = input.value;
+      const choice = CHOICES.find((entry) => entry.key === input.name);
+      ctx.state.settings[input.name] = settingValue(choice, input.value);
       ctx.saveState();
       ctx.applySettings();
     });
