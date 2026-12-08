@@ -72,3 +72,32 @@ export function formatPhone(phone) {
     ? `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`
     : phone;
 }
+
+// ---------- Sounds ----------
+// Why made in code, not a sound file: nothing extra to download, and it
+// works offline. Two soft notes, well under a second.
+let audio = null;
+
+/** A short, gentle chime for a win ("I went today", a new regular). */
+export function playChime(ctx) {
+  if (!ctx.state.settings.sounds) return;
+  try {
+    audio ??= new AudioContext();
+    const start = audio.currentTime;
+    [659.25, 987.77].forEach((frequency, index) => {
+      const tone = audio.createOscillator();
+      const volume = audio.createGain();
+      tone.type = "sine";
+      tone.frequency.value = frequency;
+      const at = start + index * 0.12;
+      volume.gain.setValueAtTime(0.0001, at);
+      volume.gain.exponentialRampToValueAtTime(0.15, at + 0.02);
+      volume.gain.exponentialRampToValueAtTime(0.0001, at + 0.45);
+      tone.connect(volume).connect(audio.destination);
+      tone.start(at);
+      tone.stop(at + 0.5);
+    });
+  } catch {
+    // Some phones block sound until the first tap; a missed chime is fine.
+  }
+}

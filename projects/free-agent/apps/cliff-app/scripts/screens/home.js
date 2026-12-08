@@ -3,6 +3,8 @@
   What this file is: Cliff's Home screen.
   What it does, top to bottom:
     1. One check-in question about his last outing (when one is waiting).
+       After a thumbs-up on a new idea: "Make it one of your regulars?"
+       Early in a month, when nothing else is asked: "Pick last month's MVP".
     2. A What's new card after an update (dismissible).
     2b. A "Picked for you" card when John has nudged an idea.
     3. Today, in large print, split Morning / Afternoon.
@@ -13,7 +15,8 @@
 
 import { now, greeting, friendlyTime, localStamp, DAY_NAMES } from "../clock.js";
 import { planFor } from "../schedule.js";
-import { escapeHtml, thingsToDoNowBar, findItem, showToast } from "../ui.js";
+import { escapeHtml, thingsToDoNowBar, findItem, showToast, playChime } from "../ui.js";
+import { monthKey, countByPlace } from "./stats.js";
 import { directionsUrl } from "../places.js";
 
 const ONE_HOUR_MS = 60 * 60 * 1000;
@@ -54,6 +57,70 @@ function checkInCard(ctx, outing) {
         </button>
       </div>
       <button class="text-button" data-answer="skip" type="button">Skip for now</button>
+    </section>`;
+}
+
+// ---------- "Make it a regular?" (right after a thumbs-up) ----------
+// Why ask here: he just said he'd go again, so it's the natural moment, and
+// it's one tap. Only for ideas, not things that are already regulars.
+let offerRegularFor = null;
+
+function regularOfferCard(ctx) {
+  const item = findItem(ctx, offerRegularFor);
+  if (!item || ctx.data.profile.activities.some((activity) => activity.id === item.id)) {
+    offerRegularFor = null;
+    return "";
+  }
+  return `
+    <section class="card check-in" aria-labelledby="regular-title">
+      <p class="check-in-about">About: <strong>${escapeHtml(item.title)}</strong></p>
+      <h2 id="regular-title" class="check-in-title">Make it one of your regulars?</h2>
+      <p class="muted">It moves to Activities, so it's quick to count each visit.</p>
+      <div class="check-in-answers">
+        <button class="answer-button answer-yes" data-regular="yes" type="button">Yes</button>
+        <button class="answer-button answer-no" data-regular="no" type="button">Not now</button>
+      </div>
+    </section>`;
+}
+
+// ---------- Monthly pick-one ----------
+// Once a month, one tap: which place did he enjoy most last month?
+// Only asked when he went to at least two different places (otherwise
+// there is nothing to pick from) and nothing else is being asked.
+
+const MAX_MONTHLY_CHOICES = 4;
+
+function lastMonthDate() {
+  const date = now();
+  return new Date(date.getFullYear(), date.getMonth() - 1, 1);
+}
+
+function pendingMonthlyPick(ctx) {
+  const key = monthKey(lastMonthDate());
+  if (ctx.state.monthlyPicks.some((pick) => pick.month === key)) return null;
+  const counts = countByPlace(ctx.state.outings.filter((outing) => outing.at.startsWith(key)))
+    .filter(([id]) => findItem(ctx, id))
+    .slice(0, MAX_MONTHLY_CHOICES);
+  return counts.length >= 2 ? { key, choices: counts.map(([id]) => findItem(ctx, id)) } : null;
+}
+
+function monthlyPickCard(pick) {
+  const monthName = lastMonthDate().toLocaleDateString("en-US", { month: "long" });
+  return `
+    <section class="card check-in" aria-labelledby="monthly-title">
+      <p class="reason-label">🏅 ${escapeHtml(monthName)} MVP</p>
+      <h2 id="monthly-title" class="check-in-title">Which did you enjoy most?</h2>
+      <div class="monthly-choices">
+        ${pick.choices
+          .map(
+            (item) => `
+          <button class="action-button action-secondary" type="button" data-monthly="${escapeHtml(item.id)}">
+            ${escapeHtml(item.title)}
+          </button>`,
+          )
+          .join("")}
+      </div>
+      <button class="text-button" data-monthly="" type="button">Skip</button>
     </section>`;
 }
 
@@ -173,6 +240,9 @@ function buttonGrid() {
 
 export function render(ctx) {
   const outing = pendingCheckIn(ctx);
+  // One question at a time: check-in, then the regular offer, then the monthly pick.
+  const offer = !outing && offerRegularFor ? regularOfferCard(ctx) : "";
+  const monthly = !outing && !offer && ctx.checkInAllowed ? pendingMonthlyPick(ctx) : null;
   const note = unseenNote(ctx);
   const nudge = pendingNudge(ctx);
   const date = now();
@@ -185,6 +255,8 @@ export function render(ctx) {
       </div>
     </header>
     ${outing ? checkInCard(ctx, outing) : ""}
+    ${offer}
+    ${monthly ? monthlyPickCard(monthly) : ""}
     ${note ? whatsNewCard(note) : ""}
     ${nudge ? nudgeCard(ctx, nudge) : ""}
     ${todayCard(ctx)}
@@ -215,11 +287,45 @@ export function bind(ctx, root) {
           at: localStamp(now()),
         });
         outing.checkedIn = true;
+        if (answer === "yes" && ctx.data.ideas.some((idea) => idea.id === outing.activityId)) {
+          offerRegularFor = outing.activityId;
+        }
         ctx.saveState();
         showToast(
           answer === "yes" ? "Great! We'll suggest it again." : "Got it. Thanks for telling us.",
         );
       }
+      ctx.rerender();
+    });
+  });
+
+  // "Make it one of your regulars?"
+  root.querySelectorAll("[data-regular]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (button.dataset.regular === "yes" && offerRegularFor) {
+        ctx.state.regulars.push({ id: offerRegularFor, since: localStamp(now()) });
+        ctx.refreshRegulars();
+        ctx.saveState();
+        playChime(ctx);
+        showToast("Added to your Activities 🏅");
+      }
+      offerRegularFor = null;
+      ctx.rerender();
+    });
+  });
+
+  // Monthly MVP pick (an empty value means Skip, which is remembered too)
+  root.querySelectorAll("[data-monthly]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const pick = pendingMonthlyPick(ctx);
+      if (!pick) return ctx.rerender();
+      ctx.state.monthlyPicks.push({
+        month: pick.key,
+        activityId: button.dataset.monthly || null,
+        at: localStamp(now()),
+      });
+      ctx.saveState();
+      if (button.dataset.monthly) showToast("Great pick! 🏅");
       ctx.rerender();
     });
   });

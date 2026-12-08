@@ -5,7 +5,8 @@
     1. Big headline: how many times he got out this month (and last month).
     2. Scorecard: each place this month, how many times, and his thumbs.
     3. His MVP: the place he went most this month.
-    4. Milestone badges, styled like trading cards, earned over all time.
+    4. Streak: weeks in a row with at least one outing.
+    5. Milestone badges, styled like trading cards, earned over all time.
   What counts as "got out": every outing logged, either "Try it" on the
   Ideas screen or "I went today" on the Activities screen.
 */
@@ -23,7 +24,58 @@ const BADGES = [
   { id: "explorer", icon: "🧭", title: "Explorer", text: "3 new things tried", newThings: 3 },
   { id: "veteran", icon: "🏆", title: "Veteran", text: "25 outings", outings: 25 },
   { id: "hall-of-fame", icon: "🎖️", title: "Hall of Fame", text: "50 outings", outings: 50 },
+  // Streak badges count weeks in a row with at least one outing (best ever).
+  { id: "hot-streak", icon: "🔥", title: "Hot Streak", text: "4 weeks in a row", weeks: 4 },
+  { id: "iron-man", icon: "🦾", title: "Iron Man", text: "12 weeks in a row", weeks: 12 },
 ];
+
+// ---------- Streaks ----------
+// A week runs Monday to Sunday. Why weeks, not days: "got out at least once
+// this week" is a friendly goal; a daily streak would feel like a chore.
+
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+
+/** Monday 00:00 of the week a date falls in, as a number (ms). */
+function weekStart(date) {
+  const monday = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+  return monday.getTime();
+}
+
+/** Weeks (as Monday ms) that have at least one outing. */
+function activeWeeks(outings) {
+  return new Set(outings.map((outing) => weekStart(new Date(outing.at))));
+}
+
+/**
+ * Current streak and best streak, in weeks.
+ * Why this week doesn't break it: the week isn't over yet, so the current
+ * streak counts back from last week when this week has no outing so far.
+ */
+function streaks(outings, date) {
+  const weeks = activeWeeks(outings);
+  let cursor = weekStart(date);
+  if (!weeks.has(cursor)) cursor -= WEEK_MS;
+  let current = 0;
+  // Why step back half a week and snap to Monday: a week that crosses a
+  // clock change is not exactly 7 x 24 hours long.
+  while (weeks.has(cursor)) {
+    current += 1;
+    cursor = weekStart(new Date(cursor - WEEK_MS / 2));
+  }
+  let best = 0;
+  let run = 0;
+  let previous = null;
+  [...weeks]
+    .sort((a, b) => a - b)
+    .forEach((week) => {
+      const gap = previous === null ? null : Math.round((week - previous) / WEEK_MS);
+      run = gap === 1 ? run + 1 : 1;
+      best = Math.max(best, run);
+      previous = week;
+    });
+  return { current, best };
+}
 
 // ---------- Counting ----------
 
@@ -63,7 +115,7 @@ function latestThumb(ctx, id) {
 
 // ---------- Pieces ----------
 
-function headline(thisMonth, lastMonth, monthName) {
+function headline(thisMonth, lastMonth, monthName, streak) {
   const times = thisMonth === 1 ? "time" : "times";
   let compare = "";
   if (lastMonth > 0) {
@@ -76,6 +128,7 @@ function headline(thisMonth, lastMonth, monthName) {
       <p id="stats-number" class="stats-number">${thisMonth}</p>
       <p class="stats-caption">${thisMonth === 0 ? "Your season starts with one outing." : `You got out ${thisMonth} ${times} this month!`}</p>
       ${compare ? `<p class="muted">${compare}</p>` : ""}
+      ${streak >= 2 ? `<p class="stats-streak">🔥 ${streak} weeks in a row</p>` : ""}
     </section>`;
 }
 
@@ -113,11 +166,18 @@ function mvp(ctx, counts) {
     </section>`;
 }
 
-function badgeShelf(ctx) {
+/** True once a badge's goal is met. */
+function isEarned(badge, totals) {
+  if (badge.outings) return totals.outings >= badge.outings;
+  if (badge.weeks) return totals.bestStreak >= badge.weeks;
+  return totals.newThings >= badge.newThings;
+}
+
+function badgeShelf(ctx, bestStreak) {
   const total = ctx.state.outings.length;
-  const tried = newThingsTried(ctx);
+  const totals = { outings: total, newThings: newThingsTried(ctx), bestStreak };
   const cards = BADGES.map((badge) => {
-    const earned = badge.outings ? total >= badge.outings : tried >= badge.newThings;
+    const earned = isEarned(badge, totals);
     return `
       <li class="badge-card ${earned ? "earned" : "locked"}">
         <span class="badge-icon" aria-hidden="true">${earned ? badge.icon : "🔒"}</span>
@@ -143,14 +203,15 @@ export function render(ctx) {
   const lastMonth = outingsIn(ctx, monthKey(lastMonthDate));
   const counts = countByPlace(thisMonth);
   const monthName = date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  const streak = streaks(ctx.state.outings, date);
   return `
     ${backButton()}
     <h1 class="screen-title"><span aria-hidden="true">📊</span> Stats</h1>
-    ${headline(thisMonth.length, lastMonth.length, monthName)}
+    ${headline(thisMonth.length, lastMonth.length, monthName, streak.current)}
     ${mvp(ctx, counts)}
     ${scorecard(ctx, counts)}
-    ${badgeShelf(ctx)}`;
+    ${badgeShelf(ctx, streak.best)}`;
 }
 
 // Exported for tests and the admin panel's monthly summary.
-export { countByPlace, monthKey, BADGES };
+export { countByPlace, monthKey, streaks, BADGES };

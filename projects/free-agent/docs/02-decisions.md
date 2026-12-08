@@ -34,3 +34,8 @@
 | 24  | 2026-12-07 | Nudges show on Home as "Picked for you", with no name on them              | The card is about the idea; plans stay Cliff's own.                                                      |
 | 25  | 2026-12-07 | "Skip the check-in next time" is a time stamp, not an on/off switch        | Each press skips exactly one launch and can't get stuck on.                                              |
 | 26  | 2026-12-08 | Anyone on the Cliff list who opens another page is sent to his app home    | Cliff never lands on the launcher, admin panel or a demo, even from a wrong link. Admins are left alone. |
+| 27  | 2026-12-08 | "Make it a regular?" is asked right after a thumbs-up, never elsewhere     | One tap at the natural moment; no new screen for Cliff to learn.                                         |
+| 28  | 2026-12-08 | Monthly MVP pick only when he went to 2+ places, one question at a time    | Nothing to pick from otherwise; never stacks on top of a check-in.                                       |
+| 29  | 2026-12-08 | Streaks count weeks with an outing, not days                               | "Got out this week" is friendly; a daily streak would feel like a chore.                                 |
+| 30  | 2026-12-08 | Offline copy tries the internet first, then the saved copy                 | Updates show up right away; the saved copy is only a fallback.                                           |
+| 31  | 2026-12-08 | No "quiet hours" option                                                    | The app never sends notifications, so there is nothing to quiet. Revisit if reminders are added.         |

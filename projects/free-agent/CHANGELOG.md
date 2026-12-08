@@ -14,6 +14,20 @@
   launcher, the admin panel, the demo panel or a demo link, they go straight
   to the real Free Agent home screen. People on the admin list are not
   affected.
+- "Make it a regular": after a thumbs-up on a new idea, Home asks "Make it
+  one of your regulars?" (one tap). Regulars move from Ideas to Activities
+  and show in teal on the map; "Not a regular anymore" sends one back.
+  Plans John sets for an idea also make it a regular (see regulars.js).
+- Monthly MVP pick: early in a month, when nothing else is being asked,
+  Home asks which place he enjoyed most last month (up to 4 choices, or
+  Skip). Only asked if he went to at least two different places.
+- Stats streak: "N weeks in a row" with at least one outing, plus two new
+  cards: Hot Streak (4 weeks) and Iron Man (12 weeks).
+- Options: "Suggest places within" 5, 10, 15 or 25 miles, and Sounds on/off
+  (a soft two-note chime on "I went today" and a new regular).
+- Works offline: the app keeps a copy of its files on the phone (sw.js),
+  always trying the internet first so updates still show right away.
+- What's new note v0-3 for Cliff.
 - Ideas screen: one featured idea at a time with Try it / Save / Skip,
   rotating through the whole idea bank (Draft Day picks first, then nearest).
   "Try it" logs an outing so Home asks the check-in later. Saved ideas list.

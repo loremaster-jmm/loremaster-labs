@@ -76,7 +76,10 @@ function rotateForDay(list, date) {
  * @returns {Array<{item, reason}>}
  */
 export function pickThingsToDo({ activities, ideas, profile, state, date }) {
-  const context = { home: profile.home, radiusMiles: state.radiusMiles ?? profile.radiusMiles };
+  // Why the smaller of the two: Cliff can shrink his range in Options, never
+  // stretch it past what the profile allows.
+  const radiusMiles = Math.min(state.settings?.distanceMiles ?? Infinity, profile.radiusMiles);
+  const context = { home: profile.home, radiusMiles };
   const sortNear = byDistance(profile.home);
 
   const fitActivities = activities.filter((item) => fitsRightNow(item, date, context));
