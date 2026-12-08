@@ -1,8 +1,9 @@
 /*
   scripts/backend.js
   What this file is: where the admin panel reads and saves.
-  What it does: two interchangeable backends with the same three calls
-  (load, saveShared, exportAll):
+  What it does: two interchangeable backends with the same calls (load,
+  saveShared, exportAll, and the backup tools: listBackups, backupNow,
+  readBackup, restore, reset):
     - live: the Free Agent API (Cliff's real taps, John's real settings)
     - demo: a fake scenario held in memory; nothing is ever saved
   Why one shape for both: every section works the same in demo and live.
@@ -52,12 +53,36 @@ export function liveBackend() {
     async exportAll() {
       return api("/export");
     },
+    async listBackups() {
+      return (await api("/backups")).backups;
+    },
+    async backupNow() {
+      return (await api("/backups", { method: "POST" })).backup;
+    },
+    async readBackup(id) {
+      return api(`/backups/${id}`);
+    },
+    /** body: { id } for a saved backup, or { backup } for a file */
+    async restore(body) {
+      return api("/restore", { method: "POST", body: JSON.stringify(body) });
+    },
+    async reset({ taps, settings }) {
+      return api("/reset", {
+        method: "POST",
+        body: JSON.stringify({ confirm: "RESET", taps, settings }),
+      });
+    },
   };
 }
 
 export function demoBackend(scenario) {
   const state = withDefaults(structuredClone(scenario.state));
   let shared = { ...emptyShared(), ...structuredClone(scenario.shared ?? {}) };
+  // Fake backup list so the Tools section can be tried out. Nothing is real.
+  const backups = [
+    { id: 2, createdAt: `${scenario.now.slice(0, 10)}T10:00:00Z`, reason: "weekly", bytes: 5120 },
+    { id: 1, createdAt: "2027-01-01T10:00:00Z", reason: "manual", bytes: 3072 },
+  ];
   return {
     isDemo: true,
     async load() {
@@ -69,6 +94,28 @@ export function demoBackend(scenario) {
     },
     async exportAll() {
       return { exportedAt: new Date().toISOString(), demo: true, current: { state }, shared };
+    },
+    async listBackups() {
+      return backups;
+    },
+    async backupNow() {
+      const made = {
+        id: backups.length + 1,
+        createdAt: new Date().toISOString(),
+        reason: "manual",
+        bytes: 4096,
+      };
+      backups.unshift(made);
+      return made;
+    },
+    async readBackup(id) {
+      return { id, demo: true, state, shared };
+    },
+    async restore() {
+      return { demo: true };
+    },
+    async reset() {
+      return { demo: true };
     },
   };
 }

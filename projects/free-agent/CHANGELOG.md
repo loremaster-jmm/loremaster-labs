@@ -28,6 +28,22 @@
 - Works offline: the app keeps a copy of its files on the phone (sw.js),
   always trying the internet first so updates still show right away.
 - What's new note v0-3 for Cliff.
+- Admin panel, Summary tab: weekly (Monday to Sunday) and monthly reports
+  with outings and the change from the period before, places and thumbs,
+  first visits, days out and time of day, new regulars, removed ideas, his
+  MVP pick, his feedback word for word, and "Worth a look" notes. Step back
+  through earlier periods; "Copy as text" for pasting into a chat.
+- Admin panel, Plans tab: set Cliff's My Week (day and time) and Loose
+  (day or any day, part of the day) plans from any activity or idea.
+  Saved in John's settings as `plan`; Cliff's app follows it once the
+  Cliff-app update with regulars is live.
+- Backups: a separate backups database, an automatic weekly copy (Sundays
+  3 AM Phoenix), Back up now, download any copy, and restore from the list
+  or from a downloaded file. Every restore and reset backs up first.
+- Start over (reset) in Tools: download a copy, choose taps and/or
+  settings, type RESET, then press twice. The server checks the word too.
+- Cliff's phone follows a reset or restore: a new `generation` stamp makes
+  the database copy win on next launch; an open app reloads on a 409.
 - Ideas screen: one featured idea at a time with Try it / Save / Skip,
   rotating through the whole idea bank (Draft Day picks first, then nearest).
   "Try it" logs an outing so Home asks the check-in later. Saved ideas list.

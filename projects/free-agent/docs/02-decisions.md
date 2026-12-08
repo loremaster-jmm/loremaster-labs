@@ -39,3 +39,8 @@
 | 29  | 2026-12-08 | Streaks count weeks with an outing, not days                               | "Got out this week" is friendly; a daily streak would feel like a chore.                                 |
 | 30  | 2026-12-08 | Offline copy tries the internet first, then the saved copy                 | Updates show up right away; the saved copy is only a fallback.                                           |
 | 31  | 2026-12-08 | No "quiet hours" option                                                    | The app never sends notifications, so there is nothing to quiet. Revisit if reminders are added.         |
+| 32  | 2026-12-08 | Backups go to their own database, weekly, 12 of each kind kept             | Free, automatic, and a reset or mistake in the responses database can't reach them (John's pick).        |
+| 33  | 2026-12-08 | Reset needs a copy, a choice, the typed word RESET and two presses         | Hard to do by accident; the server makes its own backup first anyway.                                    |
+| 34  | 2026-12-08 | Reset and restore stamp a new "generation" that phones must match          | Stops an old phone copy from quietly undoing a reset or restore.                                         |
+| 35  | 2026-12-08 | Weekly and monthly summaries live in the admin panel, read-only            | More data for John without asking Cliff for anything new.                                                |
+| 36  | 2026-12-08 | John sets plans in the admin panel; Cliff doesn't edit plans on his phone  | Fewer screens for Cliff to learn; he says what he wants and John sets it.                                |

@@ -263,3 +263,81 @@ fieldset {
   color: var(--color-bg);
   font-weight: 700;
 }
+
+/* ---------- Summary ---------- */
+.summary-controls {
+  margin-bottom: var(--space-md);
+}
+
+/* Weekly / Monthly switch */
+.chip-toggle {
+  padding: var(--space-xs) var(--space-md);
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chip-toggle[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.worth-a-look {
+  border-left: 6px solid var(--color-highlight);
+}
+
+/* Days out / time of day: label, bar, number */
+.count-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.count-rows > li {
+  display: grid;
+  grid-template-columns: 6rem 1fr 2rem;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.count-bar {
+  height: 0.75rem;
+  border-radius: 999px;
+  background: var(--color-bg);
+}
+
+.count-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-primary);
+}
+
+.count-number {
+  text-align: right;
+  font-weight: 700;
+}
+
+/* ---------- Start over (reset) ---------- */
+.danger-zone {
+  border: 2px solid var(--color-accent);
+}
+
+.button.danger {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.reset-steps > li {
+  margin-bottom: var(--space-md);
+}

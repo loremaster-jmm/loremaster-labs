@@ -84,7 +84,10 @@ site, and every pull request gets its own preview link in a comment.
   door) so Cliff can be sent to his own app. `worker/access.js` checks the
   login service's signed pass.
 - Databases are listed in `wrangler.jsonc`; pull request previews get their
-  own preview database so tests never touch real data.
+  own preview database so tests never touch real data. Free Agent has two:
+  responses (Cliff's taps) and backups (weekly copies).
+- A weekly schedule (`triggers` in `wrangler.jsonc`, Sundays 10:00 UTC)
+  runs each project's weekly job through `scheduled()` in `worker/index.js`.
 - Settings that hold emails or login details (`ACCESS_TEAM_DOMAIN`,
   `ACCESS_AUD`, `CLIFF_EMAILS`, `ADMIN_EMAILS`) live in the hosting
   dashboard, never in the repo. `keep_vars` stops deploys from wiping them.
