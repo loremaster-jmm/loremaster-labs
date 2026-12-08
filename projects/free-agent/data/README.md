@@ -34,9 +34,14 @@
 | `hours`         | Per day `["HH:MM", "HH:MM"]` with keys `sun` to `sat`; missing day = closed; `null` = any time      |                                                 |
 | `hoursVerified` | `false` shows "Call ahead to check hours"                                                           |                                                 |
 
-Places were located with the map service on 2026-12-07. Hours marked
-`hoursVerified: true` came from the same lookup; the rest are typical hours to
-confirm before Cliff relies on them.
+Places were located with the map service on 2026-12-07. On 2026-12-08 Claude
+checked every place's phone, website and hours against its official site or
+listing (city pages, museum sites, park pages). Places still marked
+`hoursVerified: false` run by class, show or event times, or had no published
+hours, so the app tells Cliff to call ahead.
+
+Libraries: Cliff only uses the Juniper branch. Other libraries belong in the
+bank only as a specific event with a date and time.
 
 ## Plans (in the starting profile)
 

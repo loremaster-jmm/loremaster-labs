@@ -53,8 +53,17 @@
   All places within 19 miles of home, located on the map service; hours
   are unverified, so the app says "Call ahead".
 
+### Changed
+
+- Idea bank checked place by place against official sites: phones, websites
+  and hours filled in or corrected (30 of 38 places now have confirmed hours;
+  the rest run by class, show or event times and say "call ahead"). Fixes
+  include a dead art museum web address, the diner's phone number, the food
+  bank's volunteer center address and the senior center poker times.
+
 ### Removed
 
+- Cholla and Foothills library ideas: Cliff only uses the Juniper branch.
 - The "Coming soon" placeholder: every Home button now opens a real screen.
 
 ## [0.1.0] - 2026-12-07
