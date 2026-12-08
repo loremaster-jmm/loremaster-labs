@@ -78,9 +78,11 @@ site, and every pull request gets its own preview link in a comment.
 - `scripts/build-site.js` copies only the web files (launcher, `shared/styles/`,
   each project's `apps/` and `data/`) into `dist/`, which is what goes online.
 - `index.html` at the root is the launcher: the site's front page.
-- `worker/index.js` runs only for `/api/` addresses and hands each call to
-  that project's `projects/<name>/worker/` code. `worker/access.js` checks
-  the login service's signed pass on every call.
+- `worker/index.js` runs for `/api/` addresses, handing each call to that
+  project's `projects/<name>/worker/` code, and for the few pages listed in
+  `run_worker_first` (launcher, admin and demo panels, Cliff's app front
+  door) so Cliff can be sent to his own app. `worker/access.js` checks the
+  login service's signed pass.
 - Databases are listed in `wrangler.jsonc`; pull request previews get their
   own preview database so tests never touch real data.
 - Settings that hold emails or login details (`ACCESS_TEAM_DOMAIN`,
