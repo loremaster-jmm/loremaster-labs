@@ -6,30 +6,35 @@
 
 # 02 · Decisions log
 
-| #   | Date       | Decision                                                                   | Why                                                                                             |
-| --- | ---------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| 1   | 2026-12-07 | Two tools: `cliff-app` and `demo-panel` (admin panel later)                | Group by tool; audiences split by which tool you open.                                          |
-| 2   | 2026-12-07 | Plain HTML/CSS/JS modules, hash navigation, no framework                   | No build step, readable by someone with light HTML/JS, loads fast on a phone.                   |
-| 3   | 2026-12-07 | Cliff's taps saved on his phone for v0.1                                   | Lets the app work before hosting and the responses database exist. Moves to the database later. |
-| 4   | 2026-12-07 | Demo mode = same app with `?demo=`, separate storage shelf, frozen clock   | What John sees is exactly what Cliff gets, and demo data can never touch real data.             |
-| 5   | 2026-12-07 | Straight-line distance for now                                             | Needs no online service. Drive distances come with the Map screen.                              |
-| 6   | 2026-12-07 | Things to Do Now checks the place is open now **and** an hour from now     | Suggesting somewhere about to close is no help.                                                 |
-| 7   | 2026-12-07 | Summer heat rule: June to September, 10 AM to 7 PM, no outdoor picks       | Phoenix summers; matches the brief's heat-aware suggestions.                                    |
-| 8   | 2026-12-07 | Unverified hours show "Call ahead to check hours"                          | Honest until each place's hours are confirmed.                                                  |
-| 9   | 2026-12-07 | Not-yet-built screens show "Coming soon" instead of hiding their buttons   | Cliff learns the Home layout once; nothing moves later.                                         |
-| 10  | 2026-12-07 | Ideas order: Draft Day picks first, then nearest; trips last               | Starts with what Cliff already said he liked.                                                   |
-| 11  | 2026-12-07 | "Try it" means "I'm going" and logs an outing                              | Feeds the existing check-in, so trying something new gets a thumbs-up or down.                  |
-| 12  | 2026-12-07 | Choosing "Keep it" on the remove prompt resets that idea's skip count      | It can come around again; he is asked again only after three more skips.                        |
-| 13  | 2026-12-07 | Removed ideas are kept as a retired list, never deleted                    | John can restore them from the admin panel.                                                     |
-| 14  | 2026-12-07 | Map library loads only when the Map screen opens, pinned to version 3.35.2 | Keeps every other screen fast; a pinned version can't change under us.                          |
-| 15  | 2026-12-07 | A list of the same places sits under the map                               | Large print, works without signal, and is easier than tapping small pins.                       |
-| 16  | 2026-12-07 | Map service key is set at deploy (`MAPBOX_TOKEN`), not kept in the repo    | GitHub blocks committed keys; the build writes it into `data/app-config.json` in the site copy. |
-| 17  | 2026-12-07 | Regulars are counted with "I went today" on Activities, with no check-in   | He already knows he likes his gym; asking "would you go again?" every visit would nag.          |
-| 18  | 2026-12-07 | Stats counts every logged outing (Try it + I went today)                   | One simple rule Cliff can trust: if he tapped it, it counts.                                    |
-| 19  | 2026-12-07 | Feedback keeps Cliff's exact words, chip optional, words optional          | One tap is enough; John reads his own words in the admin panel.                                 |
-| 20  | 2026-12-07 | Cliff's taps saved as one JSON object per person, plus 30 days of history  | New features need no database change; any moment in the last month can be restored.             |
-| 21  | 2026-12-07 | Phone copy is written first; the newer copy (phone or database) wins       | Works with no signal; a new phone picks up his taps after sign-in.                              |
-| 22  | 2026-12-07 | Roles come from email lists in the hosting dashboard (cliff, admin)        | Emails stay out of the repo; John can read Cliff's taps for the admin panel.                    |
-| 23  | 2026-12-07 | John's settings are stored apart from Cliff's taps (`shared_data`)         | Cliff's phone and the admin panel never overwrite each other's saves.                           |
-| 24  | 2026-12-07 | Nudges show on Home as "Picked for you", with no name on them              | The card is about the idea; plans stay Cliff's own.                                             |
-| 25  | 2026-12-07 | "Skip the check-in next time" is a time stamp, not an on/off switch        | Each press skips exactly one launch and can't get stuck on.                                     |
+| #   | Date       | Decision                                                                   | Why                                                                                               |
+| --- | ---------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| 1   | 2026-12-07 | Two tools: `cliff-app` and `demo-panel` (admin panel later)                | Group by tool; audiences split by which tool you open.                                            |
+| 2   | 2026-12-07 | Plain HTML/CSS/JS modules, hash navigation, no framework                   | No build step, readable by someone with light HTML/JS, loads fast on a phone.                     |
+| 3   | 2026-12-07 | Cliff's taps saved on his phone for v0.1                                   | Lets the app work before hosting and the responses database exist. Moves to the database later.   |
+| 4   | 2026-12-07 | Demo mode = same app with `?demo=`, separate storage shelf, frozen clock   | What John sees is exactly what Cliff gets, and demo data can never touch real data.               |
+| 5   | 2026-12-07 | Straight-line distance for now                                             | Needs no online service. Drive distances come with the Map screen.                                |
+| 6   | 2026-12-07 | Things to Do Now checks the place is open now **and** an hour from now     | Suggesting somewhere about to close is no help.                                                   |
+| 7   | 2026-12-07 | Summer heat rule: June to September, 10 AM to 7 PM, no outdoor picks       | Phoenix summers; matches the brief's heat-aware suggestions.                                      |
+| 8   | 2026-12-07 | Unverified hours show "Call ahead to check hours"                          | Honest until each place's hours are confirmed.                                                    |
+| 9   | 2026-12-07 | Not-yet-built screens show "Coming soon" instead of hiding their buttons   | Cliff learns the Home layout once; nothing moves later.                                           |
+| 10  | 2026-12-07 | Ideas order: Draft Day picks first, then nearest; trips last               | Starts with what Cliff already said he liked.                                                     |
+| 11  | 2026-12-07 | "Try it" means "I'm going" and logs an outing                              | Feeds the existing check-in, so trying something new gets a thumbs-up or down.                    |
+| 12  | 2026-12-07 | Choosing "Keep it" on the remove prompt resets that idea's skip count      | It can come around again; he is asked again only after three more skips.                          |
+| 13  | 2026-12-07 | Removed ideas are kept as a retired list, never deleted                    | John can restore them from the admin panel.                                                       |
+| 14  | 2026-12-07 | Map library loads only when the Map screen opens, pinned to version 3.35.2 | Keeps every other screen fast; a pinned version can't change under us.                            |
+| 15  | 2026-12-07 | A list of the same places sits under the map                               | Large print, works without signal, and is easier than tapping small pins.                         |
+| 16  | 2026-12-07 | Map service key is set at deploy (`MAPBOX_TOKEN`), not kept in the repo    | GitHub blocks committed keys; the build writes it into `data/app-config.json` in the site copy.   |
+| 17  | 2026-12-07 | Regulars are counted with "I went today" on Activities, with no check-in   | He already knows he likes his gym; asking "would you go again?" every visit would nag.            |
+| 18  | 2026-12-07 | Stats counts every logged outing (Try it + I went today)                   | One simple rule Cliff can trust: if he tapped it, it counts.                                      |
+| 19  | 2026-12-07 | Feedback keeps Cliff's exact words, chip optional, words optional          | One tap is enough; John reads his own words in the admin panel.                                   |
+| 20  | 2026-12-07 | Cliff's taps saved as one JSON object per person, plus 30 days of history  | New features need no database change; any moment in the last month can be restored.               |
+| 21  | 2026-12-07 | Phone copy is written first; the newer copy (phone or database) wins       | Works with no signal; a new phone picks up his taps after sign-in.                                |
+| 22  | 2026-12-07 | Roles come from email lists in the hosting dashboard (cliff, admin)        | Emails stay out of the repo; John can read Cliff's taps for the admin panel.                      |
+| 23  | 2026-12-07 | John's settings are stored apart from Cliff's taps (`shared_data`)         | Cliff's phone and the admin panel never overwrite each other's saves.                             |
+| 24  | 2026-12-07 | Nudges show on Home as "Picked for you", with no name on them              | The card is about the idea; plans stay Cliff's own.                                               |
+| 25  | 2026-12-07 | "Skip the check-in next time" is a time stamp, not an on/off switch        | Each press skips exactly one launch and can't get stuck on.                                       |
+| 32  | 2026-12-08 | Backups go to their own database, weekly, 12 of each kind kept             | Free, automatic, and a reset or mistake in the responses database can't reach them (John's pick). |
+| 33  | 2026-12-08 | Reset needs a copy, a choice, the typed word RESET and two presses         | Hard to do by accident; the server makes its own backup first anyway.                             |
+| 34  | 2026-12-08 | Reset and restore stamp a new "generation" that phones must match          | Stops an old phone copy from quietly undoing a reset or restore.                                  |
+| 35  | 2026-12-08 | Weekly and monthly summaries live in the admin panel, read-only            | More data for John without asking Cliff for anything new.                                         |
+| 36  | 2026-12-08 | John sets plans in the admin panel; Cliff doesn't edit plans on his phone  | Fewer screens for Cliff to learn; he says what he wants and John sets it.                         |

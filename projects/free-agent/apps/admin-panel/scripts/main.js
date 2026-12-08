@@ -17,8 +17,10 @@ import * as feedback from "./sections/feedback.js";
 import * as ideas from "./sections/ideas.js";
 import * as updates from "./sections/updates.js";
 import * as tools from "./sections/tools.js";
+import * as summary from "./sections/summary.js";
+import * as plans from "./sections/plans.js";
 
-const SECTIONS = { overview, feedback, ideas, updates, tools };
+const SECTIONS = { overview, summary, feedback, plans, ideas, updates, tools };
 
 const statusLine = document.getElementById("admin-status");
 const panel = document.getElementById("panel");
@@ -90,6 +92,17 @@ async function start() {
       renderSection(ctx);
     },
     rerender: () => renderSection(ctx),
+    showSaved,
+    // After a reset or restore: fetch everything again so every section is current.
+    async reload() {
+      const fresh = await backend.load();
+      Object.assign(ctx, {
+        state: fresh.state,
+        stateUpdatedAt: fresh.stateUpdatedAt,
+        shared: fresh.shared,
+      });
+      renderSection(ctx);
+    },
   };
 
   statusLine.textContent = backend.isDemo

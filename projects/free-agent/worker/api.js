@@ -9,6 +9,17 @@
     GET /api/free-agent/shared  John's settings that Cliff's app follows
     PUT /api/free-agent/shared  save John's settings (admin only, body: { shared })
     GET /api/free-agent/export  everything, as one download (admin only)
+    GET  /api/free-agent/backups      list of backups (admin only)
+    POST /api/free-agent/backups      back up now (admin only)
+    GET  /api/free-agent/backups/<id> one backup, as a download (admin only)
+    POST /api/free-agent/restore      put a backup back (admin only;
+                                      body: { id } or { backup: {...} })
+    POST /api/free-agent/reset        start over (admin only; body:
+                                      { confirm: "RESET", taps, settings })
+  Resets and restores: both make a backup first, then give Cliff's taps a
+  new "generation" stamp. His phone sees the new stamp on its next launch
+  and takes the database's copy instead of its own (see cliff-app sync.js);
+  a phone still holding the old generation can't save over it (409).
   Who may do what:
     cliff  reads and saves his own taps
     admin  (John) reads and saves Cliff's taps, for the admin panel
@@ -19,6 +30,7 @@
 
 import { checkSignIn, emailList } from "../../../worker/access.js";
 import { jsonResponse } from "../../../worker/responses.js";
+import { makeBackup, listBackups, readBackup } from "./backups.js";
 
 // Why a cap: a phone's whole state is a few KB; anything huge is a mistake.
 const MAX_STATE_BYTES = 256 * 1024;
@@ -63,6 +75,16 @@ async function saveState(db, request, role) {
   const { value: state, error } = await readObject(request, "state");
   if (error) return error;
 
+  // A phone that missed a reset or restore must not save over it.
+  const current = (await readState(db)).state;
+  if (current?.generation && state.generation !== current.generation) {
+    return jsonResponse({ error: "Out of date", generation: current.generation }, 409);
+  }
+  return jsonResponse(await writeState(db, state, role));
+}
+
+/** Save a state as the latest, plus a history row. */
+async function writeState(db, state, role) {
   const now = new Date().toISOString();
   const cutoff = new Date(Date.now() - HISTORY_DAYS * 24 * 60 * 60 * 1000).toISOString();
   const json = JSON.stringify(state);
@@ -81,7 +103,7 @@ async function saveState(db, request, role) {
       .bind(PERSON, json, now, role),
     db.prepare("DELETE FROM state_history WHERE person = ? AND saved_at < ?").bind(PERSON, cutoff),
   ]);
-  return jsonResponse({ updatedAt: now });
+  return { updatedAt: now };
 }
 
 // ---------- John's shared settings ----------
@@ -98,6 +120,10 @@ async function readShared(db) {
 async function saveShared(db, request) {
   const { value: shared, error } = await readObject(request, "shared");
   if (error) return error;
+  return jsonResponse(await writeShared(db, shared));
+}
+
+async function writeShared(db, shared) {
   const now = new Date().toISOString();
   await db
     .prepare(
@@ -106,7 +132,63 @@ async function saveShared(db, request) {
     )
     .bind(PROJECT, JSON.stringify(shared), now)
     .run();
-  return jsonResponse({ updatedAt: now });
+  return { updatedAt: now };
+}
+
+// ---------- Reset and restore ----------
+
+/**
+ * Start over. Body: { confirm: "RESET", taps: true|false, settings: true|false }.
+ * Why the typed word: the panel asks several times, and the server checks
+ * again, so no stray click or script can wipe anything.
+ */
+async function resetData(env, request) {
+  const body = await request.json().catch(() => null);
+  if (body?.confirm !== "RESET") return jsonResponse({ error: 'Send confirm: "RESET"' }, 400);
+  if (!body.taps && !body.settings) return jsonResponse({ error: "Nothing chosen" }, 400);
+  const backup = await makeBackup(env, "before-reset");
+  const generation = new Date().toISOString();
+  if (body.taps) await writeState(env.RESPONSES_DB, { generation, savedAt: generation }, "admin");
+  if (body.settings) await writeShared(env.RESPONSES_DB, {});
+  return jsonResponse({ backup, generation });
+}
+
+/**
+ * Put a backup back. Body: { id } for a saved backup, or { backup } for a
+ * downloaded file (an export or a backup download).
+ */
+async function restoreData(env, request) {
+  const body = await request.json().catch(() => null);
+  let source = null;
+  if (body?.id) source = await readBackup(env, Number(body.id));
+  else if (body?.backup && typeof body.backup === "object") source = fromFile(body.backup);
+  if (!source) return jsonResponse({ error: "Backup not found" }, 404);
+  if (!source.state && !source.shared) return jsonResponse({ error: "Backup is empty" }, 400);
+
+  const backup = await makeBackup(env, "before-restore");
+  const generation = new Date().toISOString();
+  if (source.state) {
+    await writeState(
+      env.RESPONSES_DB,
+      { ...source.state, generation, savedAt: generation },
+      "admin",
+    );
+  }
+  if (source.shared) await writeShared(env.RESPONSES_DB, source.shared);
+  return jsonResponse({
+    backup,
+    generation,
+    restored: { taps: !!source.state, settings: !!source.shared },
+  });
+}
+
+/** Accept either a backup download or an "everything" export file. */
+function fromFile(file) {
+  // Export files nest things: { current: { state }, shared: { shared } }
+  const state = file.state ?? file.current?.state ?? null;
+  const shared = file.shared?.shared !== undefined ? file.shared.shared : (file.shared ?? null);
+  const isObject = (value) => value && typeof value === "object" && !Array.isArray(value);
+  return { state: isObject(state) ? state : null, shared: isObject(shared) ? shared : null };
 }
 
 /** One file with everything: latest taps, 30 days of history, John's settings. */
@@ -136,7 +218,34 @@ export async function handleFreeAgentApi(request, env, url) {
   if (!role) return jsonResponse({ error: "Not on the list" }, 403);
   if (!env.RESPONSES_DB) return jsonResponse({ error: "No database connected" }, 503);
 
-  const route = `${request.method} ${url.pathname.replace(/\/$/, "")}`;
+  const path = url.pathname.replace(/\/$/, "");
+  const route = `${request.method} ${path}`;
+
+  // Backups, reset and restore: admin only, and they need the backups database.
+  const backupMatch = path.match(/^\/api\/free-agent\/backups\/(\d+)$/);
+  const adminTools = [
+    "GET /api/free-agent/backups",
+    "POST /api/free-agent/backups",
+    "POST /api/free-agent/reset",
+    "POST /api/free-agent/restore",
+  ];
+  if (adminTools.includes(route) || (backupMatch && request.method === "GET")) {
+    if (role !== "admin") return jsonResponse({ error: "Admin only" }, 403);
+    if (!env.BACKUPS_DB) return jsonResponse({ error: "No backups database connected" }, 503);
+    if (backupMatch) {
+      const backup = await readBackup(env, Number(backupMatch[1]));
+      return backup ? jsonResponse(backup) : jsonResponse({ error: "Not found" }, 404);
+    }
+    if (route === "GET /api/free-agent/backups") {
+      return jsonResponse({ backups: await listBackups(env) });
+    }
+    if (route === "POST /api/free-agent/backups") {
+      return jsonResponse({ backup: await makeBackup(env, "manual") });
+    }
+    if (route === "POST /api/free-agent/reset") return resetData(env, request);
+    return restoreData(env, request);
+  }
+
   switch (route) {
     case "GET /api/free-agent/me":
       return jsonResponse({ role });

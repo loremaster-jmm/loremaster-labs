@@ -104,6 +104,9 @@ descriptive name on the left.
 | ---------------------------------------- | -------------------------- | ----------------------------------------------- |
 | hosting                                  | Cloudflare Pages / Workers | Serves the apps and runs small server functions |
 | responses database                       | Cloudflare D1 (SQLite)     | Stores every tap Cliff makes                    |
+| backups database                         | Cloudflare D1 (SQLite)     | Weekly copies, kept apart from the responses    |
+| restore points (30 days)                 | Cloudflare D1 Time Travel  | Rewind a database to any minute, last 30 days   |
+| hosting schedule                         | Cloudflare Cron Triggers   | Runs the weekly backup (Sundays 3 AM Phoenix)   |
 | login service                            | Cloudflare Access          | Sign-in in front of the site (free tier)        |
 | map service                              | Mapbox                     | In-app map, address lookup, drive distances     |
 | code home                                | GitHub                     | Stores code, history and pull requests          |

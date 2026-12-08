@@ -8,6 +8,10 @@
       database a moment later (several quick taps become one send).
     - No signal or not signed in: the phone copy keeps working, and anything
       unsent goes up on the next save, when signal returns, or next launch.
+    - After John resets or restores (a new "generation" on the server), the
+      database copy always wins, and the phone's old copy is set aside. If
+      the app was open during the reset, the server refuses the phone's
+      next save (409) and the app reloads to pick up the new copy.
   Never used in demo mode: demo taps stay on the demo shelf only.
 */
 
@@ -65,7 +69,14 @@ export async function pullOnStart(localState, store) {
       return localState;
     }
     const { state: serverState } = await response.json();
-    const winner = serverState ? newer(localState, serverState) : localState;
+    // A reset or restore since this phone last synced: the server's copy wins.
+    const replaced = serverState?.generation && serverState.generation !== localState.generation;
+    if (replaced) store.set("before-reset", localState);
+    const winner = replaced
+      ? serverState
+      : serverState
+        ? newer(localState, serverState)
+        : localState;
     if (winner === localState) {
       // The phone is ahead (or the database is empty): send the phone copy up.
       await pushNow(localState, store);
@@ -87,6 +98,15 @@ async function pushNow(state, store) {
     if (response.ok) {
       store.set("unsent", false);
       status = "synced";
+      return;
+    }
+    if (response.status === 409) {
+      // John reset or restored while the app was open: start fresh from the
+      // server's copy. Why reload: every screen then sees the new taps.
+      store.set("unsent", false);
+      store.set("before-reset", state);
+      store.set("state", { generation: "pending-reload" });
+      location.reload();
       return;
     }
     status = response.status === 401 || response.status === 403 ? "phone-only" : "pending";

@@ -37,7 +37,9 @@
   // private emails); keep them when a deploy runs instead of wiping them.
   "keep_vars": true,
 
-  // Free Agent's responses database (Cliff's saved taps)
+  // Free Agent's databases: responses (Cliff's saved taps) and backups
+  // (weekly copies, kept apart so a reset or a mistake in the responses
+  // database can never touch them; see projects/free-agent/worker/backups.js)
   "d1_databases": [
     {
       "binding": "RESPONSES_DB",
@@ -45,7 +47,18 @@
       "database_id": "cb7b5ace-d11a-42ef-b70d-6be35f2f696e",
       "migrations_dir": "projects/free-agent/database/migrations",
     },
+    {
+      "binding": "BACKUPS_DB",
+      "database_name": "free-agent-backups",
+      "database_id": "be32a2fc-c794-4ba0-8f13-5dbbfb43c3ab",
+      "migrations_dir": "projects/free-agent/database/backups-migrations",
+    },
   ],
+
+  // Weekly jobs: Sundays 10:00 UTC, which is 3 AM in Phoenix (no clock changes there)
+  "triggers": {
+    "crons": ["0 10 * * SUN"],
+  },
 
   // A preview link for every pull request. Settings above apply to previews
   // too, except databases: previews get their own copy so a test can never
@@ -57,6 +70,12 @@
         "database_name": "free-agent-responses-preview",
         "database_id": "851b2c39-29f5-47e5-a26a-1639c2aeb5b6",
         "migrations_dir": "projects/free-agent/database/migrations",
+      },
+      {
+        "binding": "BACKUPS_DB",
+        "database_name": "free-agent-backups-preview",
+        "database_id": "8a06c8f3-bb68-4ff0-93f6-c3191513c582",
+        "migrations_dir": "projects/free-agent/database/backups-migrations",
       },
     ],
   },

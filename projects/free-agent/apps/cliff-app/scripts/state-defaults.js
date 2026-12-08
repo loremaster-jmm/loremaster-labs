@@ -29,6 +29,9 @@ export const DEFAULT_STATE = {
   // When this copy was last saved (real time, ISO). Decides which copy wins
   // when the phone and the database differ.
   savedAt: null,
+  // Set by the server when John resets or restores. A different stamp on
+  // the server means "throw away the phone copy and use mine" (sync.js).
+  generation: null,
   settings: { theme: "match", textSize: "large", mapApp: "google" },
 };
 
