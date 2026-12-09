@@ -26,7 +26,7 @@ const PROJECT_APIS = {
 };
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const [, area, project] = url.pathname.split("/");
     if (area !== "api") {
@@ -41,7 +41,7 @@ export default {
     const handler = PROJECT_APIS[project];
     if (!handler) return jsonResponse({ error: "Not found" }, 404);
     try {
-      return await handler(request, env, url);
+      return await handler(request, env, url, ctx);
     } catch (error) {
       // Why a plain message: details go to the hosting logs, not to the phone.
       console.error(error);

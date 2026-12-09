@@ -51,3 +51,6 @@
 | 41  | 2026-12-08 | Help is an "i" info tip that starts open, then collapses                   | Explains each screen once without nagging; John can reopen all tips.                                     |
 | 42  | 2026-12-08 | Map list sorted nearest first; one finger scrolls, two move the map        | Cliff's request; the map never traps scrolling.                                                          |
 | 43  | 2026-12-08 | Pop-overs open near the top of the screen with no big photo                | Always fully in view; photos are a later, low-priority add.                                              |
+| 44  | 2026-12-09 | Each feedback note is emailed to John once, from the server                | Arrives even if he isn't checking the panel; the log stops repeats after offline saves.                  |
+| 45  | 2026-12-09 | Email goes through the email service's free plan, not the hosting's own    | The hosting's own email needs a domain of ours; until then the free plan can mail the account owner.     |
+| 46  | 2026-12-09 | Only notes over 1,000 characters get an AI summary, kept beside his words  | John's rule: short notes are quicker read as is; his exact words always stay the source of truth.        |

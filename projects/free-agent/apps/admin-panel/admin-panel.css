@@ -177,6 +177,15 @@ blockquote {
   font-size: 1.1rem;
 }
 
+/* Feedback: AI summary box, shown above Cliff's exact words */
+.feedback-summary {
+  margin: var(--space-sm) 0;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 8px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+
 /* ---------- Forms ---------- */
 .stack {
   display: flex;

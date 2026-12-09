@@ -16,6 +16,14 @@
                                       body: { id } or { backup: {...} })
     POST /api/free-agent/reset        start over (admin only; body:
                                       { confirm: "RESET", taps, settings })
+    GET  /api/free-agent/feedback-log      every feedback note the server has
+                                           seen, with email status and summary
+                                           (admin only)
+    POST /api/free-agent/feedback-summary  make or remake one note's summary
+                                           (admin only; body: { note })
+  New feedback: when Cliff's save holds notes his last save didn't, John
+  is emailed and long notes get a summary (see feedback-mail.js). This runs
+  after the reply, so his phone never waits for it.
   Resets and restores: both make a backup first, then give Cliff's taps a
   new "generation" stamp. His phone sees the new stamp on its next launch
   and takes the database's copy instead of its own (see cliff-app sync.js);
@@ -31,6 +39,7 @@
 import { checkSignIn, emailList } from "../../../worker/access.js";
 import { jsonResponse } from "../../../worker/responses.js";
 import { makeBackup, listBackups, readBackup } from "./backups.js";
+import { handleNewFeedback, readFeedbackLog, summarizeOne } from "./feedback-mail.js";
 
 // Why a cap: a phone's whole state is a few KB; anything huge is a mistake.
 const MAX_STATE_BYTES = 256 * 1024;
@@ -71,7 +80,8 @@ async function readObject(request, field) {
   return { value };
 }
 
-async function saveState(db, request, role) {
+async function saveState(env, ctx, request, role, origin) {
+  const db = env.RESPONSES_DB;
   const { value: state, error } = await readObject(request, "state");
   if (error) return error;
 
@@ -80,7 +90,12 @@ async function saveState(db, request, role) {
   if (current?.generation && state.generation !== current.generation) {
     return jsonResponse({ error: "Out of date", generation: current.generation }, 409);
   }
-  return jsonResponse(await writeState(db, state, role));
+  const saved = await writeState(db, state, role);
+  // Why only Cliff's saves: John's panel or a restore may carry old notes back in.
+  if (role === "cliff") {
+    ctx.waitUntil(handleNewFeedback(env, current, state, origin).catch(console.error));
+  }
+  return jsonResponse(saved);
 }
 
 /** Save a state as the latest, plus a history row. */
@@ -191,7 +206,7 @@ function fromFile(file) {
   return { state: isObject(state) ? state : null, shared: isObject(shared) ? shared : null };
 }
 
-/** One file with everything: latest taps, 30 days of history, John's settings. */
+/** One file with everything: latest taps, 30 days of history, John's settings, feedback log. */
 async function exportAll(db) {
   const { results } = await db
     .prepare(
@@ -203,6 +218,7 @@ async function exportAll(db) {
     exportedAt: new Date().toISOString(),
     current: await readState(db),
     shared: await readShared(db),
+    feedbackLog: await readFeedbackLog(db),
     history: results.map((row) => ({
       savedAt: row.saved_at,
       savedBy: row.saved_by,
@@ -211,7 +227,7 @@ async function exportAll(db) {
   });
 }
 
-export async function handleFreeAgentApi(request, env, url) {
+export async function handleFreeAgentApi(request, env, url, ctx) {
   const { email, reason } = await checkSignIn(request, env);
   if (!email) return jsonResponse({ error: "Not signed in", reason }, 401);
   const role = roleFor(email, env);
@@ -252,7 +268,7 @@ export async function handleFreeAgentApi(request, env, url) {
     case "GET /api/free-agent/state":
       return jsonResponse(await readState(env.RESPONSES_DB));
     case "PUT /api/free-agent/state":
-      return saveState(env.RESPONSES_DB, request, role);
+      return saveState(env, ctx, request, role, url.origin);
     case "GET /api/free-agent/shared":
       return jsonResponse(await readShared(env.RESPONSES_DB));
     case "PUT /api/free-agent/shared":
@@ -261,6 +277,15 @@ export async function handleFreeAgentApi(request, env, url) {
     case "GET /api/free-agent/export":
       if (role !== "admin") return jsonResponse({ error: "Admin only" }, 403);
       return exportAll(env.RESPONSES_DB);
+    case "GET /api/free-agent/feedback-log":
+      if (role !== "admin") return jsonResponse({ error: "Admin only" }, 403);
+      return jsonResponse({ notes: await readFeedbackLog(env.RESPONSES_DB) });
+    case "POST /api/free-agent/feedback-summary": {
+      if (role !== "admin") return jsonResponse({ error: "Admin only" }, 403);
+      const body = await request.json().catch(() => null);
+      const result = await summarizeOne(env, body?.note);
+      return jsonResponse(result, result.summary ? 200 : 400);
+    }
     default:
       return jsonResponse({ error: "Not found" }, 404);
   }

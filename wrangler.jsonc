@@ -67,6 +67,10 @@
     },
   ],
 
+  // AI service: writes summaries of Cliff's long feedback notes
+  // (projects/free-agent/worker/feedback-mail.js). Free daily allowance.
+  "ai": { "binding": "AI" },
+
   // Weekly jobs: Sundays 10:00 UTC, which is 3 AM in Phoenix (no clock changes there)
   "triggers": {
     "crons": ["0 10 * * SUN"],
