@@ -8,6 +8,16 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Feedback: the small Talk button is now a big, full-width "Tap to talk"
+  button with a microphone icon (Home tile style), filled while listening.
+  It keeps listening through pauses until he taps it again. If the phone has
+  no speech-to-text or blocks it (common on iPhone home-screen apps), the
+  same button opens the keyboard and says to tap its mic key.
+
+## [0.4.0] - 2026-12-08
+
 ### Added
 
 - New look for Cliff's app, "Game Day": bold big type, a header with a Home

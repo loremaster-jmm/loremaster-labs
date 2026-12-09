@@ -324,6 +324,88 @@ ol {
   font: inherit;
 }
 
+/* The big talk button: Home's tile style, stretched full width so it is
+   obvious that tapping it turns the microphone on */
+.talk-button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  min-height: 5.25rem;
+  margin-bottom: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--tile-radius);
+  border: var(--tile-border);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-family: var(--font-label);
+  text-align: left;
+  cursor: pointer;
+}
+
+.talk-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.talk-icon .icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.talk-words {
+  display: grid;
+  gap: 2px;
+}
+
+.talk-label {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: var(--label-spacing);
+  line-height: 1.1;
+}
+
+.talk-hint {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted, var(--color-text));
+}
+
+/* While listening: filled, so it is plain the mic is on */
+.talk-button[aria-pressed="true"] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.talk-button[aria-pressed="true"] .talk-hint {
+  color: var(--color-on-accent);
+}
+
+.talk-button[aria-pressed="true"] .talk-icon {
+  background: var(--color-on-accent);
+  color: var(--color-accent);
+  animation: talk-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes talk-pulse {
+  50% {
+    box-shadow: 0 0 0 0.5rem rgb(255 255 255 / 35%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .talk-button[aria-pressed="true"] .talk-icon {
+    animation: none;
+  }
+}
+
 /* Why full width: Send is the one thing to tap on this screen */
 .send-button {
   width: 100%;
