@@ -156,7 +156,8 @@ function placeList(ctx, places) {
   const sort = SORTS.find((entry) => entry.id === filters.sort);
   const heading = `
     <h2 class="section-title">${sort.title} <span class="muted">${places.length} ${places.length === 1 ? "place" : "places"}</span></h2>
-    ${sortChips()}`;
+    ${sortChips()}
+    <p class="estimate-note muted">Drive times are typical estimates from home.</p>`;
   if (places.length === 0) {
     const hint =
       filters.sort === "open"
