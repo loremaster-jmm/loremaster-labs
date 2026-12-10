@@ -10,6 +10,24 @@
 
 ### Added
 
+- Calendar overhaul (designed with John in the calendar studio, 2026-12-10):
+  - Three views with the same buttons always on top: Today, Week, Month.
+    The Calendar always opens on Today.
+  - Today: hanging labels (Morning, Midday, Afternoon, Evening) with a thin
+    line between labels and plans, and a 0/3 to 3/3 count instead of hours.
+    Any part of the day with room shows one "+ Add" button with three picks
+    that fit that time (same rules as Things to Do Now, at least one new).
+  - At most 3 plans per part of the day. Busy days squeeze automatically:
+    tighter rows, counts on Week tiles, numbers on the Month calendar.
+  - Week: seven big day tiles. Month: "Grid" (big day blocks sized to fill
+    the screen, the default) or "Calendar" (weeks in rows); remembered.
+  - Notes: any number on a whole day or on one plan (500 characters each),
+    with the big Tap to talk button.
+  - "How did today go?": once a part of today is over, he taps what he made
+    it to. That is what Stats counts; skipped plans just aren't counted.
+  - Plans can repeat every week ("Every week on this day").
+  - John's plans glow gold (gently) until Cliff opens them once.
+  - Add to Calendar greys out a full part of the day ("Full, 3/3").
 - Feedback emails: each note Cliff sends (chip and/or words) is emailed to
   John with his exact words. Sent by the server after his phone's save, so
   he never waits; each note is emailed once (new `feedback_log` table,
@@ -23,6 +41,11 @@
   includes the feedback log. Demo "busy month" has a long note to try it.
 
 ### Changed
+
+- Calendar plans no longer turn into outings on their own; the recap card
+  records them instead.
+- The Tap to talk button moved into its own component
+  (`scripts/components/talk-button.js`), shared by Feedback and notes.
 
 - Feedback: the small Talk button is now a big, full-width "Tap to talk"
   button with a microphone icon (Home tile style), filled while listening.

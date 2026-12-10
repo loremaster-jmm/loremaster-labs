@@ -1,6 +1,19 @@
 {
   "notes": [
     {
+      "id": "v0-5",
+      "date": "2026-12-10",
+      "title": "New: a bigger, simpler Calendar",
+      "body": [
+        "Three buttons at the top of the Calendar: Today, Week and Month.",
+        "Each part of the day shows how full it is, like 1/3. Up to 3 plans fit.",
+        "Tap + Add for three ideas that fit that time.",
+        "Add notes to any day or plan. Tap to talk, or type.",
+        "At the end of a part of the day: tap what you made it to. It counts on Stats.",
+        "Plans from John glow gold until you open them."
+      ]
+    },
+    {
       "id": "v0-4",
       "date": "2026-12-08",
       "title": "New: a fresh look and a Calendar",
