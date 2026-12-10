@@ -254,37 +254,46 @@ ol {
   line-height: 1;
 }
 
-/* Why big pins: easy to hit with one thumb (44px touch area around a 22px dot) */
+/* Icon pins: a white picture of what the place is, on its kind's color.
+   Why 40px with a white ring: easy to hit with one thumb and easy to
+   tell apart from the map underneath. */
 .map-pin {
-  width: 22px;
-  height: 22px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
   padding: 0;
   border-radius: 50%;
   border: 3px solid #ffffff;
-  box-shadow:
-    0 0 0 11px transparent,
-    0 1px 4px rgb(0 0 0 / 40%);
+  color: #ffffff;
+  box-shadow: 0 1px 5px rgb(0 0 0 / 45%);
   cursor: pointer;
 }
 
-.map-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-md);
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  margin: var(--space-sm) 0 var(--space-md);
+.map-pin .icon {
+  width: 20px;
+  height: 20px;
 }
 
-.map-legend i,
-.place-dot {
-  display: inline-block;
-  width: 0.9em;
-  height: 0.9em;
-  border-radius: 50%;
-  margin-right: var(--space-xs);
-  vertical-align: middle;
+/* The same round kind icon, smaller, on list rows and chips */
+.kind-icon {
+  display: inline-grid;
+  place-items: center;
   flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: #ffffff;
+}
+
+.kind-icon .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.chip.has-icon {
+  gap: var(--space-xs);
+  padding-left: var(--space-xs);
 }
 
 /* ---------- Feedback ---------- */
