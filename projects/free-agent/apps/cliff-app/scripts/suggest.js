@@ -1,7 +1,7 @@
 /*
   scripts/suggest.js
-  What this file is: the brains behind Things to Do Now and the Loose tab's
-  "tap for an idea".
+  What this file is: the brains behind Things to Do Now and the Calendar's
+  "+ Add" picks.
   What it does: looks at Cliff's activities and the idea bank, keeps only
   what makes sense right now, and picks a short list.
 
@@ -132,13 +132,22 @@ export function pickThingsToDo({ activities, ideas, profile, state, date }) {
 }
 
 /**
- * One idea for an open block in the Loose tab (for example, Thursday midday).
- * Uses a sample time in the middle of the block.
+ * Three picks for one part of one day, for the Calendar's "+ Add".
+ * Same rules as Things to Do Now (in range, in season, open, not too hot),
+ * checked at a sample time in the middle of that part of the day.
+ * At least one pick is something new whenever a new idea fits.
+ * @param skipIds  places already planned that day (not suggested again)
  */
-export function ideaForBlock({ ideas, activities, profile, state, date, block }) {
+export function picksForSlot({ ideas, activities, profile, state, date, block, skipIds = [] }) {
   const sample = new Date(date);
   sample.setHours(block.sampleHour, 0, 0, 0);
-  const picks = pickThingsToDo({ activities, ideas, profile, state, date: sample });
-  // Prefer something new in an open block; fall back to whatever fits.
-  return picks.find((pick) => pick.reason === "new") ?? picks[0] ?? null;
+  const notPlanned = (item) => !skipIds.includes(item.id);
+  const picks = pickThingsToDo({
+    activities: activities.filter(notPlanned),
+    ideas: ideas.filter(notPlanned),
+    profile,
+    state,
+    date: sample,
+  });
+  return picks;
 }

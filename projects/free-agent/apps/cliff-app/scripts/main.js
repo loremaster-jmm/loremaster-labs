@@ -5,8 +5,7 @@
     1. Works out whether this is real use or a demo (demo=... in the address).
     2. Loads the data files and Cliff's saved taps (phone copy, then the
        responses database when he is signed in; see sync.js).
-    3. Applies John's settings and Cliff's regulars (shared.js, regulars.js),
-       and turns Calendar plans whose time has passed into outings.
+    3. Applies John's settings and Cliff's regulars (shared.js, regulars.js).
     4. Shows the right screen for the address (#home, #calendar ...) and
        redraws it whenever something changes.
     5. Keeps a copy of the app on the phone so it opens with no signal
@@ -20,7 +19,6 @@ import { loadAppData } from "./data.js";
 import { pullOnStart, schedulePush, retryWhenOnline } from "./sync.js";
 import { loadShared, applySharedToData, applySharedToState } from "./shared.js";
 import { applyRegulars } from "./regulars.js";
-import { logPastPlans } from "./calendar.js";
 import { installIcons } from "./components/icons.js";
 import { closePopover } from "./components/place-card.js";
 import * as home from "./screens/home.js";
@@ -139,7 +137,6 @@ async function start() {
   const checkInAllowed = state.launchCount > 1 && !state.suppressCheckInOnce && !johnSkippedCheckIn;
   state.suppressCheckInOnce = false;
   applyRegulars(data, state, shared);
-  logPastPlans(state);
 
   const root = document.getElementById("screen");
   const ctx = {
@@ -164,6 +161,8 @@ async function start() {
   ctx.applySettings();
   window.addEventListener("hashchange", () => {
     closePopover();
+    // Why: a screen can reset itself when Cliff arrives (the Calendar always opens on Today)
+    currentScreen()?.onEnter?.(ctx);
     renderCurrent(ctx, root);
     window.scrollTo(0, 0);
   });
@@ -192,9 +191,13 @@ function applySettings(settings) {
   html.dataset.textSize = settings.textSize;
 }
 
-function renderCurrent(ctx, root) {
+function currentScreen() {
   const screenId = location.hash.replace("#", "") || "home";
-  const screen = SCREENS[screenId] ?? home;
+  return SCREENS[screenId] ?? home;
+}
+
+function renderCurrent(ctx, root) {
+  const screen = currentScreen();
   root.innerHTML = screen.render(ctx);
   screen.bind?.(ctx, root);
   // Why: move focus to the new screen so screen readers announce it.

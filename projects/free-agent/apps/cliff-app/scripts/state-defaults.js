@@ -27,8 +27,15 @@ export const DEFAULT_STATE = {
   // Monthly "pick one" answers: [{ month: "2026-11", activityId | null, at }]
   monthlyPicks: [],
   // Plans Cliff added with "Add to Calendar":
-  // [{ id, activityId, date: "2026-12-10", block, addedAt, logged? }]
+  // [{ id, activityId, date: "2026-12-10", block, addedAt, repeat?: "weekly",
+  //    skipDates?: [...] }]  (older plans may also carry logged: true)
   planned: [],
+  // Calendar notes, day or plan: [{ id, date, entryKey | null, text, at }]
+  calendarNotes: [],
+  // John's plans Cliff has opened at least once (their gold glow stops): { key: true }
+  seenJohnPlans: {},
+  // Days whose "How did today go?" card he closed with Done: { "2026-12-10": true }
+  recapDone: {},
   // Info tips he closed: { calendar: true, ... }. John can reopen them all
   // from the admin panel (resetTipsAt in shared.js).
   tipsClosed: {},
@@ -52,6 +59,8 @@ export const DEFAULT_STATE = {
     mapApp: "google",
     distanceMiles: 25,
     sounds: true,
+    // This Month's style: "grid" (big day blocks, default) or "calendar" (weeks in rows)
+    monthStyle: "grid",
   },
 };
 
