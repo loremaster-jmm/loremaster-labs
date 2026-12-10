@@ -1502,3 +1502,141 @@ body.has-popover {
 :root[data-skin="classic"] .pinned-bar-button {
   padding-bottom: 0;
 }
+
+/* ---------- "Open till 8 PM" badge ----------
+   Green-ish teal = open, orange = closes within the hour, grey = closed.
+   Why outlined, not filled: the same colors read well in light and dark. */
+.open-badge {
+  display: inline-block;
+  /* Why: inside a column layout it would stretch to full width */
+  align-self: flex-start;
+  width: fit-content;
+  margin: var(--space-xs) 0;
+  padding: 0.05em 0.6em;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-label);
+  font-weight: 700;
+  letter-spacing: var(--label-spacing);
+  white-space: nowrap;
+}
+.open-badge.is-open {
+  color: var(--color-primary);
+}
+.open-badge.is-soon {
+  color: var(--color-accent);
+}
+.open-badge.is-closed {
+  color: var(--color-text-muted);
+  border-style: dashed;
+}
+.list-row small .open-badge {
+  font-size: var(--text-sm);
+}
+
+/* ---------- Weather line (Home's Today card, Calendar's Today) ---------- */
+.weather-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0 0 var(--space-sm);
+}
+.weather-line > .icon {
+  flex: none;
+  color: var(--color-highlight);
+}
+.weather-line b {
+  display: block;
+}
+.weather-line small {
+  display: block;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Sports talk of the day (Home) ---------- */
+.sports-talk-q {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.sports-talk-a {
+  margin: var(--space-sm) 0 0;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* ---------- Road trip countdown (Home) ---------- */
+.trip-card {
+  border: 3px solid var(--color-highlight);
+}
+.trip-name {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  min-height: var(--tap-min);
+}
+.trip-count {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-label);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+.trip-count small {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+.packing summary {
+  min-height: var(--tap-min);
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+.packing-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.packing-row[aria-pressed="true"] .repeat-box {
+  background: var(--color-primary);
+}
+/* The tick: a rotated corner drawn in CSS, so no icon is needed */
+.packing-row[aria-pressed="true"] .repeat-box::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.9rem;
+  margin-top: -0.2rem;
+  border: solid var(--color-on-primary);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+.packing-row[aria-pressed="true"] {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}

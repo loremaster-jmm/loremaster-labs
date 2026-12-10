@@ -62,3 +62,10 @@
 | 52  | 2026-12-10 | Unlimited notes on any day or plan, 500 characters each, with Tap to talk   | John: a talk button beside every big text box.                                                           |
 | 53  | 2026-12-10 | John's plans glow gold until Cliff opens them once                          | Eye-catching without blinking forever; off when the phone asks for less motion.                          |
 | 54  | 2026-12-10 | Plans can repeat every week; any-day plans (gym) don't shade Week/Month     | Repeat saves re-adding; standing any-day plans would make every day look busy.                           |
+| 55  | 2026-12-10 | Drive minutes are stored per place, worked out once from home               | Works offline and costs nothing per tap; miles stay as the fallback.                                     |
+| 56  | 2026-12-10 | Open-now badge only for checked hours                                       | An unchecked badge could send him to a closed door; those say Call ahead.                                |
+| 57  | 2026-12-10 | Undo after changes instead of "Are you sure?"                               | Takes the fear out of a wrong tap without adding a step to every tap.                                    |
+| 58  | 2026-12-10 | Sky colors on the Game Day masthead only                                    | A quiet touch of life; Classic stays calm; text contrast checked.                                        |
+| 59  | 2026-12-10 | Weather from the free public forecast, cached an hour                       | No account or key; nothing depends on it, so offline just hides it.                                      |
+| 60  | 2026-12-10 | Sports talk is one fixed list in the repo                                   | Accurate, checkable answers; John or Claude edit the file.                                               |
+| 61  | 2026-12-10 | Quiet-week flag and view-only peek live on John's side                      | Cliff never sees a "you haven't gone out" message; peek saves nothing.                                   |

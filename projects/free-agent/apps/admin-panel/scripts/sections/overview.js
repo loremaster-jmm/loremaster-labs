@@ -1,9 +1,10 @@
 /*
   scripts/sections/overview.js
   What this file is: the Overview section, "how is Cliff doing?".
-  What it shows: when the app was last used, outings this month and last,
-  his most-visited places, thumbs up and down, saved and removed ideas,
-  and the ideas he keeps skipping.
+  What it shows: a "Quiet week" flag when he hasn't been out in a while,
+  a button to see his app exactly as he does (view only), when the app was
+  last used, outings this month and last, his most-visited places, thumbs
+  up and down, saved and removed ideas, and the ideas he keeps skipping.
 */
 
 import { escapeHtml } from "../../../cliff-app/scripts/ui.js";
@@ -19,6 +20,31 @@ function when(iso) {
     hour: "numeric",
     minute: "2-digit",
   });
+}
+
+// Why 7: a week with no outings is worth a gentle nudge; less is normal.
+const QUIET_DAYS = 7;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * The "Quiet week" flag, or nothing when he's been out recently.
+ * Why on John's side only: Cliff never sees a "you haven't gone out" message.
+ */
+function quietFlag(ctx, ideas, today) {
+  const outings = [...(ctx.state.outings ?? [])].sort((a, b) => b.at.localeCompare(a.at));
+  const last = outings[0];
+  const days = last ? Math.floor((today - new Date(last.at)) / DAY_MS) : null;
+  if (last && days < QUIET_DAYS) return "";
+  const detail = last
+    ? `No outings in ${days} days. Last out: ${escapeHtml(titleOf(ctx, ideas, last.activityId))}, ${escapeHtml(when(last.at))}.`
+    : "No outings recorded yet.";
+  return `
+    <section class="card quiet-flag">
+      <h2>Quiet week</h2>
+      <p>${detail}</p>
+      <p><a class="button" href="#ideas">Send a "Picked for you" nudge</a></p>
+      <p class="hint">Nudges show on his Home screen. Nothing tells him he's been quiet.</p>
+    </section>`;
 }
 
 function tile(number, label) {
@@ -62,7 +88,22 @@ export function render(ctx) {
     .sort((a, b) => b[1] - a[1])
     .map(([id, count]) => `${name(id)}: skipped ${count}×`);
 
+  // Demo stories happen on their own date.
+  const asOf = ctx.backend.isDemo ? new Date(ctx.data.scenario.now) : today;
+  // View only: real data needs the live panel; the demo opens the demo app.
+  const peekUrl = ctx.backend.isDemo
+    ? `../cliff-app/?demo=${encodeURIComponent(new URLSearchParams(location.search).get("demo"))}`
+    : "../cliff-app/?peek=1";
   return `
+    ${quietFlag(ctx, ideas, asOf)}
+    <p class="peek-row">
+      <a class="button secondary" href="${peekUrl}" target="_blank" rel="noopener">See what Cliff sees</a>
+      <span class="hint">${
+        ctx.backend.isDemo
+          ? "Demo: opens the demo app with this same fake story."
+          : "Opens his app with his real data, look and text size. View only: nothing you tap is saved."
+      }</span>
+    </p>
     <p class="hint">Last used: <b>${escapeHtml(when(ctx.stateUpdatedAt))}</b></p>
     <div class="tiles">
       ${tile(thisMonth.length, "outings this month")}

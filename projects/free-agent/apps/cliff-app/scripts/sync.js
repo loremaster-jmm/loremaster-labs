@@ -92,6 +92,22 @@ export async function pullOnStart(localState, store) {
   }
 }
 
+/**
+ * John's "See what Cliff sees": read Cliff's saved taps and nothing else.
+ * Why separate from pullOnStart: that one can send the phone's copy up;
+ * this one never writes anything, anywhere.
+ * @returns {Promise<object|null>} Cliff's state, or null if it can't be read
+ */
+export async function readOnlyState() {
+  try {
+    const response = await request("GET", null, START_TIMEOUT_MS);
+    if (!response.ok) return null;
+    return (await response.json()).state ?? null;
+  } catch {
+    return null;
+  }
+}
+
 async function pushNow(state, store) {
   try {
     const response = await request("PUT", { state });

@@ -6,7 +6,10 @@
       (gold) as pins within a chosen distance of home.
     - A distance slider (1 to 25 miles) and a sliding row of chips (Saved,
       kinds of places) narrow what's shown.
-    - Below the map: every place, closest first.
+    - Below the map: every place, closest first, with its drive time and an
+      "Open till 8 PM" badge. Sort chips switch the order: Nearest,
+      Open now, Newest, A to Z (Cliff asked for nearest to farthest
+      "or anything of that nature").
     - Tapping a pin or a row opens the same place card pop-over as
       everywhere else.
     - The map is short and doesn't move with a one-finger swipe, so
@@ -17,7 +20,8 @@
   list below the map still works.
 */
 
-import { distanceMiles } from "../places.js";
+import { distanceMiles, travelScore, openBadgeHtml } from "../places.js";
+import { now } from "../clock.js";
 import { escapeHtml, masthead, thingsToDoNowBar } from "../ui.js";
 import { bindPlaceActions, openPlace } from "../components/place-card.js";
 import { chipScroller, bindChipScrollers } from "../components/chip-scroller.js";
@@ -25,7 +29,15 @@ import { infoTip, bindInfoTips } from "../components/info-tip.js";
 import { icon } from "../components/icons.js";
 
 // ---------- Filters (kept while the app is open) ----------
-const filters = { miles: 10, group: "all", favoritesOnly: false };
+const filters = { miles: 10, group: "all", favoritesOnly: false, sort: "nearest" };
+
+// How the list under the map can be ordered. Nearest is always the default.
+const SORTS = [
+  { id: "nearest", label: "Nearest", title: "Closest first" },
+  { id: "open", label: "Open now", title: "Open right now, closest first" },
+  { id: "newest", label: "Newest", title: "Newest ideas first" },
+  { id: "az", label: "A to Z", title: "A to Z" },
+];
 let bigMap = false;
 
 // Category groups shown as chips. Why groups: ten categories is too many buttons.
@@ -56,12 +68,34 @@ function allPlaces(ctx) {
 function visiblePlaces(ctx) {
   const home = ctx.data.profile.home;
   const group = GROUPS.find((entry) => entry.id === filters.group);
-  return allPlaces(ctx)
-    .map((place) => ({ ...place, miles: distanceMiles(home, place.item.place) }))
+  const places = allPlaces(ctx)
+    .map((place, order) => ({
+      ...place,
+      order,
+      miles: distanceMiles(home, place.item.place),
+      score: travelScore(home, place.item),
+    }))
     .filter((place) => place.miles <= filters.miles)
     .filter((place) => !group.categories || group.categories.includes(place.item.category))
-    .filter((place) => !filters.favoritesOnly || ctx.state.favorites.includes(place.item.id))
-    .sort((a, b) => a.miles - b.miles);
+    .filter((place) => !filters.favoritesOnly || ctx.state.favorites.includes(place.item.id));
+  return sortPlaces(places);
+}
+
+/** Order the list by the chosen sort chip. The map pins don't change. */
+function sortPlaces(places) {
+  const nearest = (a, b) => a.score - b.score;
+  if (filters.sort === "open") {
+    // Why only open ones: "Open now" answers "where can I go right now?".
+    // Places with unchecked hours drop out; Nearest still lists them.
+    const date = now();
+    return places
+      .filter((place) => /is-(open|soon)/.test(openBadgeHtml(place.item, date)))
+      .sort(nearest);
+  }
+  // Why bank order for "newest": new ideas are added to the end of the bank.
+  if (filters.sort === "newest") return places.sort((a, b) => b.order - a.order);
+  if (filters.sort === "az") return places.sort((a, b) => a.item.title.localeCompare(b.item.title));
+  return places.sort(nearest);
 }
 
 function pinKind(ctx, place) {
@@ -97,25 +131,51 @@ function legend() {
     </p>`;
 }
 
-/** "0.3 mi" / "12 mi": short, so the place name gets the room. */
-function shortMiles(miles) {
-  return `${miles.toFixed(miles < 10 ? 1 : 0)} mi`;
+function sortChips() {
+  const chips = SORTS.map(
+    (sort) => `
+      <button class="chip" type="button" data-sort="${sort.id}"
+              aria-pressed="${filters.sort === sort.id}">${sort.label}</button>`,
+  ).join("");
+  return chipScroller(chips, "Sort the list");
+}
+
+/** "4 min" / "12 mi": short, so the place name gets the room. */
+function shortTravel(place) {
+  const minutes = place.item.place.driveMinutes;
+  return minutes ? `${minutes} min` : `${place.miles.toFixed(place.miles < 10 ? 1 : 0)} mi`;
+}
+
+/** The open/closed badge under a row's name; nothing when hours aren't checked. */
+function badgeLine(item, date) {
+  const badge = openBadgeHtml(item, date);
+  return badge ? `<small>${badge}</small>` : "";
 }
 
 function placeList(ctx, places) {
+  const sort = SORTS.find((entry) => entry.id === filters.sort);
+  const heading = `
+    <h2 class="section-title">${sort.title} <span class="muted">${places.length} ${places.length === 1 ? "place" : "places"}</span></h2>
+    ${sortChips()}`;
   if (places.length === 0) {
-    return `<p class="card empty-note">Nothing matches. Try a bigger distance or "All".</p>`;
+    const hint =
+      filters.sort === "open"
+        ? "Nothing we know is open right now. Try Nearest."
+        : 'Nothing matches. Try a bigger distance or "All".';
+    return `${heading}<p class="card empty-note">${hint}</p>`;
   }
+  const date = now();
   return `
-    <h2 class="section-title">Closest first <span class="muted">${places.length} ${places.length === 1 ? "place" : "places"}</span></h2>
+    ${heading}
     <div class="list">
       ${places
         .map(
           (place) => `
         <button class="list-row" type="button" data-open-place="${escapeHtml(place.item.id)}">
           <i class="place-dot" style="background:${PIN_COLORS[pinKind(ctx, place)]}"></i>
-          <span><b>${escapeHtml(place.item.title)}</b></span>
-          <span class="list-distance">${shortMiles(place.miles)}</span>
+          <span><b>${escapeHtml(place.item.title)}</b>
+            ${badgeLine(place.item, date)}</span>
+          <span class="list-distance">${shortTravel(place)}</span>
           ${icon("next")}
         </button>`,
         )
@@ -140,6 +200,7 @@ export function render(ctx) {
     ${infoTip(ctx, "map", "Using the map", [
       "Tap a dot to see that place.",
       "Or scroll down: the list has the same places, closest first.",
+      "Tap Open now, Newest or A to Z above the list to change the order.",
       "Bigger map makes the map taller. Use two fingers to move it.",
     ])}
     ${placeList(ctx, places)}
@@ -166,6 +227,12 @@ export function bind(ctx, root) {
   root.querySelectorAll("[data-group]").forEach((chip) =>
     chip.addEventListener("click", () => {
       filters.group = chip.dataset.group;
+      rerenderKeepingScroll();
+    }),
+  );
+  root.querySelectorAll("[data-sort]").forEach((chip) =>
+    chip.addEventListener("click", () => {
+      filters.sort = chip.dataset.sort;
       rerenderKeepingScroll();
     }),
   );

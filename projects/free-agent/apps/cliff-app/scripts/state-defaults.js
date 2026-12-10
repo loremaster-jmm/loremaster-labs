@@ -36,6 +36,8 @@ export const DEFAULT_STATE = {
   seenJohnPlans: {},
   // Days whose "How did today go?" card he closed with Done: { "2026-12-10": true }
   recapDone: {},
+  // Road trip packing ticks: { "2027-03-14:trip-sedona-flagstaff": [0, 2] }
+  tripPacking: {},
   // Info tips he closed: { calendar: true, ... }. John can reopen them all
   // from the admin panel (resetTipsAt in shared.js).
   tipsClosed: {},

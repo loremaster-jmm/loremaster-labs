@@ -10,13 +10,16 @@
        redraws it whenever something changes.
     5. Keeps a copy of the app on the phone so it opens with no signal
        (sw.js; real use only).
+  View-only mode (?peek=1, John's "See what Cliff sees" in the admin panel):
+  loads Cliff's real taps from the database, in his look and text size,
+  and saves nothing anywhere: not to the database, not to Cliff's shelf.
 */
 
 import { setFixedNow } from "./clock.js";
 import { DEFAULT_STATE, withDefaults } from "./state-defaults.js";
 import { createStore } from "./store.js";
 import { loadAppData } from "./data.js";
-import { pullOnStart, schedulePush, retryWhenOnline } from "./sync.js";
+import { pullOnStart, schedulePush, retryWhenOnline, readOnlyState } from "./sync.js";
 import { loadShared, applySharedToData, applySharedToState } from "./shared.js";
 import { applyRegulars } from "./regulars.js";
 import { installIcons } from "./components/icons.js";
@@ -100,6 +103,14 @@ function seedRemovePrompt(store, ctxLike) {
   store.set("state", ctxLike.state);
 }
 
+function showPeekBanner(found) {
+  const banner = document.getElementById("demo-banner");
+  banner.textContent = found
+    ? "VIEW ONLY · Cliff's real data · nothing you tap is saved"
+    : "VIEW ONLY · couldn't load Cliff's data (sign in as admin first)";
+  banner.hidden = false;
+}
+
 function showDemoBanner(scenario) {
   const banner = document.getElementById("demo-banner");
   banner.textContent = `DEMO · ${scenario.label} · fake data`;
@@ -110,7 +121,9 @@ function showDemoBanner(scenario) {
 async function start() {
   installIcons();
   const demo = readDemoOptions();
-  const store = createStore(demo ? "demo" : "cliff");
+  // Why its own shelf: view-only mode must never touch Cliff's shelf ("cliff").
+  const peek = !demo && new URLSearchParams(location.search).has("peek");
+  const store = createStore(demo ? "demo" : peek ? "peek" : "cliff");
   const data = await loadAppData(demo?.scenario ?? null);
 
   if (demo && data.scenario) {
@@ -125,7 +138,12 @@ async function start() {
   applySharedToData(data, shared);
 
   let state = withDefaults(store.get("state", {}));
-  if (!demo) {
+  if (peek) {
+    store.clear();
+    const cliffs = await readOnlyState();
+    state = withDefaults(cliffs ?? {});
+    showPeekBanner(Boolean(cliffs));
+  } else if (!demo) {
     state = withDefaults(await pullOnStart(state, store));
     retryWhenOnline(() => state, store);
   }
@@ -139,6 +157,8 @@ async function start() {
   applyRegulars(data, state, shared);
 
   const root = document.getElementById("screen");
+  // A copy of the state as of the last save, so the Undo button can put it back.
+  let lastSaved = null;
   const ctx = {
     data,
     state,
@@ -147,9 +167,30 @@ async function start() {
     forceCheckIn: demo?.trigger === "check-in",
     forceWhatsNew: demo?.trigger === "whats-new",
     saveState: () => {
+      // View-only: changes stay on screen until the page is closed, nowhere else.
+      if (peek) return;
+      ctx.beforeLastSave = lastSaved;
       state.savedAt = new Date().toISOString();
       store.set("state", state);
+      lastSaved = structuredClone(state);
       if (!demo) schedulePush(state, store);
+    },
+    // The state just before the latest save (for Undo), or null.
+    beforeLastSave: null,
+    /**
+     * Put the state back to an earlier copy (the Undo button).
+     * Why change it in place: every screen holds this same state object.
+     */
+    restoreState: (snapshot) => {
+      if (!snapshot) return;
+      closePopover(); // Why: an open card could be showing the undone change
+      Object.keys(state).forEach((key) => delete state[key]);
+      Object.assign(state, structuredClone(snapshot));
+      applyRegulars(data, state, shared);
+      ctx.saveState();
+      const y = window.scrollY;
+      renderCurrent(ctx, root);
+      window.scrollTo(0, y);
     },
     applySettings: () => applySettings(state.settings),
     // After Cliff adds or drops a regular: move it between Ideas and Activities.
@@ -167,7 +208,7 @@ async function start() {
     window.scrollTo(0, 0);
   });
   renderCurrent(ctx, root);
-  if (!demo) keepOfflineCopy();
+  if (!demo && !peek) keepOfflineCopy();
 }
 
 /**

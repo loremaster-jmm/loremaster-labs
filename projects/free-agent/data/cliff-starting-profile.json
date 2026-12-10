@@ -21,7 +21,8 @@
         "name": "EoS Fitness",
         "address": "2814 W Bell Rd Ste 1490, Phoenix, AZ 85053",
         "lat": 33.641565,
-        "lng": -112.119577
+        "lng": -112.119577,
+        "driveMinutes": 4
       },
       "hours": null,
       "hoursVerified": false

@@ -1,9 +1,10 @@
 /*
   scripts/data.js
   What this file is: loads the data files the app runs on.
-  What it does: fetches the idea bank, Cliff's starting profile and the
-  What's new notes from the project's data/ folder. In demo mode it also
-  applies a fake scenario on top (extra activities, a fake week).
+  What it does: fetches the idea bank, Cliff's starting profile, the
+  What's new notes and the sports questions from the project's data/
+  folder. In demo mode it also applies a fake scenario on top (extra
+  activities, a fake week).
   Why data is fetched, not written into the code: John and Claude can edit
   the idea bank without touching any app code.
 */
@@ -22,11 +23,13 @@ async function loadJson(fileName) {
  * @returns {Promise<{ideas, profile, whatsNew, scenario}>}
  */
 export async function loadAppData(demoScenarioId) {
-  const [ideaBank, profile, whatsNew, config] = await Promise.all([
+  const [ideaBank, profile, whatsNew, config, sportsTalk] = await Promise.all([
     loadJson("idea-bank.json"),
     loadJson("cliff-starting-profile.json"),
     loadJson("whats-new.json"),
     loadJson("app-config.json"),
+    // Why the fallback: a missing quiz file should never stop the app.
+    loadJson("sports-talk.json").catch(() => ({ items: [] })),
   ]);
 
   let ideas = ideaBank.ideas;
@@ -54,6 +57,7 @@ export async function loadAppData(demoScenarioId) {
     profile: { ...profile, activities, myWeek },
     whatsNew: whatsNew.notes,
     config,
+    sportsTalk: sportsTalk.items,
     scenario,
   };
 }
