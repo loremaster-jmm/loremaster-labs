@@ -19,8 +19,9 @@ import * as updates from "./sections/updates.js";
 import * as tools from "./sections/tools.js";
 import * as summary from "./sections/summary.js";
 import * as plans from "./sections/plans.js";
+import * as notes from "./sections/notes.js";
 
-const SECTIONS = { overview, summary, feedback, plans, ideas, updates, tools };
+const SECTIONS = { overview, summary, feedback, notes, plans, ideas, updates, tools };
 
 const statusLine = document.getElementById("admin-status");
 const panel = document.getElementById("panel");

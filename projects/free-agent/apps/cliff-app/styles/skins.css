@@ -74,3 +74,20 @@
   --bar-radius: 999px;
   --bar-border: 0;
 }
+
+/* ---------- Game Day: the masthead sky follows the time of day ----------
+   Set by data-sky on the masthead (ui.js skyOf). Midday keeps the plain
+   teal. Why these colors: sand text stays above 5:1 and pale gold above 4.5:1 on every stop
+   of every gradient (checked), and they echo the logo's sunset. */
+:root:not([data-skin="classic"]) .masthead[data-sky="morning"] {
+  --mast-bg: #8f4519;
+  background: linear-gradient(120deg, #8f4519 0%, #914719 45%, #1d6b73 100%);
+}
+:root:not([data-skin="classic"]) .masthead[data-sky="evening"] {
+  --mast-bg: #5e3352;
+  background: linear-gradient(120deg, #5e3352 0%, #7f3a1d 60%, #8c3a1a 100%);
+}
+:root:not([data-skin="classic"]) .masthead[data-sky="night"] {
+  --mast-bg: #163f43;
+  background: linear-gradient(120deg, #1b2a48 0%, #163f43 100%);
+}

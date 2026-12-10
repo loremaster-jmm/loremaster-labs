@@ -350,3 +350,14 @@ fieldset {
 .reset-steps > li {
   margin-bottom: var(--space-md);
 }
+
+/* Overview: "Quiet week" flag and the "See what Cliff sees" row */
+.quiet-flag {
+  border-left: 6px solid var(--color-accent);
+}
+.peek-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}

@@ -18,7 +18,8 @@
         "lat": 33.666299,
         "lng": -112.103223,
         "phone": "+16024953714",
-        "website": "https://www.phoenix.gov/humanservices/programs/older/senior-centers"
+        "website": "https://www.phoenix.gov/humanservices/programs/older/senior-centers",
+        "driveMinutes": 11
       },
       "hours": {
         "mon": ["08:00", "17:00"],
@@ -46,7 +47,8 @@
         "lat": 33.655081,
         "lng": -112.178327,
         "phone": "+16239304600",
-        "website": "https://www.glendaleaz.gov/Play/Parks-and-Recreation/Facilities-Centers/Foothills-Recreation-Aquatics-Center"
+        "website": "https://www.glendaleaz.gov/Play/Parks-and-Recreation/Facilities-Centers/Foothills-Recreation-Aquatics-Center",
+        "driveMinutes": 9
       },
       "hours": {
         "mon": ["05:30", "19:30"],
@@ -75,7 +77,8 @@
         "lat": 33.607047,
         "lng": -112.159658,
         "phone": "+16025436440",
-        "website": "https://lifelonglearning.asu.edu/west"
+        "website": "https://lifelonglearning.asu.edu/west",
+        "driveMinutes": 13
       },
       "hours": {
         "mon": ["09:00", "15:00"],
@@ -101,7 +104,8 @@
         "lat": 33.639859,
         "lng": -112.129622,
         "phone": "+16029384641",
-        "website": "https://www.fasteddiesdinerphx.com/"
+        "website": "https://www.fasteddiesdinerphx.com/",
+        "driveMinutes": 2
       },
       "hours": {
         "sun": ["06:00", "14:00"],
@@ -144,7 +148,8 @@
         "lat": 33.655939,
         "lng": -112.132989,
         "phone": "+16235811595",
-        "website": "http://www.bowlero.com/location/bowlero-union-hills"
+        "website": "http://www.bowlero.com/location/bowlero-union-hills",
+        "driveMinutes": 4
       },
       "hours": {
         "sun": ["11:00", "23:00"],
@@ -172,7 +177,8 @@
         "lat": 33.479074,
         "lng": -112.122098,
         "phone": "+16022423663",
-        "website": "https://www.stmarysfoodbank.org"
+        "website": "https://www.stmarysfoodbank.org",
+        "driveMinutes": 17
       },
       "hours": {
         "tue": ["08:00", "15:00"],
@@ -198,7 +204,8 @@
         "lat": 33.579703,
         "lng": -112.189719,
         "phone": "+16239304321",
-        "website": "https://www.glendaleaz.gov/Play/Parks-and-Recreation/Facilities-Centers/Glendale-Adult-Center"
+        "website": "https://www.glendaleaz.gov/Play/Parks-and-Recreation/Facilities-Centers/Glendale-Adult-Center",
+        "driveMinutes": 18
       },
       "hours": {
         "mon": ["08:00", "17:00"],
@@ -225,7 +232,8 @@
         "lat": 33.654129,
         "lng": -112.098441,
         "phone": "+16022624636",
-        "website": "https://www.phoenixpubliclibrary.org/locations/juniper"
+        "website": "https://www.phoenixpubliclibrary.org/locations/juniper",
+        "driveMinutes": 9
       },
       "hours": {
         "mon": ["09:00", "17:00"],
@@ -251,7 +259,8 @@
         "address": "4725 E Mayo Blvd, Phoenix, AZ 85050",
         "lat": 33.667553,
         "lng": -111.978287,
-        "website": "https://mim.org"
+        "website": "https://mim.org",
+        "driveMinutes": 17
       },
       "hours": {
         "sun": ["09:00", "17:00"],
@@ -279,7 +288,8 @@
         "lat": 33.448195,
         "lng": -112.096981,
         "phone": "+16029263620",
-        "website": "https://azcapitolmuseum.gov"
+        "website": "https://azcapitolmuseum.gov",
+        "driveMinutes": 22
       },
       "hours": {
         "mon": ["09:00", "16:00"],
@@ -306,7 +316,8 @@
         "address": "2301 N Central Ave, Phoenix, AZ 85004",
         "lat": 33.47168,
         "lng": -112.072182,
-        "website": "https://heard.org"
+        "website": "https://heard.org",
+        "driveMinutes": 25
       },
       "hours": {
         "mon": ["09:30", "17:00"],
@@ -335,7 +346,8 @@
         "lat": 33.450035,
         "lng": -111.947005,
         "phone": "+16022863800",
-        "website": "https://www.phoenixzoo.org"
+        "website": "https://www.phoenixzoo.org",
+        "driveMinutes": 34
       },
       "hours": {
         "sun": ["09:00", "16:00"],
@@ -364,7 +376,8 @@
         "address": "455 N Galvin Pkwy, Phoenix, AZ 85008",
         "lat": 33.450035,
         "lng": -111.947005,
-        "website": "https://www.phoenixzoo.org/zoolights"
+        "website": "https://www.phoenixzoo.org/zoolights",
+        "driveMinutes": 34
       },
       "hours": {
         "sun": ["17:30", "22:30"],
@@ -392,7 +405,8 @@
         "address": "5750 W Glenn Dr, Glendale, AZ 85301",
         "lat": 33.540591,
         "lng": -112.182473,
-        "website": "https://www.glendaleaz.gov/Play/Special-Events/Events"
+        "website": "https://www.glendaleaz.gov/Play/Special-Events/Events",
+        "driveMinutes": 23
       },
       "hours": {
         "sun": ["17:00", "22:00"],
@@ -421,7 +435,8 @@
         "lat": 33.697068,
         "lng": -112.131691,
         "website": "https://www.phoenix.gov/administration/departments/humanservices/service-locations.html",
-        "phone": "+16025349743"
+        "phone": "+16025349743",
+        "driveMinutes": 11
       },
       "hours": {
         "mon": ["08:00", "17:00"],
@@ -447,7 +462,8 @@
         "lat": 33.548355,
         "lng": -112.117685,
         "website": "https://www.phoenix.gov/administration/departments/humanservices/service-locations.html",
-        "phone": "+16022624949"
+        "phone": "+16022624949",
+        "driveMinutes": 12
       },
       "hours": {
         "mon": ["08:00", "17:00"],
@@ -473,7 +489,8 @@
         "lat": 33.573646,
         "lng": -112.062005,
         "website": "https://www.phoenix.gov/administration/departments/humanservices/service-locations.html",
-        "phone": "+16022627572"
+        "phone": "+16022627572",
+        "driveMinutes": 18
       },
       "hours": {
         "mon": ["08:00", "17:00"],
@@ -499,7 +516,8 @@
         "lat": 33.645405,
         "lng": -111.99716,
         "website": "https://www.phoenix.gov/administration/departments/humanservices/service-locations.html",
-        "phone": "+16024953785"
+        "phone": "+16024953785",
+        "driveMinutes": 17
       },
       "hours": {
         "mon": ["08:00", "17:00"],
@@ -526,7 +544,8 @@
         "lat": 33.683779,
         "lng": -112.140027,
         "phone": "+16235828007",
-        "website": "https://deervalley.asu.edu"
+        "website": "https://deervalley.asu.edu",
+        "driveMinutes": 8
       },
       "hours": {
         "tue": ["08:00", "14:00"],
@@ -553,7 +572,8 @@
         "lat": 33.466656,
         "lng": -112.072731,
         "website": "https://phxart.org",
-        "phone": "+16022571880"
+        "phone": "+16022571880",
+        "driveMinutes": 23
       },
       "hours": {
         "wed": ["10:00", "20:00"],
@@ -580,7 +600,8 @@
         "lat": 33.448845,
         "lng": -112.066101,
         "website": "https://www.azscience.org",
-        "phone": "+16027162000"
+        "phone": "+16027162000",
+        "driveMinutes": 23
       },
       "hours": {
         "tue": ["10:30", "16:00"],
@@ -608,7 +629,8 @@
         "lat": 33.461758,
         "lng": -111.944793,
         "website": "https://dbg.org",
-        "phone": "+14809411225"
+        "phone": "+14809411225",
+        "driveMinutes": 34
       },
       "hours": {
         "sun": ["07:00", "20:00"],
@@ -638,7 +660,8 @@
         "lat": 33.461758,
         "lng": -111.944793,
         "website": "https://dbg.org",
-        "phone": "+14809411225"
+        "phone": "+14809411225",
+        "driveMinutes": 34
       },
       "hours": {
         "sun": ["17:00", "21:30"],
@@ -667,7 +690,8 @@
         "lat": 33.81914,
         "lng": -112.14955,
         "website": "https://pioneeraz.org",
-        "phone": "+16234651052"
+        "phone": "+16234651052",
+        "driveMinutes": 23
       },
       "hours": {
         "wed": ["09:00", "16:00"],
@@ -695,7 +719,8 @@
         "lat": 33.576586,
         "lng": -112.190633,
         "phone": "+16239304200",
-        "website": "https://www.glendaleaz.gov/Play/Parks-and-Recreation/Parks-Trails/Regional-Parks/Sahuaro-Ranch-Park/Historic-Sahuaro-Ranch"
+        "website": "https://www.glendaleaz.gov/Play/Parks-and-Recreation/Parks-Trails/Regional-Parks/Sahuaro-Ranch-Park/Historic-Sahuaro-Ranch",
+        "driveMinutes": 21
       },
       "hours": {
         "sun": ["06:00", "18:00"],
@@ -724,7 +749,8 @@
         "lat": 33.447542,
         "lng": -111.953179,
         "website": "https://www.hallofflame.org",
-        "phone": "+16022753473"
+        "phone": "+16022753473",
+        "driveMinutes": 29
       },
       "hours": {
         "tue": ["10:00", "18:00"],
@@ -752,7 +778,8 @@
         "lat": 33.634399,
         "lng": -112.225021,
         "website": "https://azbroadway.org",
-        "phone": "+16237768400"
+        "phone": "+16237768400",
+        "driveMinutes": 15
       },
       "hours": null,
       "hoursVerified": false
@@ -772,7 +799,8 @@
         "lat": 33.630559,
         "lng": -112.238747,
         "website": "https://www.harkins.com",
-        "phone": "+16234120122"
+        "phone": "+16234120122",
+        "driveMinutes": 15
       },
       "hours": null,
       "hoursVerified": false
@@ -793,7 +821,8 @@
         "lat": 33.537057,
         "lng": -111.923301,
         "phone": "+14803122312",
-        "website": "https://www.therailroadpark.com"
+        "website": "https://www.therailroadpark.com",
+        "driveMinutes": 33
       },
       "hours": {
         "sun": ["09:00", "17:00"],
@@ -822,7 +851,8 @@
         "lat": 33.554748,
         "lng": -111.877679,
         "website": "https://www.odyseaaquarium.com",
-        "phone": "+14802918000"
+        "phone": "+14802918000",
+        "driveMinutes": 27
       },
       "hours": {
         "sun": ["09:00", "17:00"],
@@ -850,7 +880,8 @@
         "lat": 33.554512,
         "lng": -111.87619,
         "website": "https://www.butterflywonderland.com",
-        "phone": "+14802918000"
+        "phone": "+14802918000",
+        "driveMinutes": 26
       },
       "hours": {
         "sun": ["09:00", "17:00"],
@@ -879,7 +910,8 @@
         "lat": 33.550442,
         "lng": -112.411326,
         "website": "https://www.wildlifeworld.com",
-        "phone": "+16239359453"
+        "phone": "+16239359453",
+        "driveMinutes": 36
       },
       "hours": {
         "sun": ["09:00", "18:00"],
@@ -909,7 +941,8 @@
         "lat": 33.606386,
         "lng": -111.845186,
         "website": "https://franklloydwright.org/taliesin-west-tours/",
-        "phone": "+18885160811"
+        "phone": "+18885160811",
+        "driveMinutes": 37
       },
       "hours": {
         "sun": ["09:00", "15:45"],
@@ -938,7 +971,8 @@
         "lat": 33.609436,
         "lng": -112.1799,
         "phone": "+16028655760",
-        "website": "https://www.bannerhealth.com/services/volunteer/banner-thunderbird-volunteer"
+        "website": "https://www.bannerhealth.com/services/volunteer/banner-thunderbird-volunteer",
+        "driveMinutes": 12
       },
       "hours": null,
       "hoursVerified": false
@@ -975,7 +1009,8 @@
         "lat": 33.523181,
         "lng": -112.070579,
         "website": "https://uptownmarketaz.com",
-        "phone": "+16028595648"
+        "phone": "+16028595648",
+        "driveMinutes": 19
       },
       "hours": {
         "wed": ["09:00", "13:00"],
@@ -999,7 +1034,8 @@
         "address": "1826 W McDowell Rd, Phoenix, AZ 85007",
         "lat": 33.468131,
         "lng": -112.097564,
-        "website": "https://azstatefair.com"
+        "website": "https://azstatefair.com",
+        "driveMinutes": 22
       },
       "hours": null,
       "hoursVerified": false
@@ -1021,7 +1057,8 @@
         "lat": 33.864499,
         "lng": -112.317296,
         "phone": "+16025062930",
-        "website": "https://www.maricopacountyparks.net/park-locator/lake-pleasant-regional-park"
+        "website": "https://www.maricopacountyparks.net/park-locator/lake-pleasant-regional-park",
+        "driveMinutes": 33
       },
       "hours": {
         "sun": ["06:00", "20:00"],
@@ -1049,7 +1086,8 @@
         "lat": 33.610733,
         "lng": -112.012848,
         "phone": "+16024822328",
-        "website": "https://www.originalbreakfasthouse.com"
+        "website": "https://www.originalbreakfasthouse.com",
+        "driveMinutes": 22
       },
       "hours": null,
       "hoursVerified": false

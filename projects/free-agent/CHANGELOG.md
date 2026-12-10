@@ -10,6 +10,26 @@
 
 ### Added
 
+- Small upgrades John picked in the ideas studio (2026-12-10):
+  - Drive minutes ("11 min drive") on every place, worked out once from
+    home with the map service (`place.driveMinutes` in the idea bank).
+  - "Open till 8 PM" / "Closes at 1 PM" / "Opens Mon 9 AM" badge on place
+    cards, Things to Do Now and the Map list (only for checked hours).
+  - Map list sort chips: Nearest (default), Open now, Newest, A to Z.
+  - Undo: every change made from a place card or pop-over shows an Undo
+    button for 8 seconds; so does moving a regular back to Ideas.
+  - Game Day masthead sky follows the time of day (sunrise, midday,
+    sunset, night). Classic is unchanged.
+  - Weather line on Home's Today card and the Calendar's Today, with one
+    short tip (heat, rain, chilly morning, nice day). Quietly hidden offline.
+  - Sports talk of the day on Home (data/sports-talk.json, 40 questions),
+    answer behind a tap.
+  - Road trip countdown on Home when a trip is on the Calendar in the next
+    60 days, with an 8-item packing list he can tick off.
+  - Admin: Notes tab (all of Cliff's Calendar notes), "See what Cliff sees"
+    (his app, view only, `?peek=1`), and a "Quiet week" flag after 7 days
+    with no outings.
+
 - Calendar overhaul (designed with John in the calendar studio, 2026-12-10):
   - Three views with the same buttons always on top: Today, Week, Month.
     The Calendar always opens on Today.

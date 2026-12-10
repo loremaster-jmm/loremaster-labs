@@ -32,6 +32,7 @@ import {
 } from "../calendar.js";
 import { escapeHtml, masthead, thingsToDoNowBar, playChime } from "../ui.js";
 import { bindPlaceActions, openPicks, openDayNotes, isRegular } from "../components/place-card.js";
+import { weatherLine, bindWeather } from "../components/weather-line.js";
 import { infoTip, bindInfoTips } from "../components/info-tip.js";
 import { icon } from "../components/icons.js";
 
@@ -191,6 +192,7 @@ function dayView(ctx) {
   return `
     ${isToday ? "" : `<button class="chip back-to-today" type="button" data-view="today">${icon("back")}Back to today</button>`}
     <h2 class="day-title">${isToday ? "Today" : escapeHtml(dayLabel(date))}<small>${escapeHtml(longDate)}</small></h2>
+    ${isToday ? weatherLine() : ""}
     ${dayNotesBar(ctx, date)}
     ${isToday ? recapCard(ctx, date) : ""}
     <div class="day-slots">${daySlots(ctx, date)}</div>`;
@@ -387,6 +389,7 @@ function fitGrid(root) {
 
 export function bind(ctx, root) {
   bindInfoTips(ctx, root);
+  bindWeather(ctx, root);
   bindPlaceActions(ctx, root);
   fitGrid(root);
 

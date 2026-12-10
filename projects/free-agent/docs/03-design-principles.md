@@ -51,6 +51,23 @@ When adding a feature, reuse these pieces before inventing a new one.
   with icons, even though the buttons repeat them. It's what he reads; the
   buttons are what he taps.
 
+## Small helpers (ideas studio, 2026-12-10)
+
+- **Drive minutes first.** Places say "11 min drive"; miles only when the
+  minutes aren't known yet. Lists sort by drive time.
+- **Open badge.** Green outline "Open till 8 PM", orange "Closes at 1 PM"
+  (under an hour left), grey dashed "Opens Mon 9 AM". Only for checked
+  hours; unchecked places keep "Call ahead" in the info box.
+- **Undo, not "Are you sure?".** A change made from a place card or
+  pop-over shows a message with an Undo button for 8 seconds. Nothing asks
+  for confirmation before a normal tap.
+- **Sort chips** sit right above a list, as plain bubbles. Nearest is
+  always the default and comes back each time the app opens.
+- **Extras live below the six Home buttons** (Picked for you, road trip,
+  sports talk), so getting around never needs scrolling past them.
+- **Nothing nags.** Sports talk, weather and the trip card are just there;
+  the "Quiet week" flag is only on John's side.
+
 ## Large print and plain words
 
 - Big, bold type (serif headlines, plain sans body). Text size in Options

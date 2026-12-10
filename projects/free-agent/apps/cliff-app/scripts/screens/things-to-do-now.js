@@ -9,19 +9,20 @@
 
 import { now } from "../clock.js";
 import { pickThingsToDo, REASON_LABELS } from "../suggest.js";
-import { distanceMiles, friendlyDistance, hoursLine } from "../places.js";
+import { driveLine, hoursLine, openBadgeHtml } from "../places.js";
 import { escapeHtml, masthead } from "../ui.js";
 import { bindPlaceActions } from "../components/place-card.js";
 import { icon } from "../components/icons.js";
 
 function pickRow(ctx, { item, reason }, date) {
-  const miles = distanceMiles(ctx.data.profile.home, item.place);
+  // Why the badge falls back to words: unchecked hours still say "Call ahead".
+  const hours = openBadgeHtml(item, date) || escapeHtml(hoursLine(item, date));
   return `
     <button class="list-row is-pick" type="button" data-open-place="${escapeHtml(item.id)}">
       <span>
         <small class="pick-reason">${escapeHtml(REASON_LABELS[reason])}</small>
         <b>${escapeHtml(item.title)}</b>
-        <small>${escapeHtml(friendlyDistance(miles))} · ${escapeHtml(hoursLine(item, date))}</small>
+        <small>${escapeHtml(driveLine(ctx.data.profile.home, item))} · ${hours}</small>
       </span>
       ${icon("next")}
     </button>`;

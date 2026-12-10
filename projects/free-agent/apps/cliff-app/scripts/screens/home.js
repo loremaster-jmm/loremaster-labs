@@ -7,12 +7,14 @@
        After a thumbs-up on a new idea: "Make it one of your regulars?"
        Early in a month, when nothing else is asked: "Pick last month's MVP".
     2. A What's new card after an update (dismissible).
-    3. Today, in large print, split Morning / Later today. Tapping it
-       opens the Calendar.
+    3. Today, in large print, split Morning / Later today, with a line of
+       weather. Tapping it opens the Calendar.
     4. The action bar: six buttons to get around.
     4b. A "Picked for you" card when John has nudged an idea (the same
         place card used everywhere). Why below the buttons: getting around
         should never need scrolling past a suggestion.
+    4c. A road trip countdown when a trip is on the Calendar soon.
+    4d. Sports talk of the day: one question, answer behind a tap.
     5. Small What's new and Options links, and the welcome tip.
   Things to Do Now is pinned to the bottom.
 */
@@ -24,6 +26,9 @@ import { monthKey, countByPlace } from "./stats.js";
 import { actionBar } from "../components/action-bar.js";
 import { placeCard, bindPlaceActions } from "../components/place-card.js";
 import { infoTip, bindInfoTips } from "../components/info-tip.js";
+import { weatherLine, bindWeather } from "../components/weather-line.js";
+import { sportsTalkCard, bindSportsTalk } from "../components/sports-talk.js";
+import { tripCard, bindTrip } from "../components/trip-countdown.js";
 
 const ONE_HOUR_MS = 60 * 60 * 1000;
 
@@ -203,6 +208,7 @@ function todayCard(ctx) {
         <h2 id="today-title" class="section-title">Today</h2>
         <a class="text-link" href="#calendar">Open Calendar</a>
       </div>
+      ${weatherLine()}
       <div class="today-blocks">
         ${todayBlock("Morning", morning)}
         ${todayBlock("Later today", later)}
@@ -245,6 +251,8 @@ export function render(ctx) {
     ${todayCard(ctx)}
     ${actionBar(NAV, "Get around")}
     ${nudge ? nudgeCard(ctx, nudge) : ""}
+    ${tripCard(ctx)}
+    ${sportsTalkCard(ctx)}
     ${infoTip(ctx, "welcome", "Welcome to the new look", [
       "Tap Today to see your Calendar.",
       "The six buttons take you everywhere.",
@@ -339,6 +347,9 @@ export function bind(ctx, root) {
 
   bindPlaceActions(ctx, root);
   bindInfoTips(ctx, root);
+  bindWeather(ctx, root);
+  bindSportsTalk(root);
+  bindTrip(ctx, root);
 
   // Dismiss What's new
   root.querySelectorAll("[data-dismiss-note]").forEach((button) => {

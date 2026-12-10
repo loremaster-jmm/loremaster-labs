@@ -14,6 +14,7 @@
 | `app-config.json`             | Map library version, map styles (key added at deploy) | John + Claude |
 | `whats-new.json`              | Update notes, newest first                            | John + Claude |
 | `demo-scenarios.json`         | FAKE stories for the demo panel only                  | Claude        |
+| `sports-talk.json`            | Sports questions for Home's "Sports talk of the day"  | John + Claude |
 
 ## Idea fields
 
@@ -30,7 +31,7 @@
 | `costNote`      | Optional detail                                                                                     | `"Membership per term"`                         |
 | `seasonMonths`  | Optional; only suggested in these months (1 = January)                                              | `[11, 12, 1]`                                   |
 | `fromDraftDay`  | Optional; Cliff picked it in the Draft Day quiz                                                     | `true`                                          |
-| `place`         | `name`, `address`, `lat`, `lng`, optional `phone`, `website`; `null` for trips                      |                                                 |
+| `place`         | `name`, `address`, `lat`, `lng`, optional `phone`, `website`, `driveMinutes`; `null` for trips      |                                                 |
 | `hours`         | Per day `["HH:MM", "HH:MM"]` with keys `sun` to `sat`; missing day = closed; `null` = any time      |                                                 |
 | `hoursVerified` | `false` shows "Call ahead to check hours"                                                           |                                                 |
 
@@ -47,3 +48,17 @@ bank only as a specific event with a date and time.
 
 - `myWeek`: fixed plans: `{ "day": "wed", "activityId": "...", "time": "09:30" }`
 - `loose`: easy plans: `{ "day": "any", "block": "morning", "activityId": "...", "note": "..." }`
+
+## Drive times
+
+`place.driveMinutes` is the typical drive from Cliff's home, in minutes. Claude
+worked these out on 2026-12-10 with the map service's drive-time matrix
+(typical traffic, not live). The Phoenix Zoo's point snapped to a back road,
+so it uses the garden next door (34 min). A new place without `driveMinutes`
+shows miles instead; ask Claude to fill it in when adding places.
+
+## Sports talk
+
+`sports-talk.json` holds `items`: `{ "q": "question", "a": "answer" }`. Home
+shows one a day, in order, starting over at the end. Keep answers short and
+checkable; add Arizona teams' history and classic moments he'd remember.
