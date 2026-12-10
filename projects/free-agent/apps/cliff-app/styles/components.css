@@ -1640,3 +1640,10 @@ body.has-popover {
   color: var(--color-text-muted);
   text-decoration: line-through;
 }
+
+/* One small line under the Map list's sort chips. Why only there: John
+   wanted the "estimates" caveat said once, quietly, not on every row. */
+.estimate-note {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--text-sm);
+}

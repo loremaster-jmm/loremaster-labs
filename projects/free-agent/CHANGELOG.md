@@ -16,6 +16,8 @@
   - "Open till 8 PM" / "Closes at 1 PM" / "Opens Mon 9 AM" badge on place
     cards, Things to Do Now and the Map list (only for checked hours).
   - Map list sort chips: Nearest (default), Open now, Newest, A to Z.
+  - One small line under the Map list's sort chips: "Drive times are
+    typical estimates from home."
   - Undo: every change made from a place card or pop-over shows an Undo
     button for 8 seconds; so does moving a regular back to Ideas.
   - Game Day masthead sky follows the time of day (sunrise, midday,
