@@ -59,6 +59,17 @@
   - Plans can repeat every week ("Every week on this day").
   - John's plans glow gold (gently) until Cliff opens them once.
   - Add to Calendar greys out a full part of the day ("Full, 3/3").
+- Feedback emails: each note Cliff sends (chip and/or words) is emailed to
+  John with his exact words. Sent by the server after his phone's save, so
+  he never waits; each note is emailed once (new `feedback_log` table,
+  migration 0003). Needs the `RESEND_API_KEY` hosting secret.
+- Feedback summaries: notes over 1,000 characters get a short AI summary
+  (Gist / What he likes / Problems / Requests and ideas / Mood), stored
+  beside his exact words and included in the email.
+- Admin Feedback section: summary box, email status, "Make summary" /
+  "Remake", "Copy as Markdown" per note and "Download all as Markdown"
+  (a ready-made project source). The "Download everything" export now
+  includes the feedback log. Demo "busy month" has a long note to try it.
 
 ### Changed
 

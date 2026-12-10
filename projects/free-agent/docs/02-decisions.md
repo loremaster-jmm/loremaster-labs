@@ -73,3 +73,6 @@
 | 63  | 2026-12-10 | Map distance slider in drive minutes (5 to 40, default 20)                  | Minutes are what he actually feels; miles hid slow routes.                                               |
 | 64  | 2026-12-10 | Map fits shown places, with a Back to home button                           | Drive time is not a circle; one big button undoes any pinch or pan.                                      |
 | 65  | 2026-12-10 | "Open now" hides closed pins as well as rows                                | The map and the list always show the same places.                                                        |
+| 66  | 2026-12-10 | Each feedback note is emailed to John once, from the server                 | Arrives even if he isn't checking the panel; the log stops repeats after offline saves.                  |
+| 67  | 2026-12-10 | Email goes through the email service's free plan, not the hosting's own     | The hosting's own email needs a domain of ours; until then the free plan can mail the account owner.     |
+| 68  | 2026-12-10 | Only notes over 1,000 characters get an AI summary, kept beside his words   | John's rule: short notes are quicker read as is; his exact words always stay the source of truth.        |

@@ -91,6 +91,11 @@ site, and every pull request gets its own preview link in a comment.
 - Settings that hold emails or login details (`ACCESS_TEAM_DOMAIN`,
   `ACCESS_AUD`, `CLIFF_EMAILS`, `ADMIN_EMAILS`) live in the hosting
   dashboard, never in the repo. `keep_vars` stops deploys from wiping them.
+- Feedback emails need a hosting **secret**, `RESEND_API_KEY` (the email
+  service key); optional `FEEDBACK_EMAIL_TO` overrides who gets them (default:
+  first address in `ADMIN_EMAILS`). Without the key, notes and summaries are
+  still saved, just not emailed. Summaries use the `AI` binding in
+  `wrangler.jsonc` (no key needed).
 - Keys are never committed. The map key is a hosting build variable,
   `MAPBOX_TOKEN`, that `build-site.js` writes into the site copy. Without it
   the map screen shows its place list only.

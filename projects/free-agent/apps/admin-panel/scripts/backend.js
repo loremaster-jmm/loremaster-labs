@@ -2,8 +2,8 @@
   scripts/backend.js
   What this file is: where the admin panel reads and saves.
   What it does: two interchangeable backends with the same calls (load,
-  saveShared, exportAll, and the backup tools: listBackups, backupNow,
-  readBackup, restore, reset):
+  saveShared, exportAll, feedbackLog, summarizeNote, and the backup tools:
+  listBackups, backupNow, readBackup, restore, reset):
     - live: the Free Agent API (Cliff's real taps, John's real settings)
     - demo: a fake scenario held in memory; nothing is ever saved
   Why one shape for both: every section works the same in demo and live.
@@ -53,6 +53,14 @@ export function liveBackend() {
     async exportAll() {
       return api("/export");
     },
+    /** Server's record of each note: email status and summary (long notes). */
+    async feedbackLog() {
+      return (await api("/feedback-log")).notes;
+    },
+    /** Make or remake one long note's summary. */
+    async summarizeNote(note) {
+      return api("/feedback-summary", { method: "POST", body: JSON.stringify({ note }) });
+    },
     async listBackups() {
       return (await api("/backups")).backups;
     },
@@ -75,6 +83,12 @@ export function liveBackend() {
   };
 }
 
+const DEMO_SUMMARY = `**Gist**
+- DEMO summary: not made by the AI service, nothing was sent.
+
+**Requests and ideas**
+- Sort the map list nearest first.`;
+
 export function demoBackend(scenario) {
   const state = withDefaults(structuredClone(scenario.state));
   let shared = { ...emptyShared(), ...structuredClone(scenario.shared ?? {}) };
@@ -94,6 +108,19 @@ export function demoBackend(scenario) {
     },
     async exportAll() {
       return { exportedAt: new Date().toISOString(), demo: true, current: { state }, shared };
+    },
+    // Demo: long notes get a canned summary so the Feedback section can be tried out.
+    async feedbackLog() {
+      return (state.feedback ?? []).map((note) => ({
+        at: note.at,
+        text: note.text,
+        emailedAt: note.at,
+        summary: (note.text ?? "").length > 1000 ? DEMO_SUMMARY : null,
+        summaryModel: (note.text ?? "").length > 1000 ? "demo" : null,
+      }));
+    },
+    async summarizeNote() {
+      return { summary: DEMO_SUMMARY, model: "demo" };
     },
     async listBackups() {
       return backups;
