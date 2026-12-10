@@ -83,12 +83,42 @@ When adding a feature, reuse these pieces before inventing a new one.
 
 ## Calendar
 
-- Ideas move to the Calendar with one button: Add to Calendar → pick a day →
-  pick a time of day (Morning, Midday, Afternoon, Evening) → done.
-- Tapping Today on Home opens the Calendar.
-- Empty blocks offer "Find something", which suggests one idea for that slot.
-- When a planned day passes, the check-in asks how it went, with "I didn't go"
-  as a no-fault answer.
+Designed with John in the calendar studio (2026-12-10).
+
+- **Three views, one place.** Today, Week and Month buttons sit at the top of
+  every Calendar view, always in that order. The Calendar always opens on
+  Today; tapping Today on Home opens it too.
+- **Today** uses hanging labels: Morning, Midday, Afternoon, Evening on the
+  left, a thin line, plans on the right. Labels show how full a part of the
+  day is (0/3 to 3/3), never clock hours.
+- **One "+ Add" button.** Any part of the day with room (and not over yet)
+  shows the same dashed "+ Add" in the same spot, empty or partly full. It
+  opens three picks for that time, using Things to Do Now's rules, at least
+  one of them new.
+- **Three per slot, and views squeeze.** A part of the day holds at most 3
+  plans. This is not a setting:
+  - Today: 2 plans = tighter rows; 3 = one line each, the count says 3/3;
+    7 or more in a day = empty parts shrink to a thin "Open".
+  - Week tiles: up to 3 names; 4 to 6 = thinner bars, 3 names, "+N more"
+    and a count; 7 or more = a dot per plan in each part of the day.
+  - Month: up to 3 dots; 4 or more = an orange number (Calendar style) or a
+    solid teal block (Grid style).
+  - Taps never shrink below 48 px, and nothing hides without a count.
+  - Add to Calendar greys out a full part of the day ("Full, 3/3"); the
+    buttons stay in place.
+- **Week** is seven big day tiles, two across. **Month** is "Grid" (big
+  plain day blocks, six across, sized to fit between the view buttons and
+  Things to Do Now; the default) or "Calendar" (weeks in rows). The choice
+  is remembered. Any-day plans like the gym don't shade Week or Month.
+- **Notes** go anywhere: any number on a day or a plan, 500 characters each,
+  always with the big Tap to talk button. Rule: every big text box Cliff
+  sees gets the Tap to talk button (`components/talk-button.js`).
+- **"How did today go?"** Once a part of today is over, a recap card lists
+  its plans; Cliff taps what he made it to, and that is what Stats counts.
+  Skipped plans are simply not counted: no "missed", no nagging. "Done"
+  tucks it into one line he can reopen.
+- **John's plans** have a gold dot, and a gentle gold glow with "From John"
+  until Cliff opens them once (no motion if his phone asks for less).
 
 ## Skins (looks)
 

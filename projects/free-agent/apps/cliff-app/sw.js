@@ -11,7 +11,7 @@
 */
 
 // Why a version in the name: bump it to throw away every old copy at once.
-const CACHE = "free-agent-v2";
+const CACHE = "free-agent-v3";
 
 self.addEventListener("install", () => self.skipWaiting());
 
