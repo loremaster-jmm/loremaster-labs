@@ -123,7 +123,7 @@
   cursor: pointer;
 }
 
-.list-row > span:not(.list-distance):not(.score-count) {
+.list-row > span:not(.list-distance):not(.score-count):not(.kind-icon) {
   flex: 1;
   min-width: 0;
 }
@@ -1423,6 +1423,33 @@ body.has-popover {
   font-size: var(--text-sm);
   font-weight: 700;
   cursor: pointer;
+}
+
+/* "Back to home": top-left, opposite "Bigger map", same round look */
+.map-recenter {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--color-primary);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.map-recenter .icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.map-recenter[hidden] {
+  display: none;
 }
 
 .map-home {

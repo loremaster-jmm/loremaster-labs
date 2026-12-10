@@ -69,3 +69,7 @@
 | 59  | 2026-12-10 | Weather from the free public forecast, cached an hour                       | No account or key; nothing depends on it, so offline just hides it.                                      |
 | 60  | 2026-12-10 | Sports talk is one fixed list in the repo                                   | Accurate, checkable answers; John or Claude edit the file.                                               |
 | 61  | 2026-12-10 | Quiet-week flag and view-only peek live on John's side                      | Cliff never sees a "you haven't gone out" message; peek saves nothing.                                   |
+| 62  | 2026-12-10 | Map pins are icon pins in six kind colors; legend removed                   | The picture says what a place is, so Cliff has nothing to learn or remember.                             |
+| 63  | 2026-12-10 | Map distance slider in drive minutes (5 to 40, default 20)                  | Minutes are what he actually feels; miles hid slow routes.                                               |
+| 64  | 2026-12-10 | Map fits shown places, with a Back to home button                           | Drive time is not a circle; one big button undoes any pinch or pan.                                      |
+| 65  | 2026-12-10 | "Open now" hides closed pins as well as rows                                | The map and the list always show the same places.                                                        |

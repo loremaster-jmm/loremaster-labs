@@ -2,10 +2,13 @@
   scripts/screens/map.js
   What this file is: the Map screen, a "radar" centered on Cliff's home.
   What it does:
-    - Shows his regular places (teal), new ideas (orange) and saved places
-      (gold) as pins within a chosen distance of home.
-    - A distance slider (1 to 25 miles) and a sliding row of chips (Saved,
-      kinds of places) narrow what's shown.
+    - Shows places as "icon pins": each pin has a small picture of what the
+      place is (cards, food, learning ...) on its kind's color, so there is
+      no color legend to learn. The kind chips and list rows use the same
+      icons and colors.
+    - A distance slider in drive minutes ("Within 20 min drive") and a
+      sliding row of chips (Saved, kinds of places) narrow what's shown.
+    - A round "Back to home" button puts the map back around his house.
     - Below the map: every place, closest first, with its drive time and an
       "Open till 8 PM" badge. Sort chips switch the order: Nearest,
       Open now, Newest, A to Z (Cliff asked for nearest to farthest
@@ -29,7 +32,11 @@ import { infoTip, bindInfoTips } from "../components/info-tip.js";
 import { icon } from "../components/icons.js";
 
 // ---------- Filters (kept while the app is open) ----------
-const filters = { miles: 10, group: "all", favoritesOnly: false, sort: "nearest" };
+// Why 20 minutes: about the same reach as the old 10-mile default.
+const filters = { minutes: 20, group: "all", favoritesOnly: false, sort: "nearest" };
+const MINUTES_MIN = 5;
+const MINUTES_MAX = 40;
+const MINUTES_STEP = 5;
 
 // How the list under the map can be ordered. Nearest is always the default.
 const SORTS = [
@@ -41,17 +48,56 @@ const SORTS = [
 let bigMap = false;
 
 // Category groups shown as chips. Why groups: ten categories is too many buttons.
+// Each group has one icon and one color, used on its chip, its pins and
+// its list rows. Why these colors: all distinct from each other, and white
+// icons on every one pass contrast (4.5:1 or better).
 const GROUPS = [
   { id: "all", label: "All" },
-  { id: "social", label: "Cards & games", categories: ["cards", "games"] },
-  { id: "food", label: "Food", categories: ["food"] },
-  { id: "learn", label: "Learn & see", categories: ["learning", "culture", "reading"] },
-  { id: "active", label: "Active", categories: ["sports", "fitness", "outdoors"] },
-  { id: "give", label: "Helping out", categories: ["volunteer"] },
-  { id: "events", label: "Events", categories: ["events"] },
+  {
+    id: "social",
+    label: "Cards & games",
+    categories: ["cards", "games"],
+    icon: "cards",
+    color: "#a13a2a",
+  },
+  { id: "food", label: "Food", categories: ["food"], icon: "food", color: "#b5481a" },
+  {
+    id: "learn",
+    label: "Learn & see",
+    categories: ["learning", "culture", "reading"],
+    icon: "culture",
+    color: "#5b4a9e",
+  },
+  {
+    id: "active",
+    label: "Active",
+    categories: ["sports", "fitness", "outdoors"],
+    icon: "fitness",
+    color: "#2f6b3a",
+  },
+  {
+    id: "give",
+    label: "Helping out",
+    categories: ["volunteer"],
+    icon: "volunteer",
+    color: "#1d6b73",
+  },
+  { id: "events", label: "Events", categories: ["events"], icon: "star", color: "#80600f" },
 ];
 
-const PIN_COLORS = { regular: "#1d6b73", idea: "#b5481a", favorite: "#e8a33d" };
+/** The chip group a place belongs to (Events for anything unexpected). */
+function groupOf(item) {
+  return (
+    GROUPS.find((group) => group.categories?.includes(item.category)) ??
+    GROUPS.find((group) => group.id === "events")
+  );
+}
+
+/** The round colored icon used on list rows and chips. */
+function kindIcon(item) {
+  const group = groupOf(item);
+  return `<span class="kind-icon" style="background:${group.color}">${icon(group.icon)}</span>`;
+}
 
 // ---------- Which places show ----------
 
@@ -75,13 +121,13 @@ function visiblePlaces(ctx) {
       miles: distanceMiles(home, place.item.place),
       score: travelScore(home, place.item),
     }))
-    .filter((place) => place.miles <= filters.miles)
+    .filter((place) => place.score <= filters.minutes)
     .filter((place) => !group.categories || group.categories.includes(place.item.category))
     .filter((place) => !filters.favoritesOnly || ctx.state.favorites.includes(place.item.id));
   return sortPlaces(places);
 }
 
-/** Order the list by the chosen sort chip. The map pins don't change. */
+/** Order the list by the chosen sort chip. "Open now" also hides closed pins. */
 function sortPlaces(places) {
   const nearest = (a, b) => a.score - b.score;
   if (filters.sort === "open") {
@@ -98,37 +144,28 @@ function sortPlaces(places) {
   return places.sort(nearest);
 }
 
-function pinKind(ctx, place) {
-  return ctx.state.favorites.includes(place.item.id) ? "favorite" : place.kind;
-}
-
 // ---------- Pieces of the screen ----------
 
-function controls(ctx) {
+function controls() {
   const chips = GROUPS.map(
     (group) => `
-      <button class="chip" type="button" data-group="${group.id}"
-              aria-pressed="${filters.group === group.id}">${group.label}</button>`,
+      <button class="chip${group.icon ? " has-icon" : ""}" type="button" data-group="${group.id}"
+              aria-pressed="${filters.group === group.id}">${
+                group.icon
+                  ? `<span class="kind-icon" style="background:${group.color}">${icon(group.icon)}</span>`
+                  : ""
+              }${group.label}</button>`,
   ).join("");
   return `
     <label class="map-slider">
-      <span>Within <strong id="miles-label">${filters.miles}</strong> miles of home</span>
-      <input type="range" min="1" max="${ctx.data.profile.radiusMiles}" step="1"
-             value="${filters.miles}" id="miles-input" aria-describedby="miles-label">
+      <span>Within <strong id="minutes-label">${filters.minutes}</strong> min drive of home</span>
+      <input type="range" min="${MINUTES_MIN}" max="${MINUTES_MAX}" step="${MINUTES_STEP}"
+             value="${filters.minutes}" id="minutes-input" aria-describedby="minutes-label">
     </label>
     ${chipScroller(
       `<button class="chip" type="button" data-favorites aria-pressed="${filters.favoritesOnly}">Saved</button>${chips}`,
       "Kinds of places",
     )}`;
-}
-
-function legend() {
-  return `
-    <p class="map-legend" aria-hidden="true">
-      <span><i style="background:${PIN_COLORS.regular}"></i>Your regulars</span>
-      <span><i style="background:${PIN_COLORS.idea}"></i>New ideas</span>
-      <span><i style="background:${PIN_COLORS.favorite}"></i>Saved</span>
-    </p>`;
 }
 
 function sortChips() {
@@ -173,7 +210,7 @@ function placeList(ctx, places) {
         .map(
           (place) => `
         <button class="list-row" type="button" data-open-place="${escapeHtml(place.item.id)}">
-          <i class="place-dot" style="background:${PIN_COLORS[pinKind(ctx, place)]}"></i>
+          ${kindIcon(place.item)}
           <span><b>${escapeHtml(place.item.title)}</b>
             ${badgeLine(place.item, date)}</span>
           <span class="list-distance">${shortTravel(place)}</span>
@@ -190,16 +227,17 @@ export function render(ctx) {
   const places = visiblePlaces(ctx);
   return `
     ${masthead({ title: "Places near home", subtitle: "Closest first" })}
-    ${controls(ctx)}
+    ${controls()}
     <div class="map-frame${bigMap ? " is-big" : ""}">
       <div id="map" class="map-box" role="img" aria-label="Map of places near home">
         <p class="map-loading muted">Loading map…</p>
       </div>
+      <button class="map-recenter" type="button" data-recenter aria-label="Back to home" hidden>${icon("home")}</button>
       <button class="map-size" type="button" data-map-size>${bigMap ? "Smaller map" : "Bigger map"}</button>
     </div>
-    ${legend()}
     ${infoTip(ctx, "map", "Using the map", [
-      "Tap a dot to see that place.",
+      "Each pin's picture shows what kind of place it is. Tap one to see it.",
+      "The house button puts the map back around home.",
       "Or scroll down: the list has the same places, closest first.",
       "Tap Open now, Newest or A to Z above the list to change the order.",
       "Bigger map makes the map taller. Use two fingers to move it.",
@@ -216,12 +254,12 @@ export function bind(ctx, root) {
   };
 
   // Distance slider: update the label while dragging, redraw on release
-  const slider = root.querySelector("#miles-input");
+  const slider = root.querySelector("#minutes-input");
   slider.addEventListener("input", () => {
-    root.querySelector("#miles-label").textContent = slider.value;
+    root.querySelector("#minutes-label").textContent = slider.value;
   });
   slider.addEventListener("change", () => {
-    filters.miles = Number(slider.value);
+    filters.minutes = Number(slider.value);
     rerenderKeepingScroll();
   });
 
@@ -275,33 +313,38 @@ function loadMapLibrary(version) {
   return libraryPromise;
 }
 
-/** A circle around home as map shape points. Why: draws the "radar" ring. */
-function ringAround(center, miles) {
-  const points = [];
-  const latRadius = miles / 69;
-  const lngRadius = miles / (69 * Math.cos((center.lat * Math.PI) / 180));
-  for (let step = 0; step <= 64; step += 1) {
-    const angle = (step / 64) * 2 * Math.PI;
-    points.push([
-      center.lng + lngRadius * Math.cos(angle),
-      center.lat + latRadius * Math.sin(angle),
-    ]);
-  }
-  return { type: "Feature", geometry: { type: "Polygon", coordinates: [points] } };
-}
-
 function isDark() {
   const forced = document.documentElement.dataset.theme;
   return forced ? forced === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
 }
 
-function pinElement(color, label) {
+/** An icon pin: the kind's picture on its color, with a white edge. */
+function pinElement(item) {
+  const group = groupOf(item);
   const pin = document.createElement("button");
   pin.type = "button";
   pin.className = "map-pin";
-  pin.style.background = color;
-  pin.setAttribute("aria-label", label);
+  pin.style.background = group.color;
+  pin.innerHTML = icon(group.icon);
+  pin.setAttribute("aria-label", `${item.title} (${group.label})`);
   return pin;
+}
+
+/**
+ * The map area that shows home and every shown place.
+ * Why not a fixed circle any more: the slider is in drive minutes, and
+ * drive time isn't a circle, so the map fits what's actually listed.
+ */
+function boundsFor(home, places) {
+  const points = [home, ...places.map((place) => [place.item.place.lng, place.item.place.lat])];
+  const lngs = points.map((point) => point[0]);
+  const lats = points.map((point) => point[1]);
+  // Why a minimum size: with one place next door, don't zoom in to the curb.
+  const pad = 0.01;
+  return [
+    [Math.min(...lngs) - pad, Math.min(...lats) - pad],
+    [Math.max(...lngs) + pad, Math.max(...lats) + pad],
+  ];
 }
 
 async function drawMap(ctx, container, places) {
@@ -315,7 +358,6 @@ async function drawMap(ctx, container, places) {
     container.innerHTML = "";
 
     const home = [profile.home.lng, profile.home.lat];
-    const ring = ringAround(profile.home, filters.miles);
     const map = new mapboxgl.Map({
       container,
       style: isDark() ? config.mapStyleDark : config.mapStyleLight,
@@ -331,32 +373,15 @@ async function drawMap(ctx, container, places) {
     });
     map.touchZoomRotate.disableRotation();
 
-    // Fit the radar ring on screen
-    const lngs = ring.geometry.coordinates[0].map((point) => point[0]);
-    const lats = ring.geometry.coordinates[0].map((point) => point[1]);
-    map.fitBounds(
-      [
-        [Math.min(...lngs), Math.min(...lats)],
-        [Math.max(...lngs), Math.max(...lats)],
-      ],
-      { padding: 16, animate: false },
-    );
+    const bounds = boundsFor(home, places);
+    map.fitBounds(bounds, { padding: 32, animate: false });
 
-    map.on("load", () => {
-      map.addSource("radar", { type: "geojson", data: ring });
-      map.addLayer({
-        id: "radar-fill",
-        type: "fill",
-        source: "radar",
-        paint: { "fill-color": "#1d6b73", "fill-opacity": 0.06 },
-      });
-      map.addLayer({
-        id: "radar-line",
-        type: "line",
-        source: "radar",
-        paint: { "line-color": "#1d6b73", "line-width": 2, "line-dasharray": [2, 2] },
-      });
-    });
+    // "Back to home": put the map back to home and everything listed.
+    const recenter = container.parentElement.querySelector("[data-recenter]");
+    if (recenter) {
+      recenter.hidden = false;
+      recenter.addEventListener("click", () => map.fitBounds(bounds, { padding: 32 }));
+    }
 
     // Home marker
     const homePin = document.createElement("div");
@@ -366,8 +391,7 @@ async function drawMap(ctx, container, places) {
 
     // Place pins
     places.forEach((place) => {
-      const kind = pinKind(ctx, place);
-      const pin = pinElement(PIN_COLORS[kind], place.item.title);
+      const pin = pinElement(place.item);
       pin.addEventListener("click", () => openPlace(ctx, place.item.id));
       new mapboxgl.Marker({ element: pin })
         .setLngLat([place.item.place.lng, place.item.place.lat])
