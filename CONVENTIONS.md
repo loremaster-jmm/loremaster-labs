@@ -100,17 +100,18 @@ Formatting is automatic, so nobody argues about it.
 This is the **only** place product names appear. Everywhere else uses the
 descriptive name on the left.
 
-| Descriptive name (used in code and docs) | Product                    | What it does for us                             |
-| ---------------------------------------- | -------------------------- | ----------------------------------------------- |
-| hosting                                  | Cloudflare Pages / Workers | Serves the apps and runs small server functions |
-| responses database                       | Cloudflare D1 (SQLite)     | Stores every tap Cliff makes                    |
-| backups database                         | Cloudflare D1 (SQLite)     | Weekly copies, kept apart from the responses    |
-| restore points (30 days)                 | Cloudflare D1 Time Travel  | Rewind a database to any minute, last 30 days   |
-| hosting schedule                         | Cloudflare Cron Triggers   | Runs the weekly backup (Sundays 3 AM Phoenix)   |
-| login service                            | Cloudflare Access          | Sign-in in front of the site (free tier)        |
-| map service                              | Mapbox                     | In-app map, address lookup, drive distances     |
-| code home                                | GitHub                     | Stores code, history and pull requests          |
-| design tool                              | Canva                      | Logo and brand artwork                          |
+| Descriptive name (used in code and docs) | Product                    | What it does for us                              |
+| ---------------------------------------- | -------------------------- | ------------------------------------------------ |
+| hosting                                  | Cloudflare Pages / Workers | Serves the apps and runs small server functions  |
+| responses database                       | Cloudflare D1 (SQLite)     | Stores every tap Cliff makes                     |
+| backups database                         | Cloudflare D1 (SQLite)     | Weekly copies, kept apart from the responses     |
+| restore points (30 days)                 | Cloudflare D1 Time Travel  | Rewind a database to any minute, last 30 days    |
+| hosting schedule                         | Cloudflare Cron Triggers   | Runs the weekly backup (Sundays 3 AM Phoenix)    |
+| login service                            | Cloudflare Access          | Sign-in in front of the site (free tier)         |
+| map service                              | Mapbox                     | In-app map, address lookup, drive distances      |
+| weather service                          | National Weather Service   | Free forecast for Cliff's home (api.weather.gov) |
+| code home                                | GitHub                     | Stores code, history and pull requests           |
+| design tool                              | Canva                      | Logo and brand artwork                           |
 
 ### Terms
 

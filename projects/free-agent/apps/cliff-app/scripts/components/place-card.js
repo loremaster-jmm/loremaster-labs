@@ -21,7 +21,7 @@
 */
 
 import { now, localStamp, addDays, BLOCKS } from "../clock.js";
-import { distanceMiles, friendlyDistance, hoursLine, directionsUrl } from "../places.js";
+import { driveLine, hoursLine, directionsUrl, openBadgeHtml } from "../places.js";
 import { escapeHtml, findItem, showToast, formatPhone, playChime } from "../ui.js";
 import {
   addPlan,
@@ -67,10 +67,10 @@ export function isRegular(ctx, item) {
   return ctx.data.profile.activities.some((activity) => activity.id === item.id);
 }
 
-/** "Cards · 2.6 miles · Free" */
+/** "Cards · 11 min drive · Free" */
 export function metaLine(ctx, item) {
   const parts = [CATEGORY_WORDS[item.category] ?? "Place"];
-  if (item.place) parts.push(friendlyDistance(distanceMiles(ctx.data.profile.home, item.place)));
+  if (item.place) parts.push(driveLine(ctx.data.profile.home, item));
   parts.push(COST_WORDS[item.cost] ?? item.costNote ?? item.cost ?? "");
   if (isRegular(ctx, item)) parts.push("Your regular");
   return parts.filter(Boolean).join(" · ");
@@ -167,6 +167,7 @@ export function placeCard(ctx, item, { photo = false, label = "", headingTag = "
   return `
     <article class="place-card">
       ${top}
+      ${openBadgeHtml(item, now())}
       <p class="place-blurb">${escapeHtml(item.blurb)}</p>
       ${infoBox(ctx, item)}
       ${actionBar(placeActions(ctx, item), "Things you can do")}
@@ -531,10 +532,14 @@ function bindPopover(ctx, host) {
   );
 }
 
-/** Save, show a short message, and redraw the screen behind without jumping. */
+/**
+ * Save, show a short message, and redraw the screen behind without jumping.
+ * Every message here follows a change, so it comes with an Undo button.
+ */
 function finish(ctx, message) {
   ctx.saveState();
-  if (message) showToast(message);
+  const before = ctx.beforeLastSave;
+  if (message) showToast(message, { undo: () => ctx.restoreState(before) });
   const y = window.scrollY;
   ctx.rerender();
   window.scrollTo(0, y);

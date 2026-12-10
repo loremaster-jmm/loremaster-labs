@@ -1,6 +1,19 @@
 {
   "notes": [
     {
+      "id": "v0-6",
+      "date": "2026-12-10",
+      "title": "New: little helpers all around",
+      "body": [
+        "Every place now shows how many minutes it is to drive there.",
+        "A badge says if a place is open: green is open, orange closes soon.",
+        "The Map list can be sorted: Nearest, Open now, Newest, or A to Z.",
+        "Tapped something by mistake? Tap Undo at the bottom of the screen.",
+        "Today shows the weather, and Home has a sports question of the day.",
+        "Put a trip on your Calendar and Home counts down to it, with a packing list."
+      ]
+    },
+    {
       "id": "v0-5",
       "date": "2026-12-10",
       "title": "New: a bigger, simpler Calendar",

@@ -149,7 +149,35 @@
             "text": "Poker group is fun, nice guys.",
             "at": "2027-02-12T14:00"
           }
-        ]
+        ],
+        "planned": [
+          {
+            "id": "plan-demo-trip",
+            "activityId": "trip-sedona-flagstaff",
+            "date": "2027-03-06",
+            "block": "morning",
+            "addedAt": "2027-02-10T09:00"
+          }
+        ],
+        "calendarNotes": [
+          {
+            "id": "note-demo-1",
+            "date": "2027-02-16",
+            "entryKey": null,
+            "text": "Gym was busy at 7. Try 6:30 next time.",
+            "at": "2027-02-16T08:10"
+          },
+          {
+            "id": "note-demo-2",
+            "date": "2027-03-06",
+            "entryKey": "plan-demo-trip",
+            "text": "Leave early, stop in Camp Verde for breakfast.",
+            "at": "2027-02-12T19:30"
+          }
+        ],
+        "tripPacking": {
+          "2027-03-06:trip-sedona-flagstaff": [0, 1]
+        }
       },
       "shared": {
         "nudges": [

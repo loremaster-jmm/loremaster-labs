@@ -43,7 +43,8 @@ export function bind(ctx, root) {
       ctx.state.regulars = ctx.state.regulars.filter((entry) => entry.id !== button.dataset.drop);
       ctx.refreshRegulars();
       ctx.saveState();
-      showToast("Moved back to Ideas");
+      const before = ctx.beforeLastSave;
+      showToast("Moved back to Ideas", { undo: () => ctx.restoreState(before) });
       ctx.rerender();
     });
   });

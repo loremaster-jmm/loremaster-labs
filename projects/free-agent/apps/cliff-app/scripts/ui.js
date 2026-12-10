@@ -28,13 +28,26 @@ export function escapeHtml(value) {
  * Inner screens get a big "Home" button in it; Home gets the logo instead.
  * Why one helper: the top of every screen looks and works the same way.
  */
+/**
+ * Which sky the masthead shows: sunrise, midday, sunset or night.
+ * Why: a quiet bit of life that matches the real sky. Colors live in
+ * styles/skins.css (Game Day only); every sky keeps the text readable.
+ */
+export function skyOf(date) {
+  const hour = date.getHours();
+  if (hour >= 5 && hour < 11) return "morning";
+  if (hour >= 11 && hour < 16) return "midday";
+  if (hour >= 16 && hour < 20) return "evening";
+  return "night";
+}
+
 export function masthead({ title, subtitle = "", home = false, date = now() }) {
   const shortDate = date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
   const left = home
     ? `<span class="masthead-brand"><img src="images/app-icon.png" alt="" width="32" height="32">Free Agent</span>`
     : `<a class="masthead-home" href="#home">${icon("back")}Home</a>`;
   return `
-    <header class="masthead">
+    <header class="masthead" data-sky="${skyOf(date)}">
       <div class="masthead-bar">${left}<span class="masthead-date">${escapeHtml(shortDate)}</span></div>
       <h1 class="masthead-title">${escapeHtml(title)}</h1>
       ${subtitle ? `<p class="masthead-subtitle">${escapeHtml(subtitle)}</p>` : ""}
@@ -61,15 +74,42 @@ export function findItem(ctx, id) {
   );
 }
 
-/** Show a short message at the bottom of the screen for a few seconds. */
-export function showToast(message) {
+// Why 8 seconds with Undo: long enough to read and reach the button,
+// short enough that it doesn't sit over the Things to Do Now bar.
+const TOAST_MS = 3000;
+const UNDO_TOAST_MS = 8000;
+
+/**
+ * Show a short message at the bottom of the screen for a few seconds.
+ * @param opts.undo  optional function; adds an "Undo" button that calls it.
+ *                   Why: takes the fear out of a wrong tap without asking
+ *                   "Are you sure?" before every change.
+ */
+export function showToast(message, { undo = null } = {}) {
   const toast = document.getElementById("toast");
-  toast.textContent = message;
+  toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+  if (undo) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "toast-undo";
+    button.textContent = "Undo";
+    button.addEventListener("click", () => {
+      clearTimeout(showToast.timer);
+      toast.hidden = true;
+      undo();
+      showToast("Put back. Nothing changed.");
+    });
+    toast.append(button);
+  }
+  toast.classList.toggle("has-undo", Boolean(undo));
   toast.hidden = false;
   clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => {
-    toast.hidden = true;
-  }, 3000);
+  showToast.timer = setTimeout(
+    () => {
+      toast.hidden = true;
+    },
+    undo ? UNDO_TOAST_MS : TOAST_MS,
+  );
 }
 
 /** Cliff's latest thumbs-up or thumbs-down for a place, in words. */

@@ -591,3 +591,27 @@ ol {
     animation: none !important;
   }
 }
+
+/* Toast with an Undo button: message left, Undo right */
+.toast.has-undo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding-right: var(--space-sm);
+  text-align: left;
+}
+.toast[hidden] {
+  display: none;
+}
+.toast-undo {
+  flex: none;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-md);
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  color: var(--color-highlight);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
