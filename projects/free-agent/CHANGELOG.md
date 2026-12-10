@@ -16,6 +16,17 @@
   - "Open till 8 PM" / "Closes at 1 PM" / "Opens Mon 9 AM" badge on place
     cards, Things to Do Now and the Map list (only for checked hours).
   - Map list sort chips: Nearest (default), Open now, Newest, A to Z.
+  - One small line under the Map list's sort chips: "Drive times are
+    typical estimates from home."
+- Map overhaul John picked in the map studio (2026-12-10):
+  - Icon pins: each pin shows a picture of the kind of place (cards, food,
+    learn & see, active, helping out, events) on its kind's color. The
+    kind chips and list rows use the same icons; the color legend is gone.
+  - The distance slider is in drive minutes ("Within 20 min drive of
+    home", 5 to 40) instead of miles.
+  - A round "Back to home" button on the map puts it back around home.
+  - The map fits home plus every shown place instead of a fixed circle.
+  - "Open now" hides closed places from the pins as well as the list.
   - Undo: every change made from a place card or pop-over shows an Undo
     button for 8 seconds; so does moving a regular back to Ideas.
   - Game Day masthead sky follows the time of day (sunrise, midday,

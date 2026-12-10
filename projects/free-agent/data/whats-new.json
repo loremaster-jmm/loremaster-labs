@@ -1,6 +1,17 @@
 {
   "notes": [
     {
+      "id": "v0-7",
+      "date": "2026-12-10",
+      "title": "New: an easier Map",
+      "body": [
+        "Each pin has a little picture that shows what kind of place it is.",
+        "The slider now picks places by minutes of driving, like Within 20 min.",
+        "Moved the map around? Tap the house button to go back home.",
+        "Open now shows only open places, on the map and in the list."
+      ]
+    },
+    {
       "id": "v0-6",
       "date": "2026-12-10",
       "title": "New: little helpers all around",

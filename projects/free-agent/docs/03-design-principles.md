@@ -93,6 +93,13 @@ When adding a feature, reuse these pieces before inventing a new one.
 - The map sits at the top of its screen and never traps scrolling: one finger
   scrolls the page, two fingers move the map. A "Bigger map" button gives
   more room.
+- Map pins are **icon pins**: a white picture of the kind of place on that
+  kind's color. The same icon and color mark the kind chips and the list
+  rows, so there is no legend to learn. A round house button ("Back to
+  home") sits top-left of the map, across from "Bigger map".
+- The Map's distance slider is in **drive minutes**, not miles, and the map
+  fits whatever is listed. "Open now" hides closed places from the list and
+  the pins.
 - Lists of places are sorted **nearest first** (Cliff's request).
 - Rows of chips are plain rounded bubbles with floating ‹ › arrows instead of
   a scroll bar; an arrow hides at the end of the row.
